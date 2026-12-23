@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop & Discover | TrustLink</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="marketplace.css">
+</head>
+<body>
+<!-- NAVIGATION -->
+<header class="navbar">
+    <a href="index.html" class="logo">TrustLink<span>.</span></a>
+    <nav class="market-nav">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="marketplace.html">Marketplace</a>
+        <a href="services.html">Services</a>
+        <a href="login.html">Account</a>
+    </nav>
+    <a href="#" class="cart-button">🛒 My Cart <span>0</span></a>
+</header>
+<!-- MARKETPLACE HERO -->
+<main>
+    <section class="market-hero">
+        <div class="market-hero-content">
+            <span class="eyebrow">THE TRUSTLINK MARKETPLACE</span>
+            <h1>Discover products.<br>
+                Find your next favourite.</h1>
+            <p>
+                Explore products from independent vendors and discover
+                something worth having.
+            </p>
+            <a href="#products" class="market-hero-button">
+                Start Shopping →
+            </a>
+        </div>
+        <div class="market-hero-decoration">
+            <span>🛍️</span>
+        </div>
+    </section>
+    <!-- SEARCH -->
+    <section class="market-search">
+        <input
+            type="search"
+            id="productSearch"
+            placeholder="Search for products, brands or categories..."
+        >
+        <button type="button" id="searchButton">Search</button>
+    </section>
+    <!-- CATEGORIES -->
+    <section class="market-categories">
+        <div class="section-heading">
+            <h2>Explore Categories</h2>
+            <p>Find exactly what you're looking for.</p>
+        </div>
+        <div class="category-list">
+            <button class="category-item active" data-category="all">
+                <span>✨</span>
+                All Products
+            </button>
+            <button class="category-item" data-category="fashion">
+                <span>👗</span>
+                Fashion
+            </button>
+            <button class="category-item" data-category="beauty">
+                <span>💄</span>
+                Beauty
+            </button>
+            <button class="category-item" data-category="electronics">
+                <span>🎧</span>
+                Electronics
+            </button>
+            <button class="category-item" data-category="home">
+                <span>🏠</span>
+                Home & Living
+            </button>
+            <button class="category-item" data-category="accessories">
+                <span>👜</span>
+                Accessories
+            </button>
+        </div>
+    </section>
+    <!-- PRODUCTS -->
+    <section class="market-products" id="products">
+        <div class="section-heading">
+            <h2>Discover Products</h2>
+            <p>Explore what's available on TrustLink.</p>
+        </div>
+        <div class="product-grid">
+            <article class="product-card" data-category="fashion">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=600"
+                         alt="Women's fashion outfit">
+                    <span class="product-tag">Fashion</span>
+                </div>
+                <div class="product-details">
+                    <p class="vendor-name">TrustLink Vendor</p>
+                    <h3>Women's Fashion Outfit</h3>
+                    <p class="product-price">₦25,000</p>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </article>
+            <article class="product-card" data-category="beauty">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600"
+                         alt="Beauty skincare products">
+                    <span class="product-tag">Beauty</span>
+                </div>
+                <div class="product-details">
+                    <p class="vendor-name">TrustLink Vendor</p>
+                    <h3>Skincare Essentials</h3>
+                    <p class="product-price">₦18,500</p>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </article>
+            <article class="product-card" data-category="electronics">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600"
+                         alt="Wireless headphones">
+                    <span class="product-tag">Electronics</span>
+                </div>
+                <div class="product-details">
+                    <p class="vendor-name">TrustLink Vendor</p>
+                    <h3>Wireless Headphones</h3>
+                    <p class="product-price">₦45,000</p>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </article>
+            <article class="product-card" data-category="home">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600"
+                         alt="Modern home interior">
+                    <span class="product-tag">Home & Living</span>
+                </div>
+                <div class="product-details">
+                    <p class="vendor-name">TrustLink Vendor</p>
+                    <h3>Home Decor Collection</h3>
+                    <p class="product-price">₦32,000</p>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </article>
+            <article class="product-card" data-category="accessories">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600"
+                         alt="Fashion handbag">
+                    <span class="product-tag">Accessories</span>
+                </div>
+                <div class="product-details">
+                    <p class="vendor-name">TrustLink Vendor</p>
+                    <h3>Classic Everyday Handbag</h3>
+                    <p class="product-price">₦28,000</p>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </article>
+            <article class="product-card" data-category="fashion">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"
+                         alt="Fashion sneakers">
+                    <span class="product-tag">Fashion</span>
+                </div>
+                <div class="product-details">
+                    <p class="vendor-name">TrustLink Vendor</p>
+                    <h3>Everyday Sneakers</h3>
+                    <p class="product-price">₦38,000</p>
+                    <button class="add-cart">Add to Cart</button>
+                </div>
+            </article>
+        </div>
+        <p class="market-notice">
+            These are demonstration products and prices. Real vendor listings
+            will be connected when the marketplace backend is developed.
+        </p>
+    </section>
+</main>
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-content">
+        <h2>TrustLink<span>.</span></h2>
+        <p>Discover. Connect. Trade. Grow.</p>
+        <p>© 2026 TrustLink. All rights reserved.</p>
+    </div>
+</footer>
+</body>
+</html>
