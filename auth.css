@@ -1,0 +1,287 @@
+/* TRUSTLINK AUTHENTICATION DESIGN */
+
+.auth-container {
+min-height: 90vh;
+padding: 75px 8%;
+display: grid;
+grid-template-columns: 0.85fr 1.15fr;
+align-items: start;
+gap: 70px;
+background: linear-gradient(135deg, #F5F0FF, #FFF3F6, #F0F7FF);
+}
+
+/* INTRODUCTION */
+
+.auth-intro {
+position: sticky;
+top: 130px;
+padding-top: 65px;
+}
+
+.auth-intro h1 {
+font-family: ‘Manrope’, sans-serif;
+font-size: clamp(35px, 4vw, 52px);
+line-height: 1.2;
+margin: 25px 0;
+letter-spacing: -1.5px;
+}
+
+.auth-intro h1 span {
+color: #7654E8;
+}
+
+.auth-intro p {
+color: #69677B;
+font-size: 15px;
+line-height: 1.9;
+max-width: 420px;
+}
+
+/* FORM */
+
+.signup-form {
+background: white;
+padding: 45px;
+border-radius: 25px;
+box-shadow: 0 20px 70px rgba(36, 33, 63, 0.08);
+}
+
+.signup-form h2 {
+font-family: ‘Manrope’, sans-serif;
+font-size: 27px;
+margin-bottom: 10px;
+}
+
+.form-subtitle {
+color: #88869A;
+font-size: 13px;
+margin-bottom: 30px;
+}
+
+.signup-form > label:not(.terms) {
+display: block;
+font-size: 13px;
+font-weight: 700;
+margin-bottom: 15px;
+}
+
+/* ACCOUNT ROLE CARDS */
+
+.role-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 13px;
+margin-bottom: 35px;
+}
+
+.role-option {
+position: relative;
+min-height: 140px;
+padding: 20px;
+border: 1.5px solid #EAE8F2;
+border-radius: 15px;
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+cursor: pointer;
+transition: 0.25s ease;
+background: white;
+}
+
+.role-option:hover {
+border-color: #7654E8;
+transform: translateY(-3px);
+}
+
+.role-option:has(input:checked) {
+border-color: #7654E8;
+background: #F7F3FF;
+box-shadow: 0 0 0 2px rgba(118,84,232,0.12);
+}
+
+.role-option input {
+position: absolute;
+top: 15px;
+right: 15px;
+accent-color: #7654E8;
+width: 17px;
+height: 17px;
+}
+
+.role-option > span {
+font-size: 25px;
+margin-bottom: 12px;
+}
+
+.role-option strong {
+font-size: 13px;
+margin-bottom: 7px;
+}
+
+.role-option small {
+color: #88869A;
+font-size: 11px;
+line-height: 1.5;
+}
+
+/* INPUT FIELDS */
+
+.form-fields {
+display: flex;
+flex-direction: column;
+}
+
+.form-fields label {
+font-size: 13px;
+font-weight: 700;
+margin-bottom: 9px;
+margin-top: 17px;
+}
+
+.form-fields input {
+width: 100%;
+height: 52px;
+border: 1px solid #E6E4ED;
+border-radius: 10px;
+padding: 0 15px;
+outline: none;
+font-family: inherit;
+font-size: 13px;
+background: #FCFBFE;
+transition: 0.2s;
+}
+
+.form-fields input:focus {
+border-color: #7654E8;
+background: white;
+box-shadow: 0 0 0 3px rgba(118,84,232,0.09);
+}
+
+.form-fields input::placeholder {
+color: #AAA8B6;
+}
+
+/* TERMS */
+
+.terms {
+display: flex;
+align-items: flex-start;
+gap: 10px;
+margin: 25px 0;
+font-size: 12px;
+line-height: 1.7;
+color: #69677B;
+}
+
+.terms input {
+margin-top: 3px;
+accent-color: #7654E8;
+}
+
+/* CREATE ACCOUNT BUTTON */
+
+.create-account {
+width: 100%;
+height: 55px;
+background: #7654E8;
+color: white;
+border: none;
+border-radius: 12px;
+font-weight: 800;
+font-size: 14px;
+cursor: pointer;
+transition: 0.3s;
+}
+
+.create-account:hover {
+background: #6040D0;
+transform: translateY(-2px);
+}
+
+#formMessage {
+margin-top: 15px;
+font-size: 13px;
+}
+
+/* LOGIN LINK */
+
+.signin-text {
+text-align: center;
+font-size: 13px;
+color: #777487;
+margin-top: 25px;
+}
+
+.signin-text a {
+color: #7654E8;
+font-weight: 800;
+}
+
+/* FOOTER */
+
+footer {
+text-align: center;
+padding: 30px 15px;
+background: #24213F;
+color: white;
+font-size: 12px;
+}
+
+/* TABLET */
+
+@media (max-width: 950px) {
+
+.auth-container {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding: 50px 7%;
+}
+.auth-intro {
+    position: static;
+    padding-top: 0;
+    text-align: center;
+}
+.auth-intro p {
+    margin: auto;
+}
+.signup-form {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+}
+
+}
+
+/* MOBILE */
+
+@media (max-width: 550px) {
+
+.auth-container {
+    padding: 40px 5%;
+}
+.auth-intro h1 {
+    font-size: 35px;
+}
+.signup-form {
+    padding: 27px 20px;
+    border-radius: 18px;
+}
+.signup-form h2 {
+    font-size: 23px;
+}
+.role-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+.role-option {
+    padding: 15px 12px;
+    min-height: 150px;
+}
+.role-option strong {
+    font-size: 11px;
+}
+.role-option small {
+    font-size: 10px;
+}
+
+}
