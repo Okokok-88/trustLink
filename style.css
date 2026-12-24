@@ -220,54 +220,48 @@ margin-right: 7px;
 }
 
 /* HERO FLOATING VISUAL */
-
 .hero-visual {
-min-height: 430px;
+position: relative;
+width: 450px;
+height: 420px;
 display: flex;
 align-items: center;
 justify-content: center;
-position: relative;
+flex-shrink: 0;
 }
 
 .visual-glow {
+position: absolute;
 width: 340px;
 height: 340px;
-position: absolute;
 border-radius: 50%;
-background: linear-gradient(135deg, #d9caff, #fbd5e5);
-filter: blur(2px);
+background: linear-gradient(135deg, #e0d5ff, #ffdce9);
 }
 
 .visual-circle {
+position: relative;
+z-index: 1;
 width: 260px;
 height: 260px;
 border-radius: 50%;
-background: linear-gradient(145deg, #7658e8, #4c35b5);
-color: white;
+background: linear-gradient(135deg, #7654E8, #B18CF7);
 display: flex;
 flex-direction: column;
-align-items: center;
 justify-content: center;
-position: relative;
-z-index: 1;
-box-shadow: 0 25px 65px rgba(82, 56, 176, 0.28);
-}
-
-.visual-circle span {
-font-size: 18px;
-font-weight: 600;
+align-items: center;
+color: white;
+box-shadow: 0 25px 70px rgba(118,84,232,0.3);
+font-size: 22px;
 }
 
 .visual-circle strong {
 font-family: ‘Manrope’, sans-serif;
-font-size: 52px;
-line-height: 1.2;
+font-size: 45px;
 }
 
 .visual-circle small {
-margin-top: 8px;
-opacity: 0.8;
 font-size: 12px;
+margin-top: 8px;
 }
 
 .floating-item {
@@ -275,38 +269,49 @@ position: absolute;
 z-index: 3;
 display: flex;
 align-items: center;
-gap: 10px;
+gap: 9px;
 background: white;
-padding: 14px 19px;
-border-radius: 16px;
-box-shadow: var(–shadow);
-font-size: 13px;
+padding: 15px 19px;
+border-radius: 15px;
+box-shadow: 0 12px 35px rgba(0,0,0,0.10);
+font-size: 12px;
 font-weight: 800;
-transition: 0.3s ease;
 white-space: nowrap;
-}
-
-.floating-item:hover {
-transform: translateY(-6px) rotate(0deg);
-box-shadow: 0 20px 45px rgba(43, 32, 91, 0.16);
+animation: float 3s ease-in-out infinite;
 }
 
 .item-one {
-top: 45px;
-left: 0;
-transform: rotate(-5deg);
+top: 35px;
+left: -5px;
 }
 
 .item-two {
 top: 100px;
-right: -5px;
-transform: rotate(4deg);
+right: -10px;
+animation-delay: 0.5s;
 }
 
 .item-three {
-bottom: 85px;
-left: -10px;
-transform: rotate(4deg);
+bottom: 90px;
+left: -15px;
+animation-delay: 1s;
+}
+
+.item-four {
+bottom: 25px;
+right: -5px;
+animation-delay: 1.5s;
+}
+
+@keyframes float {
+0%, 100% {
+transform: translateY(0);
+}
+
+50% {
+    transform: translateY(-12px);
+}
+
 }
 
 .item-four {
