@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review Your Order | TrustLink</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="order-review.css">
+</head>
+<body>
+<header class="review-header">
+    <a href="index.html" class="logo">TrustLink</a>
+    <a href="marketplace.html" class="back-link">Continue Shopping</a>
+</header>
+<main class="review-container">
+    <section class="review-heading">
+        <span class="review-label">FINAL CHECK</span>
+        <h1>Review Your Order</h1>
+        <p>Take a moment to confirm your products and order total.</p>
+    </section>
+    <section class="review-layout">
+        <div class="review-products">
+            <h2>Your Selected Products</h2>
+            <div id="reviewItems">
+                Loading your products...
+            </div>
+            <a href="cart.html" class="edit-cart-link">
+                Edit Shopping Cart
+            </a>
+        </div>
+        <aside class="review-summary">
+            <h2>Order Summary</h2>
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <strong id="reviewSubtotal">₦0.00</strong>
+            </div>
+            <div class="summary-row">
+                <span>Delivery</span>
+                <strong>To be calculated</strong>
+            </div>
+            <div class="summary-total">
+                <span>Estimated Total</span>
+                <strong id="reviewTotal">₦0.00</strong>
+            </div>
+            <p class="review-note">
+                Delivery charges and payment details will be confirmed
+                when the secure ordering system is connected.
+            </p>
+            <button id="continuePaymentButton" disabled>
+                Continue to Payment →
+            </button>
+            <a href="checkout.html" class="back-checkout">
+                Back to Delivery Information
+            </a>
+        </aside>
+    </section>
+    <div id="reviewMessage" class="review-message"></div>
+</main>
+<footer class="review-footer">
+    <p>© 2026 TrustLink. Connecting people, products and opportunities.</p>
+</footer>
+<script src="order-review.js"></script>
+</body>
+</html>
