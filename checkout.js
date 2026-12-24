@@ -6,7 +6,12 @@ const checkoutTotal = document.getElementById(“checkoutTotal”);
 const checkoutMessage = document.getElementById(“checkoutMessage”);
 const placeOrderButton = document.getElementById(“placeOrderButton”);
 
-const cart = JSON.parse(localStorage.getItem("trustlinkCart")) || [];
+let cart = [];
+try {
+    cart = JSON.parse(localStorage.getItem("trustlinkCart")) || [];
+} catch (error) {
+    cart = [];
+}
 const formatPrice = (amount) => {
     return new Intl.NumberFormat("en-NG", {
         style: "currency",
@@ -16,27 +21,27 @@ const formatPrice = (amount) => {
 };
 function displayCheckoutItems() {
     checkoutItems.innerHTML = "";
-    if (cart.length === 0) {
-        checkoutItems.textContent = "Your cart is empty. Please add products before checkout.";
+    const validItems = cart.filter((item) => {
+        return (
+            item &&
+            typeof item.name === "string" &&
+            Number.isFinite(Number(item.price)) &&
+            Number.isFinite(Number(item.quantity)) &&
+            Number(item.price) >= 0 &&
+            Number(item.quantity) >= 1
+        );
+    });
+    if (validItems.length === 0) {
+        checkoutItems.textContent =
+            "Your cart is empty. Please add products before checkout.";
         checkoutSubtotal.textContent = formatPrice(0);
         checkoutTotal.textContent = formatPrice(0);
         placeOrderButton.disabled = true;
         return;
     }
     let subtotal = 0;
-    cart.forEach((item) => {
-        const price = Number(item.price);
-        const quantity = Number(item.quantity);
-        if (
-            !item.name ||
-            !Number.isFinite(price) ||
-            !Number.isFinite(quantity) ||
-            price < 0 ||
-            quantity < 1
-        ) {
-            return;
-        }
-        const itemTotal = price * quantity;
+    validItems.forEach((item) => {
+        const itemTotal = Number(item.price) * Number(item.quantity);
         subtotal += itemTotal;
         const product = document.createElement("div");
         product.className = "checkout-product";
@@ -44,15 +49,15 @@ function displayCheckoutItems() {
         details.className = "checkout-product-details";
         const name = document.createElement("h4");
         name.textContent = item.name;
-        const quantityText = document.createElement("p");
-        quantityText.textContent = `Quantity: ${quantity}`;
-        const priceText = document.createElement("span");
-        priceText.className = "checkout-product-price";
-        priceText.textContent = formatPrice(itemTotal);
+        const quantity = document.createElement("p");
+        quantity.textContent = `Quantity: ${item.quantity}`;
+        const price = document.createElement("span");
+        price.className = "checkout-product-price";
+        price.textContent = formatPrice(itemTotal);
         details.appendChild(name);
-        details.appendChild(quantityText);
+        details.appendChild(quantity);
         product.appendChild(details);
-        product.appendChild(priceText);
+        product.appendChild(price);
         checkoutItems.appendChild(product);
     });
     checkoutSubtotal.textContent = formatPrice(subtotal);
@@ -61,19 +66,16 @@ function displayCheckoutItems() {
 checkoutForm.addEventListener("submit", (event) => {
     event.preventDefault();
     checkoutMessage.textContent = "";
-    checkoutMessage.style.color = "";
     if (cart.length === 0) {
-        checkoutMessage.textContent = "Your cart is empty. Please add products first.";
-        checkoutMessage.style.color = "red";
+        checkoutMessage.textContent =
+            "Your cart is empty. Please add products first.";
         return;
     }
     if (!checkoutForm.checkValidity()) {
         checkoutForm.reportValidity();
         return;
     }
-    checkoutMessage.textContent =
-        "Your delivery information has passed the initial checks. Secure order review and payment will be available when TrustLink's backend is connected.";
-    checkoutMessage.style.color = "green";
+    window.location.href = "order-review.html";
 });
 displayCheckoutItems();
 
