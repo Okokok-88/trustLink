@@ -1,166 +1,344 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 body {
-    font-family: Arial, sans-serif;
-    background: #f6f4ff;
-    color: #24213b;
+    font-family: 'DM Sans', sans-serif;
+    background: #f7f6fc;
+    color: #211b39;
 }
-.auth-header {
+.signup-header {
+    height: 78px;
+    padding: 0 7%;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 22px 8%;
-    background: #ffffff;
+    justify-content: space-between;
+    background: #fff;
 }
 .logo {
-    font-size: 26px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 27px;
     font-weight: 800;
-    color: #38218f;
+    color: #30206f;
     text-decoration: none;
 }
 .logo span {
-    color: #8b5cf6;
+    color: #8755ee;
 }
-.back-home {
+.home-link {
+    color: #665b82;
     text-decoration: none;
-    color: #4930ad;
+    font-size: 14px;
     font-weight: 600;
 }
-.auth-container {
-    min-height: calc(100vh - 75px);
+.signup-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    min-height: calc(100vh - 78px);
+}
+.signup-showcase {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 90px 9%;
+    color: #fff;
+    background: linear-gradient(145deg, #24115e, #5530b8 55%, #8755ee);
+}
+.showcase-content {
+    position: relative;
+    z-index: 2;
+}
+.eyebrow,
+.form-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+.eyebrow {
+    color: #d9c9ff;
+}
+.showcase-content h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(38px, 4.2vw, 59px);
+    line-height: 1.15;
+    margin: 28px 0;
+}
+.showcase-content h1 span {
+    color: #d5c3ff;
+}
+.showcase-content > p {
+    max-width: 440px;
+    color: #e5dcff;
+    line-height: 1.9;
+    font-size: 15px;
+}
+.showcase-features {
+    margin-top: 42px;
+    display: grid;
+    gap: 19px;
+    font-size: 14px;
+    color: #f2edff;
+}
+.showcase-footer {
+    position: relative;
+    z-index: 2;
+    font-size: 12px;
+    color: #e3d8ff;
+}
+.showcase-decoration {
+    position: absolute;
+    border: 1px solid rgba(255,255,255,0.13);
+    border-radius: 50%;
+}
+.decoration-one {
+    width: 350px;
+    height: 350px;
+    right: -170px;
+    top: 10%;
+}
+.decoration-two {
+    width: 500px;
+    height: 500px;
+    right: -240px;
+    top: 5%;
+}
+.signup-form-section {
+    padding: 55px 7%;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 45px 20px;
 }
-.auth-card {
+.signup-card {
     width: 100%;
-    max-width: 520px;
-    background: #ffffff;
+    max-width: 540px;
+    background: #fff;
     padding: 40px;
-    border-radius: 18px;
-    box-shadow: 0 12px 40px rgba(50, 30, 100, 0.09);
+    border-radius: 22px;
+    box-shadow: 0 15px 55px rgba(49, 29, 100, 0.07);
 }
-.auth-heading {
-    text-align: center;
+.form-heading {
     margin-bottom: 30px;
 }
-.auth-heading h1 {
-    font-size: 29px;
-    margin-bottom: 10px;
-    color: #30206f;
+.form-label {
+    color: #8054dd;
 }
-.auth-heading p {
-    color: #77738b;
-    font-size: 14px;
-    line-height: 1.6;
+.form-heading h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 29px;
+    margin: 10px 0;
+}
+.form-heading p {
+    color: #817b92;
+    font-size: 13px;
+    line-height: 1.7;
 }
 .form-group {
-    margin-bottom: 20px;
+    margin-bottom: 19px;
 }
-.form-group > label {
+.form-group > label,
+.role-heading > div > label {
     display: block;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
     margin-bottom: 9px;
 }
-.form-group input:not([type="checkbox"]) {
+.form-group input {
     width: 100%;
-    padding: 14px;
-    border: 1px solid #dedbea;
+    height: 48px;
+    border: 1px solid #e4e0ed;
     border-radius: 9px;
+    padding: 0 14px;
+    font-family: inherit;
+    font-size: 13px;
     outline: none;
-    font-size: 14px;
-    background: #ffffff;
+    transition: 0.2s;
 }
 .form-group input:focus {
-    border-color: #7855df;
-    box-shadow: 0 0 0 3px rgba(120, 85, 223, 0.1);
+    border-color: #8054dd;
+    box-shadow: 0 0 0 3px rgba(128,84,221,0.09);
 }
-.form-hint {
-    font-size: 13px;
-    color: #77738b;
-    line-height: 1.6;
-    margin-bottom: 14px;
+.role-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 27px 0 15px;
+}
+.role-heading > div > label {
+    margin-bottom: 5px;
+}
+.role-heading p {
+    font-size: 12px;
+    color: #898398;
+}
+.optional-tag {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #7046c9;
+    background: #f1ebff;
+    padding: 7px 10px;
+    border-radius: 20px;
 }
 .role-options {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 12px;
+    gap: 10px;
 }
-.role-options label {
+.role-card {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 9px;
-    padding: 13px;
-    border: 1px solid #e3dff0;
-    border-radius: 9px;
-    background: #faf9ff;
-    font-size: 13px;
+    gap: 10px;
+    min-height: 70px;
+    padding: 11px;
+    border: 1px solid #e9e5f1;
+    border-radius: 11px;
     cursor: pointer;
+    transition: 0.2s ease;
 }
-.role-options input[type="checkbox"] {
-    width: 17px;
-    height: 17px;
-    accent-color: #6844d4;
-    cursor: pointer;
+.role-card:hover {
+    border-color: #a58ae8;
+    background: #faf8ff;
+}
+.role-card:has(input:checked) {
+    border-color: #8054dd;
+    background: #f5f0ff;
+}
+.role-card input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+.role-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 9px;
+    background: #f0eaff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 17px;
+}
+.role-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.role-text strong {
+    font-size: 11px;
+}
+.role-text small {
+    font-size: 10px;
+    color: #8a8498;
+}
+.role-check {
+    display: none;
+    margin-left: auto;
+    color: #7046c9;
+    font-weight: 800;
+}
+.role-card:has(input:checked) .role-check {
+    display: block;
+}
+.access-note {
+    font-size: 11px;
+    color: #827b91;
+    line-height: 1.7;
+    margin: 13px 0 23px;
 }
 .terms-group {
-    margin: 20px 0;
-    font-size: 13px;
-    line-height: 1.6;
+    margin: 17px 0;
 }
 .terms-group label {
     display: flex;
-    align-items: flex-start;
     gap: 9px;
+    align-items: flex-start;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #777187;
 }
 .terms-group input {
     margin-top: 3px;
-    accent-color: #6844d4;
+    accent-color: #7046c9;
 }
 #formMessage {
-    font-size: 13px;
-    margin-bottom: 15px;
+    font-size: 12px;
     line-height: 1.5;
+    margin-bottom: 12px;
 }
-.auth-button {
+.signup-button {
     width: 100%;
-    padding: 15px;
+    height: 51px;
     border: none;
-    border-radius: 9px;
-    background: #6844d4;
-    color: #ffffff;
-    font-size: 15px;
+    border-radius: 10px;
+    background: linear-gradient(100deg, #5530b8, #8755ee);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
     font-weight: 700;
     cursor: pointer;
-    transition: 0.3s;
+    transition: 0.25s;
 }
-.auth-button:hover {
-    background: #4930ad;
+.signup-button span {
+    margin-left: 8px;
 }
-.auth-switch {
+.signup-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(85,48,184,0.22);
+}
+.login-prompt {
     text-align: center;
-    margin-top: 24px;
-    font-size: 14px;
-    color: #77738b;
+    margin-top: 23px;
+    font-size: 12px;
+    color: #817b92;
 }
-.auth-switch a {
-    color: #6844d4;
-    font-weight: 700;
+.login-prompt a {
+    color: #7046c9;
+    font-weight: 800;
     text-decoration: none;
+    margin-left: 4px;
 }
-@media (max-width: 500px) {
-    .auth-card {
-        padding: 25px 20px;
+@media (max-width: 900px) {
+    .signup-layout {
+        grid-template-columns: 1fr;
+    }
+    .signup-showcase {
+        padding: 55px 8%;
+        min-height: 390px;
+    }
+    .showcase-content h1 {
+        font-size: 42px;
+    }
+    .signup-form-section {
+        padding: 40px 20px;
+    }
+}
+@media (max-width: 520px) {
+    .signup-header {
+        padding: 0 6%;
+        height: 68px;
+    }
+    .signup-showcase {
+        min-height: 350px;
+        padding: 45px 7%;
+    }
+    .showcase-content h1 {
+        font-size: 35px;
+    }
+    .showcase-content > p {
+        font-size: 13px;
+    }
+    .signup-card {
+        padding: 27px 19px;
+    }
+    .form-heading h2 {
+        font-size: 25px;
     }
     .role-options {
         grid-template-columns: 1fr;
-    }
-    .auth-heading h1 {
-        font-size: 25px;
     }
 }
