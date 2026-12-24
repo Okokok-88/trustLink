@@ -96,43 +96,69 @@
 <section class="travel-booking-section" id="flight-booking">
     <div class="booking-heading">
         <span class="section-label">LET'S GET YOU THERE</span>
-        <h2>Ready to take off? ✈️</h2>
-        <p>Start planning your next flight.</p>
+        <h2>Where are you flying to? ✈️</h2>
+        <p>Find your next flight with TrustLink Travel.</p>
     </div>
-    <div class="flight-search-box">
-        <div class="flight-search-fields">
-            <div>
-                <label for="departure">From</label>
-                <input type="text" id="departure" placeholder="e.g. Lagos">
-            </div>
-            <div>
-                <label for="arrival">To</label>
-                <input type="text" id="arrival" placeholder="e.g. London">
-            </div>
-            <div>
-                <label for="departDate">Departure</label>
-                <input type="date" id="departDate">
-            </div>
-            <div>
-                <label for="returnDate">Return</label>
-                <input type="date" id="returnDate">
-            </div>
-            <div>
-                <label for="passengers">Passengers</label>
-                <select id="passengers">
-                    <option value="1">1 passenger</option>
-                    <option value="2">2 passengers</option>
-                    <option value="3">3 passengers</option>
-                    <option value="4">4 passengers</option>
-                    <option value="5">5 passengers</option>
-                </select>
-            </div>
+<div class="flight-search-box">
+    <div class="flight-trip-options">
+        <label>
+            <input type="radio" name="tripType" value="round-trip" checked>
+            Round trip
+        </label>
+        <label>
+            <input type="radio" name="tripType" value="one-way">
+            One way
+        </label>
+    </div>
+    <div class="flight-search-fields">
+        <div class="flight-location-field">
+            <label for="departure">From</label>
+            <input type="text" id="departure" placeholder="City or airport" autocomplete="off">
         </div>
-        <button type="button" id="flightSearchButton">
-            Search Flights
+        <button type="button" id="swapLocations" class="swap-flight-button" aria-label="Swap departure and arrival">
+            ⇄
         </button>
-        <p id="flightSearchMessage" role="status" aria-live="polite"></p>
+        <div class="flight-location-field">
+            <label for="arrival">To</label>
+            <input type="text" id="arrival" placeholder="Where to?" autocomplete="off">
+        </div>
+        <div>
+            <label for="departDate">Departure</label>
+            <input type="date" id="departDate">
+        </div>
+        <div id="returnDateField">
+            <label for="returnDate">Return</label>
+            <input type="date" id="returnDate">
+        </div>
+        <div>
+            <label for="passengers">Passengers</label>
+            <select id="passengers">
+                <option value="1">1 passenger</option>
+                <option value="2">2 passengers</option>
+                <option value="3">3 passengers</option>
+                <option value="4">4 passengers</option>
+                <option value="5">5 passengers</option>
+                <option value="6">6 passengers</option>
+                <option value="7">7 passengers</option>
+                <option value="8">8 passengers</option>
+                <option value="9">9 passengers</option>
+            </select>
+        </div>
+        <div>
+            <label for="cabinClass">Cabin class</label>
+            <select id="cabinClass">
+                <option value="economy">Economy</option>
+                <option value="premium-economy">Premium Economy</option>
+                <option value="business">Business</option>
+                <option value="first">First Class</option>
+            </select>
+        </div>
     </div>
+    <button type="button" id="flightSearchButton" class="flight-search-submit">
+        Search Flights →
+    </button>
+    <p id="flightSearchMessage" role="status" aria-live="polite"></p>
+</div>
 </section>
 <section class="travel-discovery" id="travel-packages">
     <span class="section-label">MAKE MEMORIES</span>
