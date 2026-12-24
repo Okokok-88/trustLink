@@ -86,9 +86,6 @@ searchButton.addEventListener("click", () => {
         "trustlinkFlightSearch",
         JSON.stringify(searchDetails)
     );
-    message.style.color = "#218653";
-    message.textContent =
-        "Your flight search details have been saved. Live flight availability and booking will be connected once our travel API partnership is approved.";
-});
+    window.location.href = "flight-result.html";
 
 });
