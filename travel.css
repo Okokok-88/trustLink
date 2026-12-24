@@ -514,3 +514,142 @@ gap: 15px;
 }
 
 }
+/* Enhanced Flight Search */
+
+.flight-search-box {
+max-width: 1100px;
+margin: 35px auto 0;
+padding: 32px;
+background: #fff;
+border-radius: 22px;
+box-shadow: 0 12px 40px rgba(36, 33, 63, 0.09);
+}
+
+.flight-trip-options {
+display: flex;
+gap: 25px;
+margin-bottom: 28px;
+flex-wrap: wrap;
+}
+
+.flight-trip-options label {
+display: flex;
+align-items: center;
+gap: 9px;
+color: #34304f;
+font-weight: 600;
+cursor: pointer;
+}
+
+.flight-trip-options input {
+accent-color: #7654E8;
+width: 17px;
+height: 17px;
+}
+
+.flight-search-fields {
+display: grid;
+grid-template-columns: 1.2fr auto 1.2fr 1fr 1fr 1fr 1fr;
+align-items: end;
+gap: 14px;
+}
+
+.flight-search-fields > div {
+min-width: 0;
+}
+
+.flight-search-fields label {
+display: block;
+margin-bottom: 9px;
+color: #45415f;
+font-size: 13px;
+font-weight: 700;
+}
+
+.flight-search-fields input,
+.flight-search-fields select {
+width: 100%;
+min-width: 0;
+padding: 14px 10px;
+border: 1px solid #e5e2ef;
+border-radius: 10px;
+background: #faf9fd;
+color: #292541;
+font: inherit;
+font-size: 13px;
+outline: none;
+}
+
+.flight-search-fields input:focus,
+.flight-search-fields select:focus {
+border-color: #7654E8;
+box-shadow: 0 0 0 3px rgba(118, 84, 232, 0.1);
+}
+
+.swap-flight-button {
+width: 38px;
+height: 38px;
+margin-bottom: 5px;
+border: none;
+border-radius: 50%;
+background: #f0ebff;
+color: #7654E8;
+font-size: 22px;
+cursor: pointer;
+}
+
+.swap-flight-button:hover {
+background: #7654E8;
+color: #fff;
+}
+
+.flight-search-submit {
+width: 100%;
+margin-top: 28px;
+padding: 16px;
+border: none;
+border-radius: 12px;
+background: linear-gradient(110deg, #7654E8, #a17cf4);
+color: white;
+font-size: 16px;
+font-weight: 700;
+cursor: pointer;
+transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.flight-search-submit:hover {
+transform: translateY(-2px);
+box-shadow: 0 8px 20px rgba(118, 84, 232, 0.2);
+}
+
+#flightSearchMessage {
+margin-top: 16px;
+text-align: center;
+font-size: 14px;
+line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+.flight-search-fields {
+grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.swap-flight-button {
+    display: none;
+}
+
+}
+
+@media (max-width: 550px) {
+.flight-search-box {
+padding: 20px 15px;
+}
+
+.flight-search-fields {
+    grid-template-columns: 1fr;
+}
+.flight-trip-options {
+    gap: 18px;
+}
+
+}
