@@ -1,0 +1,516 @@
+@import url(‘https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap’);
+
+:root {
+–travel-purple: #7654E8;
+–travel-dark: #24213F;
+–travel-orange: #FF925C;
+–travel-pink: #FF719D;
+–travel-blue: #55A9E8;
+–travel-green: #42B99A;
+–travel-light: #F8F7FF;
+}
+
+body {
+margin: 0;
+font-family: ‘DM Sans’, sans-serif;
+color: var(–travel-dark);
+background: #fff;
+}
+
+.travel-navbar {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 18px 7%;
+background: white;
+box-shadow: 0 3px 20px rgba(36, 33, 63, 0.06);
+position: sticky;
+top: 0;
+z-index: 100;
+}
+
+.travel-logo,
+.travel-footer > a {
+font-family: ‘Manrope’, sans-serif;
+font-size: 25px;
+font-weight: 800;
+color: var(–travel-dark);
+text-decoration: none;
+}
+
+.travel-logo span,
+.travel-footer span {
+color: var(–travel-purple);
+}
+
+.travel-navbar nav {
+display: flex;
+gap: 30px;
+}
+
+.travel-navbar nav a,
+.travel-account {
+color: var(–travel-dark);
+text-decoration: none;
+font-size: 14px;
+font-weight: 600;
+transition: color 0.3s ease;
+}
+
+.travel-navbar nav a:hover,
+.travel-account:hover {
+color: var(–travel-purple);
+}
+
+.travel-account {
+padding: 11px 22px;
+border: 1px solid var(–travel-purple);
+border-radius: 30px;
+}
+
+.travel-hero {
+min-height: 540px;
+display: flex;
+align-items: center;
+padding: 60px 8%;
+color: white;
+background:
+linear-gradient(90deg, rgba(25, 24, 54, 0.82), rgba(25, 24, 54, 0.12)),
+url(‘https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1800’) center/cover no-repeat;
+}
+
+.travel-hero-content {
+max-width: 650px;
+animation: travelFade 0.9s ease;
+}
+
+.travel-tag,
+.section-label {
+display: inline-block;
+font-size: 12px;
+font-weight: 800;
+letter-spacing: 2px;
+color: var(–travel-orange);
+margin-bottom: 18px;
+}
+
+.travel-hero h1 {
+font-family: ‘Manrope’, sans-serif;
+font-size: clamp(42px, 6vw, 72px);
+line-height: 1.12;
+margin: 0 0 20px;
+}
+
+.travel-hero h1 span {
+color: #FFB875;
+}
+
+.travel-hero p {
+font-size: 17px;
+line-height: 1.8;
+max-width: 530px;
+color: rgba(255,255,255,0.9);
+margin-bottom: 32px;
+}
+
+.travel-primary-btn {
+display: inline-block;
+padding: 15px 28px;
+background: var(–travel-orange);
+color: white;
+border-radius: 30px;
+font-weight: 700;
+text-decoration: none;
+transition: 0.3s;
+}
+
+.travel-primary-btn:hover {
+background: var(–travel-purple);
+transform: translateY(-3px);
+}
+
+.travel-intro,
+.travel-discovery {
+padding: 85px 8%;
+text-align: center;
+}
+
+.travel-intro h2,
+.travel-discovery h2,
+.booking-heading h2 {
+font-family: ‘Manrope’, sans-serif;
+font-size: clamp(28px, 4vw, 42px);
+margin: 0 0 12px;
+}
+
+.travel-intro > p,
+.travel-discovery > p,
+.booking-heading > p {
+color: #77758B;
+font-size: 15px;
+line-height: 1.7;
+margin-bottom: 40px;
+}
+
+.travel-category-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 24px;
+margin-top: 45px;
+text-align: left;
+}
+
+.travel-category {
+min-height: 310px;
+border-radius: 22px;
+overflow: hidden;
+position: relative;
+display: flex;
+align-items: flex-end;
+text-decoration: none;
+color: white;
+transition: transform 0.35s, box-shadow 0.35s;
+}
+
+.travel-category:hover {
+transform: translateY(-8px);
+box-shadow: 0 18px 35px rgba(36, 33, 63, 0.18);
+}
+
+.travel-category img {
+position: absolute;
+width: 100%;
+height: 100%;
+object-fit: cover;
+inset: 0;
+transition: transform 0.5s;
+}
+
+.travel-category:hover img {
+transform: scale(1.08);
+}
+
+.travel-category::after {
+content: “”;
+position: absolute;
+inset: 0;
+background: linear-gradient(transparent 5%, rgba(18, 17, 40, 0.88));
+}
+
+.travel-card-overlay {
+position: relative;
+z-index: 1;
+padding: 27px;
+}
+
+.travel-card-overlay > span {
+font-size: 27px;
+}
+
+.travel-card-overlay h3 {
+font-family: ‘Manrope’, sans-serif;
+font-size: 23px;
+margin: 10px 0 6px;
+}
+
+.travel-card-overlay p {
+color: rgba(255,255,255,0.88);
+font-size: 13px;
+line-height: 1.6;
+margin-bottom: 16px;
+}
+
+.travel-card-overlay strong {
+font-size: 13px;
+color: #FFC18F;
+}
+
+.travel-booking-section {
+padding: 80px 8%;
+background: linear-gradient(135deg, #F1EDFF, #FFF0F4);
+}
+
+.booking-heading {
+text-align: center;
+margin-bottom: 35px;
+}
+
+.flight-search-box {
+max-width: 1100px;
+margin: auto;
+background: white;
+padding: 35px;
+border-radius: 24px;
+box-shadow: 0 15px 45px rgba(62, 44, 112, 0.09);
+}
+
+.flight-search-fields {
+display: grid;
+grid-template-columns: repeat(5, 1fr);
+gap: 17px;
+}
+
+.flight-search-fields div {
+text-align: left;
+}
+
+.flight-search-fields label {
+display: block;
+font-weight: 700;
+font-size: 12px;
+margin-bottom: 9px;
+}
+
+.flight-search-fields input,
+.flight-search-fields select {
+width: 100%;
+min-width: 0;
+box-sizing: border-box;
+padding: 13px 10px;
+border: 1px solid #E6E3F0;
+border-radius: 10px;
+font: inherit;
+font-size: 12px;
+background: #fff;
+}
+
+.flight-search-fields input:focus,
+.flight-search-fields select:focus {
+outline: 2px solid #D7CBFF;
+border-color: var(–travel-purple);
+}
+
+#flightSearchButton {
+display: block;
+margin: 28px auto 0;
+border: none;
+background: var(–travel-purple);
+color: white;
+padding: 15px 40px;
+border-radius: 30px;
+font-weight: 700;
+font-size: 14px;
+cursor: pointer;
+transition: 0.3s;
+}
+
+#flightSearchButton:hover {
+background: var(–travel-dark);
+transform: translateY(-2px);
+}
+
+#flightSearchMessage {
+text-align: center;
+color: var(–travel-purple);
+font-size: 13px;
+margin-top: 15px;
+}
+
+.travel-feature-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 22px;
+margin-top: 45px;
+text-align: left;
+}
+
+.travel-feature-grid article {
+padding: 30px;
+border-radius: 20px;
+background: var(–travel-light);
+transition: transform 0.3s;
+}
+
+.travel-feature-grid article:nth-child(2) {
+background: #FFF1E9;
+}
+
+.travel-feature-grid article:nth-child(3) {
+background: #EAF5FF;
+}
+
+.travel-feature-grid article:nth-child(4) {
+background: #FFF0F5;
+}
+
+.travel-feature-grid article:nth-child(5) {
+background: #E9F9F4;
+}
+
+.travel-feature-grid article:hover {
+transform: translateY(-6px);
+}
+
+.feature-icon {
+font-size: 32px;
+margin-bottom: 18px;
+}
+
+.travel-feature-grid h3 {
+font-family: ‘Manrope’, sans-serif;
+font-size: 18px;
+}
+
+.travel-feature-grid p {
+color: #77758B;
+font-size: 14px;
+line-height: 1.7;
+}
+
+.travel-partner-banner {
+margin: 40px 8% 80px;
+padding: 50px;
+border-radius: 25px;
+background: linear-gradient(115deg, #7654E8, #A16AE8, #EF7EAC);
+color: white;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 25px;
+}
+
+.travel-partner-banner span {
+font-size: 11px;
+font-weight: 800;
+letter-spacing: 2px;
+}
+
+.travel-partner-banner h2 {
+font-family: ‘Manrope’, sans-serif;
+font-size: 30px;
+margin: 12px 0;
+}
+
+.travel-partner-banner p {
+font-size: 14px;
+line-height: 1.7;
+max-width: 500px;
+}
+
+.travel-partner-banner a {
+flex-shrink: 0;
+background: white;
+color: var(–travel-purple);
+text-decoration: none;
+padding: 15px 25px;
+border-radius: 30px;
+font-size: 13px;
+font-weight: 800;
+}
+
+.travel-footer {
+padding: 45px 8%;
+text-align: center;
+background: #24213F;
+color: white;
+}
+
+.travel-footer > a {
+color: white;
+}
+
+.travel-footer p {
+color: #D1CDE3;
+font-size: 14px;
+}
+
+.travel-footer small {
+display: block;
+margin-top: 20px;
+color: #AAA5C3;
+}
+
+@keyframes travelFade {
+from {
+opacity: 0;
+transform: translateY(20px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+@media (max-width: 900px) {
+.travel-category-grid,
+.travel-feature-grid {
+grid-template-columns: repeat(2, 1fr);
+}
+
+.flight-search-fields {
+    grid-template-columns: repeat(2, 1fr);
+}
+.travel-hero {
+    min-height: 460px;
+}
+
+}
+
+@media (max-width: 600px) {
+.travel-navbar {
+padding: 15px 5%;
+flex-wrap: wrap;
+gap: 15px;
+}
+
+.travel-navbar nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+}
+.travel-navbar nav a {
+    font-size: 12px;
+}
+.travel-logo {
+    font-size: 21px;
+}
+.travel-account {
+    font-size: 12px;
+    padding: 9px 13px;
+}
+.travel-hero {
+    min-height: 430px;
+    padding: 45px 7%;
+    background-position: center;
+}
+.travel-hero h1 {
+    font-size: 43px;
+}
+.travel-hero p {
+    font-size: 14px;
+}
+.travel-intro,
+.travel-discovery {
+    padding: 60px 6%;
+}
+.travel-category-grid,
+.travel-feature-grid {
+    grid-template-columns: 1fr;
+}
+.travel-category {
+    min-height: 290px;
+}
+.travel-booking-section {
+    padding: 60px 6%;
+}
+.flight-search-box {
+    padding: 22px 17px;
+}
+.flight-search-fields {
+    grid-template-columns: 1fr;
+}
+.travel-partner-banner {
+    margin: 25px 6% 55px;
+    padding: 32px 23px;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.travel-partner-banner h2 {
+    font-size: 25px;
+}
+.travel-partner-banner a {
+    text-align: center;
+}
+
+}
