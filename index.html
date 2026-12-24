@@ -1,512 +1,289 @@
-@import url(‘https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap’);
-
-:root {
-–purple: #7654E8;
-–dark: #24213F;
-–pink: #FF6F91;
-–orange: #FFAA65;
-–blue: #65A8FF;
-–green: #51C99A;
-–yellow: #FFD66B;
-–light: #F8F7FC;
-–text: #69677B;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    }
-
-html {
-scroll-behavior: smooth;
-}
-
-body {
-font-family: ‘DM Sans’, sans-serif;
-color: var(–dark);
-background: white;
-overflow-x: hidden;
-}
-
-a {
-text-decoration: none;
-color: inherit;
-}
-
-button {
-font: inherit;
-}
-
-/* NAVIGATION */
-
-.navbar {
-width: 100%;
-min-height: 85px;
-padding: 0 8%;
-display: flex;
-align-items: center;
-justify-content: space-between;
-background: white;
-position: sticky;
-top: 0;
-z-index: 100;
-box-shadow: 0 3px 20px rgba(0,0,0,0.04);
-}
-
-.logo {
-font-family: ‘Manrope’, sans-serif;
-font-size: 29px;
-font-weight: 800;
-color: var(–dark);
-}
-
-.logo span {
-color: var(–purple);
-}
-
-.navbar nav {
-display: flex;
-align-items: center;
-gap: 30px;
-}
-
-.navbar nav a {
-font-size: 13px;
-font-weight: 600;
-color: var(–text);
-transition: 0.3s;
-}
-
-.navbar nav a:hover {
-color: var(–purple);
-}
-
-.nav-buttons {
-display: flex;
-align-items: center;
-gap: 20px;
-}
-
-.login {
-font-size: 13px;
-font-weight: 700;
-}
-
-.signup {
-background: var(–purple);
-color: white;
-padding: 13px 23px;
-border-radius: 30px;
-font-size: 13px;
-font-weight: 700;
-transition: 0.3s;
-}
-
-.signup:hover,
-.primary-button:hover {
-background: #6040D0;
-transform: translateY(-3px);
-}
-
-/* HERO */
-
-.hero {
-min-height: 580px;
-padding: 90px 10%;
-display: flex;
-align-items: center;
-justify-content: space-between;
-gap: 50px;
-background: linear-gradient(
-115deg,
-#F1ECFF,
-#FFF0F5,
-#EFF7FF
-);
-}
-
-.hero-content {
-max-width: 570px;
-}
-
-.tagline {
-color: var(–purple);
-font-size: 11px;
-font-weight: 800;
-letter-spacing: 2px;
-}
-
-.hero h1 {
-font-family: ‘Manrope’, sans-serif;
-font-size: clamp(40px, 5vw, 62px);
-line-height: 1.15;
-letter-spacing: -2px;
-margin: 24px 0;
-}
-
-.hero h1 span {
-color: var(–purple);
-}
-
-.hero-content p {
-max-width: 500px;
-color: var(–text);
-font-size: 15px;
-line-height: 1.9;
-}
-
-.primary-button {
-display: inline-block;
-margin-top: 30px;
-padding: 16px 27px;
-border-radius: 30px;
-background: var(–purple);
-color: white;
-font-size: 13px;
-font-weight: 700;
-transition: 0.3s;
-}
-
-/* HERO GRAPHIC */
-
-.hero-visual {
-position: relative;
-width: 390px;
-height: 350px;
-display: flex;
-align-items: center;
-justify-content: center;
-flex-shrink: 0;
-}
-
-.visual-circle {
-width: 245px;
-height: 245px;
-border-radius: 50%;
-background: linear-gradient(135deg, #7654E8, #B18CF7);
-display: flex;
-flex-direction: column;
-justify-content: center;
-align-items: center;
-color: white;
-box-shadow: 0 25px 70px rgba(118,84,232,0.3);
-font-size: 27px;
-}
-
-.visual-circle strong {
-font-family: ‘Manrope’, sans-serif;
-font-size: 45px;
-}
-
-.floating-item {
-position: absolute;
-background: white;
-padding: 16px 20px;
-border-radius: 15px;
-box-shadow: 0 10px 30px rgba(0,0,0,0.09);
-font-size: 13px;
-font-weight: 800;
-animation: float 3s ease-in-out infinite;
-}
-
-.item-one {
-top: 10px;
-left: 0;
-}
-
-.item-two {
-right: 0;
-top: 130px;
-animation-delay: 0.5s;
-}
-
-.item-three {
-bottom: 5px;
-left: 15px;
-animation-delay: 1s;
-}
-
-@keyframes float {
-0%, 100% {
-transform: translateY(0);
-}
-
-50% {
-    transform: translateY(-10px);
-}
-
-}
-
-/* EXPLORE */
-
-.explore {
-padding: 100px 9%;
-}
-
-.section-heading {
-text-align: center;
-max-width: 700px;
-margin: auto;
-}
-
-.section-heading > span {
-color: var(–purple);
-font-size: 11px;
-font-weight: 800;
-letter-spacing: 2px;
-}
-
-.section-heading h2 {
-font-family: ‘Manrope’, sans-serif;
-font-size: clamp(27px, 4vw, 40px);
-margin: 20px 0 12px;
-}
-
-.section-heading p {
-color: var(–text);
-line-height: 1.8;
-font-size: 14px;
-}
-
-/* CATEGORY CARDS */
-
-.category-grid {
-display: grid;
-grid-template-columns: repeat(3, 1fr);
-gap: 24px;
-margin-top: 55px;
-}
-
-.category {
-display: block;
-padding: 30px;
-border-radius: 20px;
-min-height: 240px;
-border: 2px solid transparent;
-transition: 0.3s ease;
-}
-
-.category:hover {
-transform: translateY(-7px);
-box-shadow: 0 15px 35px rgba(0,0,0,0.08);
-border-color: white;
-}
-
-.category .icon {
-width: 55px;
-height: 55px;
-display: flex;
-justify-content: center;
-align-items: center;
-border-radius: 15px;
-background: rgba(255,255,255,0.8);
-font-size: 27px;
-margin-bottom: 23px;
-}
-
-.category h3 {
-font-size: 18px;
-margin-bottom: 10px;
-}
-
-.category p {
-color: var(–text);
-font-size: 13px;
-line-height: 1.8;
-}
-
-.category > span {
-display: inline-block;
-margin-top: 20px;
-font-size: 12px;
-font-weight: 800;
-}
-
-.shopping {
-background: #FFF0F5;
-}
-
-.services {
-background: #FFF3E9;
-}
-
-.booking {
-background: #F1ECFF;
-}
-
-.jobs {
-background: #EAF3FF;
-}
-
-.providers {
-background: #E9F8F0;
-}
-
-.hiring {
-background: #FFF8E5;
-}
-
-/* FEATURE SECTIONS */
-
-.feature-section {
-padding: 90px 12%;
-min-height: 340px;
-display: flex;
-align-items: center;
-justify-content: space-between;
-gap: 50px;
-background: white;
-}
-
-.feature-section > div:first-child {
-max-width: 580px;
-}
-
-.feature-section h2 {
-font-family: ‘Manrope’, sans-serif;
-font-size: clamp(27px, 4vw, 39px);
-margin: 18px 0;
-line-height: 1.3;
-}
-
-.feature-section p {
-color: var(–text);
-font-size: 14px;
-line-height: 1.9;
-}
-
-.alternate {
-background: var(–light);
-}
-
-.feature-icon {
-font-size: 100px;
-width: 180px;
-height: 180px;
-border-radius: 35px;
-display: flex;
-justify-content: center;
-align-items: center;
-background: #F1ECFF;
-flex-shrink: 0;
-}
-
-/* FOOTER */
-
-footer {
-background: var(–dark);
-color: white;
-padding: 55px 10%;
-text-align: center;
-}
-
-footer .logo {
-color: white;
-}
-
-footer p {
-color: #C8C5D7;
-margin-top: 15px;
-font-size: 13px;
-}
-
-.copyright {
-margin-top: 30px;
-font-size: 11px;
-}
-
-/* TABLETS */
-
-@media (max-width: 950px) {
-
-.navbar {
-    padding: 0 5%;
-}
-.navbar nav {
-    gap: 15px;
-}
-.hero {
-    padding: 75px 7%;
-}
-.hero-visual {
-    transform: scale(0.85);
-}
-.category-grid {
-    grid-template-columns: repeat(2, 1fr);
-}
-
-}
-
-/* MOBILE */
-
-@media (max-width: 650px) {
-
-.navbar {
-    min-height: 75px;
-}
-.navbar nav {
-    display: none;
-}
-.logo {
-    font-size: 25px;
-}
-.nav-buttons {
-    gap: 12px;
-}
-.login {
-    display: none;
-}
-.signup {
-    padding: 11px 17px;
-}
-.hero {
-    flex-direction: column;
-    text-align: center;
-    padding: 75px 7% 45px;
-}
-.hero-content p {
-    margin: auto;
-}
-.hero-visual {
-    width: 100%;
-    max-width: 390px;
-    transform: scale(0.85);
-    margin: -10px 0;
-}
-.explore {
-    padding: 75px 6%;
-}
-.category-grid {
-    grid-template-columns: 1fr;
-    gap: 17px;
-    margin-top: 40px;
-}
-.category {
-    min-height: 210px;
-}
-.feature-section {
-    flex-direction: column;
-    text-align: center;
-    padding: 70px 8%;
-}
-.feature-icon {
-    width: 140px;
-    height: 140px;
-    font-size: 75px;
-}
-footer {
-    padding: 45px 7%;
-}
-
-}
-
-@media (prefers-reduced-motion: reduce) {
-*,
-*::before,
-*::after {
-scroll-behavior: auto !important;
-animation-duration: 0.01ms !important;
-transition-duration: 0.01ms !important;
-}
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrustLink | Discover. Connect. Grow.</title>
+<meta name="description" content="Shop products, discover trusted professionals, book appointments, explore travel and find opportunities with TrustLink.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- NAVIGATION -->
+<header class="navbar">
+    <a href="index.html" class="logo">
+        Trust<span>Link.</span>
+    </a>
+    <nav>
+        <a href="marketplace.html">Marketplace</a>
+        <a href="#services">Services</a>
+        <a href="#booking">Bookings</a>
+        <a href="#careers">Careers</a>
+        <a href="travel.html">Trips & Tours</a>
+    </nav>
+    <div class="nav-buttons">
+        <a href="login.html" class="login">Log In</a>
+        <a href="signup.html" class="signup">Get Started</a>
+    </div>
+</header>
+<main>
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="tagline">DISCOVER. CONNECT. GROW.</span>
+            <h1>
+                Everything you need.<br>
+                <span>All in one place.</span>
+            </h1>
+            <p>
+                Shop exciting products, discover skilled professionals,
+                book appointments, explore new destinations and find
+                opportunities to grow. Your next experience starts here.
+            </p>
+            <div class="hero-actions">
+                <a href="#explore" class="primary-button">
+                    Explore TrustLink →
+                </a>
+                <a href="signup.html" class="secondary-button">
+                    Join TrustLink
+                </a>
+            </div>
+            <div class="hero-trust-note">
+                <span>✦</span>
+                One account. Multiple possibilities.
+            </div>
+        </div>
+        <!-- FLOATING HERO CARDS -->
+        <div class="hero-visual">
+            <div class="visual-glow"></div>
+            <div class="visual-circle">
+                <span>Discover</span>
+                <strong>More.</strong>
+                <small>With TrustLink</small>
+            </div>
+            <a href="marketplace.html" class="floating-item item-one">
+                🛍️ <span>Shop & Discover</span>
+            </a>
+            <a href="#careers" class="floating-item item-two">
+                💼 <span>Career Opportunities</span>
+            </a>
+            <a href="#services" class="floating-item item-three">
+                ✨ <span>Find Services</span>
+            </a>
+            <a href="travel.html" class="floating-item item-four">
+                ✈️ <span>Flights & Trips</span>
+            </a>
+        </div>
+    </section>
+    <!-- EXPLORE TRUSTLINK -->
+    <section class="explore" id="explore">
+        <div class="section-heading">
+            <span>WELCOME TO TRUSTLINK</span>
+            <h2>What would you like to do today?</h2>
+            <p>
+                From everyday needs to exciting opportunities,
+                discover everything you can do on one platform.
+            </p>
+        </div>
+        <div class="category-grid">
+            <a href="marketplace.html" class="category shopping">
+                <div class="icon">🛍️</div>
+                <h3>Shop & Discover</h3>
+                <p>
+                    Explore products from different vendors
+                    and discover things you'll love.
+                </p>
+                <span>Explore marketplace →</span>
+            </a>
+            <a href="#services" class="category services">
+                <div class="icon">🛠️</div>
+                <h3>Find a Service</h3>
+                <p>
+                    Discover professionals and skilled people
+                    who can help you.
+                </p>
+                <span>Explore services →</span>
+            </a>
+            <a href="#booking" class="category booking">
+                <div class="icon">📅</div>
+                <h3>Book an Appointment</h3>
+                <p>
+                    Find professionals and schedule appointments
+                    conveniently.
+                </p>
+                <span>Explore bookings →</span>
+            </a>
+            <a href="#careers" class="category jobs">
+                <div class="icon">💼</div>
+                <h3>Find a Job</h3>
+                <p>
+                    Explore employment, internships and
+                    career opportunities.
+                </p>
+                <span>Find opportunities →</span>
+            </a>
+            <a href="#providers" class="category providers">
+                <div class="icon">🚀</div>
+                <h3>Offer Your Services</h3>
+                <p>
+                    Showcase your skills, attract customers
+                    and grow your business.
+                </p>
+                <span>Become a provider →</span>
+            </a>
+            <a href="#hiring" class="category hiring">
+                <div class="icon">🏢</div>
+                <h3>Hire Talent</h3>
+                <p>
+                    Find skilled people and connect with
+                    potential employees.
+                </p>
+                <span>Find talent →</span>
+            </a>
+            <a href="travel.html" class="category travel-category">
+                <div class="icon">✈️</div>
+                <h3>Trips & Tours</h3>
+                <p>
+                    Discover flights, holidays, hotels,
+                    road trips and destinations.
+                </p>
+                <span>Explore travel →</span>
+            </a>
+        </div>
+    </section>
+    <!-- MARKETPLACE -->
+    <section class="feature-section" id="marketplace">
+        <div class="feature-content">
+            <span class="tagline">THE TRUSTLINK MARKETPLACE</span>
+            <h2>Discover things you'll love.</h2>
+            <p>
+                Explore products from different vendors, compare
+                options and shop conveniently. Find fashion,
+                beauty, electronics, accessories and more.
+            </p>
+            <a href="marketplace.html" class="primary-button">
+                Explore Marketplace →
+            </a>
+        </div>
+        <div class="feature-icon">🛍️</div>
+    </section>
+    <!-- SERVICES -->
+    <section class="feature-section alternate" id="services">
+        <div class="feature-content">
+            <span class="tagline">SERVICES & PROFESSIONALS</span>
+            <h2>Find the right person for the job.</h2>
+            <p>
+                From beauty and technology to home services
+                and professional support, discover people
+                with the skills you need.
+            </p>
+            <a href="signup.html" class="primary-button">
+                Join as a Service Provider →
+            </a>
+        </div>
+        <div class="feature-icon">🧰</div>
+    </section>
+    <!-- APPOINTMENT BOOKING -->
+    <section class="feature-section" id="booking">
+        <div class="feature-content">
+            <span class="tagline">APPOINTMENT BOOKING</span>
+            <h2>Your schedule, your convenience.</h2>
+            <p>
+                Discover available professionals, choose
+                a suitable date and time, and manage
+                your appointments.
+            </p>
+            <a href="signup.html" class="primary-button">
+                Get Started →
+            </a>
+        </div>
+        <div class="feature-icon">📆</div>
+    </section>
+    <!-- CAREERS -->
+    <section class="feature-section alternate" id="careers">
+        <div class="feature-content">
+            <span class="tagline">CAREER OPPORTUNITIES</span>
+            <h2>Your next opportunity starts here.</h2>
+            <p>
+                Discover employment opportunities, internships
+                and professional openings. Build your profile
+                and prepare for your next career move.
+            </p>
+            <a href="signup.html" class="primary-button">
+                Explore Opportunities →
+            </a>
+        </div>
+        <div class="feature-icon">💼</div>
+    </section>
+    <!-- SERVICE PROVIDERS AND VENDORS -->
+    <section class="feature-section" id="providers">
+        <div class="feature-content">
+            <span class="tagline">GROW YOUR BUSINESS</span>
+            <h2>Turn your skills into opportunities.</h2>
+            <p>
+                Join as a vendor or service provider.
+                Showcase your products or work, connect
+                with customers and grow your business.
+            </p>
+            <a href="signup.html" class="primary-button">
+                Join TrustLink →
+            </a>
+        </div>
+        <div class="feature-icon">🚀</div>
+    </section>
+    <!-- EMPLOYERS -->
+    <section class="feature-section alternate" id="hiring">
+        <div class="feature-content">
+            <span class="tagline">FOR EMPLOYERS</span>
+            <h2>Find people who move your business forward.</h2>
+            <p>
+                Connect with talent, advertise vacancies
+                and discover people who can contribute
+                to your organisation.
+            </p>
+            <a href="signup.html" class="primary-button">
+                Get Started →
+            </a>
+        </div>
+        <div class="feature-icon">🏢</div>
+    </section>
+    <!-- TRAVEL AND TOURS -->
+    <section class="travel-promo">
+        <div class="travel-promo-content">
+            <span>✈️ TRUSTLINK TRAVEL</span>
+            <h2>Your next adventure is waiting.</h2>
+            <p>
+                Explore local and international destinations,
+                discover holiday packages, find accommodation
+                and start planning your next journey.
+            </p>
+            <a href="travel.html" class="travel-promo-button">
+                Explore Trips & Tours →
+            </a>
+        </div>
+        <div class="travel-promo-icon">🌍</div>
+    </section>
+</main>
+<!-- FOOTER -->
+<footer class="site-footer">
+    <a href="index.html" class="logo">
+        Trust<span>Link.</span>
+    </a>
+    <p>Connecting people. Creating possibilities.</p>
+    <div class="footer-links">
+        <a href="marketplace.html">Marketplace</a>
+        <a href="#services">Services</a>
+        <a href="#booking">Bookings</a>
+        <a href="#careers">Careers</a>
+        <a href="travel.html">Trips & Tours</a>
+        <a href="login.html">Log In</a>
+    </div>
+    <p class="copyright">
+        © 2026 TrustLink. All rights reserved.
+    </p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
