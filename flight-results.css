@@ -1,0 +1,191 @@
+/* FLIGHT RESULTS PAGE */
+
+.flight-results-page {
+min-height: 75vh;
+padding: 60px 7%;
+background: #f8f7fc;
+}
+
+.results-hero {
+text-align: center;
+margin-bottom: 40px;
+}
+
+.results-hero h1 {
+margin: 15px 0;
+color: #24213f;
+font-size: clamp(32px, 5vw, 48px);
+}
+
+.results-hero p {
+color: #77738b;
+font-size: 15px;
+}
+
+.flight-search-summary {
+max-width: 1150px;
+margin: 0 auto 55px;
+padding: 25px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+flex-wrap: wrap;
+gap: 22px;
+background: #fff;
+border: 1px solid #eeeaf7;
+border-radius: 18px;
+box-shadow: 0 8px 28px rgba(36, 33, 63, 0.06);
+}
+
+.flight-search-summary div {
+display: flex;
+flex-direction: column;
+gap: 7px;
+}
+
+.flight-search-summary div span {
+color: #9691a8;
+font-size: 11px;
+font-weight: 700;
+letter-spacing: 1px;
+}
+
+.flight-search-summary div strong {
+color: #292541;
+font-size: 15px;
+}
+
+.route-arrow {
+color: #7654e8;
+font-size: 25px;
+}
+
+.edit-search-btn {
+padding: 12px 18px;
+border: 1px solid #7654e8;
+border-radius: 10px;
+color: #7654e8;
+text-decoration: none;
+font-size: 13px;
+font-weight: 700;
+transition: 0.2s ease;
+}
+
+.edit-search-btn:hover {
+background: #7654e8;
+color: #fff;
+}
+
+.results-content {
+max-width: 1150px;
+margin: auto;
+}
+
+.results-heading {
+display: flex;
+align-items: center;
+justify-content: space-between;
+flex-wrap: wrap;
+gap: 15px;
+margin-bottom: 25px;
+}
+
+.results-heading h2 {
+margin: 10px 0;
+color: #24213f;
+font-size: 28px;
+}
+
+.results-heading p {
+color: #858197;
+font-size: 14px;
+}
+
+.demo-label {
+padding: 9px 14px;
+border-radius: 30px;
+background: #fff1db;
+color: #a96714;
+font-size: 11px;
+font-weight: 800;
+letter-spacing: 0.8px;
+}
+
+.flight-results-list {
+display: grid;
+gap: 18px;
+}
+
+.empty-results {
+padding: 65px 20px;
+text-align: center;
+background: #fff;
+border: 1px dashed #dcd6ee;
+border-radius: 18px;
+}
+
+.empty-results-icon {
+margin-bottom: 15px;
+font-size: 45px;
+}
+
+.empty-results h3 {
+color: #292541;
+font-size: 21px;
+}
+
+.empty-results p {
+margin: 12px 0 22px;
+color: #858197;
+font-size: 14px;
+}
+
+.empty-results a {
+display: inline-block;
+padding: 13px 22px;
+border-radius: 10px;
+background: #7654e8;
+color: #fff;
+text-decoration: none;
+font-size: 14px;
+font-weight: 700;
+}
+
+.results-disclaimer {
+margin-top: 30px;
+padding: 16px;
+border-radius: 10px;
+background: #f0edfa;
+color: #77718e;
+font-size: 12px;
+line-height: 1.7;
+}
+
+@media (max-width: 700px) {
+.flight-results-page {
+padding: 40px 5%;
+}
+
+.flight-search-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 20px;
+}
+.route-arrow {
+    display: none;
+}
+.edit-search-btn {
+    text-align: center;
+    grid-column: 1 / -1;
+}
+.results-heading h2 {
+    font-size: 24px;
+}
+
+}
+
+@media (max-width: 400px) {
+.flight-search-summary {
+grid-template-columns: 1fr;
+}
+}
