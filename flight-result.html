@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Compare flight options and plan your journey with TrustLink Travel.">
+    <title>Flight Results | TrustLink</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="flight-results.css">
+</head>
+<body>
+<header class="travel-navbar">
+    <a href="index.html" class="travel-logo">TrustLink<span>.</span></a>
+<nav>
+    <a href="index.html">Home</a>
+    <a href="marketplace.html">Marketplace</a>
+    <a href="travel.html">Travel</a>
+    <a href="dashboard.html">Dashboard</a>
+</nav>
+<a href="login.html" class="travel-account">My Account</a>
+</header>
+<main class="flight-results-page">
+<section class="results-hero">
+    <span class="section-label">TRUSTLINK TRAVEL</span>
+    <h1>Find your perfect flight.</h1>
+    <p>Compare flight options and choose the journey that works for you.</p>
+</section>
+<section class="flight-search-summary">
+    <div>
+        <span>FROM</span>
+        <strong id="resultDeparture">Lagos</strong>
+    </div>
+    <div class="route-arrow">→</div>
+    <div>
+        <span>TO</span>
+        <strong id="resultArrival">London</strong>
+    </div>
+    <div>
+        <span>DEPARTURE</span>
+        <strong id="resultDate">Not selected</strong>
+    </div>
+    <div>
+        <span>TRAVELLERS</span>
+        <strong id="resultPassengers">1 passenger</strong>
+    </div>
+    <a href="travel.html#flight-booking" class="edit-search-btn">Edit search</a>
+</section>
+<section class="results-content">
+    <div class="results-heading">
+        <div>
+            <span class="section-label">YOUR JOURNEY</span>
+            <h2>Available flights</h2>
+            <p id="resultsDescription">Explore flight options for your journey.</p>
+        </div>
+        <span class="demo-label">DEMO RESULTS</span>
+    </div>
+    <div id="flightResultsList" class="flight-results-list">
+        <div class="empty-results">
+            <div class="empty-results-icon">✈️</div>
+            <h3>Your flight options will appear here.</h3>
+            <p>Search for a journey to view available flight options.</p>
+            <a href="travel.html#flight-booking">Search flights</a>
+        </div>
+    </div>
+    <p class="results-disclaimer">
+        Flight listings and prices displayed during the prototype stage
+        are for demonstration only. Live availability, airline prices
+        and booking will require an approved travel API connection.
+    </p>
+</section>
+</main>
+<footer class="travel-footer">
+    <a href="index.html">TrustLink<span>.</span></a>
+    <p>Discover more. Connect better. Experience life.</p>
+    <small>© 2026 TrustLink. All rights reserved.</small>
+</footer>
+<script src="flight-results.js"></script>
+</body>
+</html>
