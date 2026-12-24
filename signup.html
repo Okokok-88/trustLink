@@ -3,38 +3,127 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Create Account | TrustLink</title>
-
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="auth.css">
+    <meta name="description" content="Create your TrustLink account and discover products, services and opportunities.">
+<title>Create Account | TrustLink</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="auth.css">
 </head>
-
 <body>
-
-    <header class="navbar">
-        <a href="login.html" class="logo">
-            Trust<span>Link.</span>
-        </a>
-
-        <a href="login.html" class="login">Back to Home</a>
-    </header>
-
-    <main class="auth-container">
-
-        <div class="auth-intro">
-            <span class="tagline">WELCOME TO TRUSTLINK</span>
-
-            <h1>Let's get you <span>connected.</span></h1>
-
-            <p>
-                Create your account and discover a world of
-                services, products, businesses and opportunities.
-            </p>
-        </div>
-
-        <form class="signup-form" id="signupForm">
-
-            <h2>Create your account</h2>
-
-            <p
+<header class="navbar">
+    <a href="index.html" class="logo">TrustLink.</a>
+    <a href="index.html">Back to Home</a>
+</header>
+<main class="auth-container">
+    <section class="auth-intro">
+        <small>WELCOME TO TRUSTLINK</small>
+        <h1>Let's get you <span>connected.</span></h1>
+        <p>
+            Create your account and discover a world of services,
+            products, businesses and opportunities.
+        </p>
+    </section>
+    <section class="signup-form">
+        <h2>Create your account</h2>
+        <p class="form-subtitle">
+            Join TrustLink and explore endless possibilities.
+        </p>
+        <form id="signupForm">
+            <label>What would you like to do on TrustLink?</label>
+            <div class="role-grid">
+                <label class="role-option">
+                    <input type="checkbox" name="roles" value="customer">
+                    <span>🛍️</span>
+                    <strong>Customer</strong>
+                    <small>Shop for products and find services.</small>
+                </label>
+                <label class="role-option">
+                    <input type="checkbox" name="roles" value="provider">
+                    <span>🛠️</span>
+                    <strong>Service Provider</strong>
+                    <small>Offer your skills and services.</small>
+                </label>
+                <label class="role-option">
+                    <input type="checkbox" name="roles" value="vendor">
+                    <span>🏪</span>
+                    <strong>Vendor</strong>
+                    <small>Sell products on TrustLink.</small>
+                </label>
+                <label class="role-option">
+                    <input type="checkbox" name="roles" value="jobseeker">
+                    <span>💼</span>
+                    <strong>Job Seeker</strong>
+                    <small>Discover jobs and opportunities.</small>
+                </label>
+                <label class="role-option">
+                    <input type="checkbox" name="roles" value="employer">
+                    <span>🏢</span>
+                    <strong>Employer</strong>
+                    <small>Find and hire talented people.</small>
+                </label>
+            </div>
+            <div class="form-fields">
+                <label for="fullname">Full Name</label>
+                <input
+                    type="text"
+                    id="fullname"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required
+                >
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                    required
+                >
+                <label for="phone">Phone Number</label>
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="Enter your phone number"
+                    autocomplete="tel"
+                    required
+                >
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Create a password"
+                    autocomplete="new-password"
+                    required
+                >
+                <label for="confirmPassword">Confirm Password</label>
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Enter your password again"
+                    autocomplete="new-password"
+                    required
+                >
+            </div>
+            <label class="terms">
+                <input type="checkbox" id="terms">
+                <span>
+                    I agree to the TrustLink Terms and Conditions
+                    and Privacy Policy.
+                </span>
+            </label>
+            <p id="formMessage" role="status" aria-live="polite"></p>
+            <button type="submit" class="create-account">
+                Create Account
+            </button>
+        </form>
+        <p class="signin-text">
+            Already have an account?
+            <a href="login.html">Log in</a>
+        </p>
+    </section>
+</main>
+<footer>
+    <p>© 2026 TrustLink. All rights reserved.</p>
+</footer>
+<script src="signup.js"></script>
+</body>
+</html>
