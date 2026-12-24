@@ -12,25 +12,23 @@ try {
 } catch (error) {
     cart = [];
 }
-const formatPrice = (amount) => {
-    return new Intl.NumberFormat("en-NG", {
+const validItems = cart.filter((item) =>
+    item &&
+    typeof item.name === "string" &&
+    item.name.trim() !== "" &&
+    Number.isFinite(Number(item.price)) &&
+    Number.isInteger(Number(item.quantity)) &&
+    Number(item.price) >= 0 &&
+    Number(item.quantity) >= 1
+);
+const formatPrice = (amount) =>
+    new Intl.NumberFormat("en-NG", {
         style: "currency",
         currency: "NGN",
         maximumFractionDigits: 2
     }).format(amount);
-};
 function displayCheckoutItems() {
     checkoutItems.innerHTML = "";
-    const validItems = cart.filter((item) => {
-        return (
-            item &&
-            typeof item.name === "string" &&
-            Number.isFinite(Number(item.price)) &&
-            Number.isFinite(Number(item.quantity)) &&
-            Number(item.price) >= 0 &&
-            Number(item.quantity) >= 1
-        );
-    });
     if (validItems.length === 0) {
         checkoutItems.textContent =
             "Your cart is empty. Please add products before checkout.";
@@ -54,10 +52,8 @@ function displayCheckoutItems() {
         const price = document.createElement("span");
         price.className = "checkout-product-price";
         price.textContent = formatPrice(itemTotal);
-        details.appendChild(name);
-        details.appendChild(quantity);
-        product.appendChild(details);
-        product.appendChild(price);
+        details.append(name, quantity);
+        product.append(details, price);
         checkoutItems.appendChild(product);
     });
     checkoutSubtotal.textContent = formatPrice(subtotal);
@@ -66,7 +62,7 @@ function displayCheckoutItems() {
 checkoutForm.addEventListener("submit", (event) => {
     event.preventDefault();
     checkoutMessage.textContent = "";
-    if (cart.length === 0) {
+    if (validItems.length === 0) {
         checkoutMessage.textContent =
             "Your cart is empty. Please add products first.";
         return;
@@ -75,7 +71,25 @@ checkoutForm.addEventListener("submit", (event) => {
         checkoutForm.reportValidity();
         return;
     }
-    window.location.href = "order-review.html";
+    const deliveryInformation = {
+        fullName: document.getElementById("fullName").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        address: document.getElementById("address").value.trim(),
+        city: document.getElementById("city").value.trim(),
+        state: document.getElementById("state").value,
+        deliveryNote: document.getElementById("deliveryNote").value.trim()
+    };
+    try {
+        sessionStorage.setItem(
+            "trustlinkDeliveryInformation",
+            JSON.stringify(deliveryInformation)
+        );
+        window.location.href = "order-review.html";
+    } catch (error) {
+        checkoutMessage.textContent =
+            "We couldn't continue. Please try again.";
+    }
 });
 displayCheckoutItems();
 
