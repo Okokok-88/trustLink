@@ -599,7 +599,8 @@ transition: 0.25s ease;
 
 .travel-promo-button:hover {
 transform: translateY(-4px);
-background: #f3efff;
+background: #eee8ff;
+color: #38218f;
 }
 
 .travel-promo-icon {
