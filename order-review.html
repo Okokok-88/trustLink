@@ -16,17 +16,32 @@
     <section class="review-heading">
         <span class="review-label">FINAL CHECK</span>
         <h1>Review Your Order</h1>
-        <p>Take a moment to confirm your products and order total.</p>
+        <p>Confirm your delivery information and selected products.</p>
     </section>
     <section class="review-layout">
         <div class="review-products">
-            <h2>Your Selected Products</h2>
-            <div id="reviewItems">
-                Loading your products...
+            <div class="review-delivery">
+                <h2>Delivery Information</h2>
+                <p><strong>Full Name:</strong> <span id="reviewName"></span></p>
+                <p><strong>Email:</strong> <span id="reviewEmail"></span></p>
+                <p><strong>Phone:</strong> <span id="reviewPhone"></span></p>
+                <p><strong>Address:</strong> <span id="reviewAddress"></span></p>
+                <p><strong>City:</strong> <span id="reviewCity"></span></p>
+                <p><strong>State:</strong> <span id="reviewState"></span></p>
+                <p><strong>Delivery Instructions:</strong> <span id="reviewNote"></span></p>
+                <a href="checkout.html" class="edit-cart-link">
+                    Edit Delivery Information
+                </a>
             </div>
-            <a href="cart.html" class="edit-cart-link">
-                Edit Shopping Cart
-            </a>
+            <div class="review-product-section">
+                <h2>Your Selected Products</h2>
+                <div id="reviewItems">
+                    Loading your products...
+                </div>
+                <a href="cart.html" class="edit-cart-link">
+                    Edit Shopping Cart
+                </a>
+            </div>
         </div>
         <aside class="review-summary">
             <h2>Order Summary</h2>
