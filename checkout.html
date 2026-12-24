@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout | TrustLink</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+<header class="navbar">
+    <a href="index.html" class="logo">TrustLink<span>.</span></a>
+    <nav class="market-nav">
+        <a href="marketplace.html">Continue Shopping</a>
+        <a href="cart.html">My Cart</a>
+    </nav>
+</header>
+<main class="checkout-container">
+    <section class="checkout-heading">
+        <span class="eyebrow">ALMOST THERE!</span>
+        <h1>Complete Your Order</h1>
+        <p>Provide your delivery information and review your order.</p>
+    </section>
+    <div class="checkout-layout">
+        <!-- DELIVERY INFORMATION -->
+        <section class="checkout-form-section">
+            <form id="checkoutForm">
+                <div class="checkout-card">
+                    <h2>01. Contact Information</h2>
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input
+                            type="text"
+                            id="fullName"
+                            name="fullName"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Your email"
+                                autocomplete="email"
+                                required
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                placeholder="Your phone number"
+                                autocomplete="tel"
+                                required
+                            >
+                        </div>
+                    </div>
+                </div>
+                <div class="checkout-card">
+                    <h2>02. Delivery Address</h2>
+                    <div class="form-group">
+                        <label for="address">Street Address</label>
+                        <input
+                            type="text"
+                            id="address"
+                            name="address"
+                            placeholder="House number, street name"
+                            autocomplete="street-address"
+                            required
+                        >
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city">City</label>
+                            <input
+                                type="text"
+                                id="city"
+                                name="city"
+                                placeholder="Enter your city"
+                                autocomplete="address-level2"
+                                required
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="state">State</label>
+                            <select id="state" name="state" required>
+                                <option value="">Select State</option>
+                                <option>Abia</option>
+                                <option>Adamawa</option>
+                                <option>Akwa Ibom</option>
+                                <option>Anambra</option>
+                                <option>Bauchi</option>
+                                <option>Bayelsa</option>
+                                <option>Benue</option>
+                                <option>Borno</option>
+                                <option>Cross River</option>
+                                <option>Delta</option>
+                                <option>Ebonyi</option>
+                                <option>Edo</option>
+                                <option>Ekiti</option>
+                                <option>Enugu</option>
+                                <option>Gombe</option>
+                                <option>Imo</option>
+                                <option>Jigawa</option>
+                                <option>Kaduna</option>
+                                <option>Kano</option>
+                                <option>Katsina</option>
+                                <option>Kebbi</option>
+                                <option>Kogi</option>
+                                <option>Kwara</option>
+                                <option>Lagos</option>
+                                <option>Nasarawa</option>
+                                <option>Niger</option>
+                                <option>Ogun</option>
+                                <option>Ondo</option>
+                                <option>Osun</option>
+                                <option>Oyo</option>
+                                <option>Plateau</option>
+                                <option>Rivers</option>
+                                <option>Sokoto</option>
+                                <option>Taraba</option>
+                                <option>Yobe</option>
+                                <option>Zamfara</option>
+                                <option>Federal Capital Territory</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="deliveryNote">Delivery Instructions (Optional)</label>
+                        <textarea
+                            id="deliveryNote"
+                            name="deliveryNote"
+                            placeholder="Additional directions for the delivery person"
+                            rows="3"
+                        ></textarea>
+                    </div>
+                </div>
+                <div class="checkout-card">
+                    <h2>03. Payment Method</h2>
+                    <p class="payment-notice">
+                        Payment options will become available after
+                        TrustLink's secure payment system is integrated.
+                    </p>
+                    <div class="payment-option">
+                        <span>💳</span>
+                        <div>
+                            <strong>Online Payment</strong>
+                            <p>Card, bank transfer and other supported methods.</p>
+                        </div>
+                    </div>
+                    <div class="payment-option">
+                        <span>🏦</span>
+                        <div>
+                            <strong>Bank Transfer</strong>
+                            <p>Secure payment confirmation through our payment provider.</p>
+                        </div>
+                    </div>
+                </div>
+                <p id="checkoutMessage" class="form-message"></p>
+                <button type="submit" id="placeOrderButton" class="place-order-button">
+                    Continue to Order Review →
+                </button>
+            </form>
+        </section>
+        <!-- ORDER SUMMARY -->
+        <aside class="checkout-summary">
+            <h2>Your Order</h2>
+            <div id="checkoutItems"></div>
+            <div class="checkout-summary-divider"></div>
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <strong id="checkoutSubtotal">₦0.00</strong>
+            </div>
+            <div class="summary-row">
+                <span>Delivery Fee</span>
+                <strong>To be calculated</strong>
+            </div>
+            <div class="checkout-summary-divider"></div>
+            <div class="summary-row checkout-total">
+                <span>Order Subtotal</span>
+                <strong id="checkoutTotal">₦0.00</strong>
+            </div>
+            <a href="cart.html" class="back-to-cart">
+                ← Return to Cart
+            </a>
+        </aside>
+    </div>
+</main>
+<footer class="footer">
+    <div class="footer-content">
+        <h2>TrustLink<span>.</span></h2>
+        <p>Discover. Connect. Trade. Grow.</p>
+        <p>© 2026 TrustLink. All rights reserved.</p>
+    </div>
+</footer>
+<script src="checkout.js"></script>
+</body>
+</html>
