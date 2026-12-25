@@ -1,347 +1,612 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Book trusted professionals and manage appointments with TrustLink.">
-    <title>Bookings | TrustLink</title>
-
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="bookings.css">
-</head>
-
-<body>
-
-    <!-- NAVIGATION -->
-    <header class="navbar">
-        <a href="index.html" class="logo">
-            Trust<span>Link.</span>
-        </a>
-
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="marketplace.html">Marketplace</a>
-            <a href="services.html">Services</a>
-            <a href="bookings.html">Booking</a>
-            <a href="careers.html">Careers</a>
-            <a href="travel.html">Travel & Explore</a>
-        </nav>
-
-        <div class="nav-buttons">
-            <a href="login.html" class="login">Log In</a>
-            <a href="signup.html" class="signup">Get Started</a>
-        </div>
-    </header>
-
-
-    <!-- BOOKING HERO -->
-    <section class="booking-hero">
-        <div class="booking-hero-content">
-            <p class="eyebrow">TRUSTLINK BOOKINGS</p>
-
-            <h1>Book Services. Manage Your Time.</h1>
-
-            <p>
-                Find the right professional, schedule an appointment
-                and keep your service bookings organised.
-            </p>
-
-            <a href="#make-booking" class="booking-hero-button">
-                Book a Service
-            </a>
-        </div>
-    </section>
-
-
-    <!-- BOOKING PAGE CONTENT -->
-    <main class="booking-container">
-
-        <!-- CUSTOMER BOOKING -->
-        <section class="booking-section" id="make-booking">
-
-            <div class="section-heading">
-                <p class="eyebrow">FOR CUSTOMERS</p>
-                <h2>Schedule a Service</h2>
-                <p>Tell us what you need and when you need it.</p>
-            </div>
-
-            <form id="bookingForm" class="booking-form">
-
-                <div class="booking-form-grid">
-
-                    <div class="form-group">
-                        <label for="customerName">Full Name</label>
-                        <input
-                            type="text"
-                            id="customerName"
-                            placeholder="Enter your full name"
-                            required
-                        >
-                    </div>
-
-                    <div class="form-group">
-                        <label for="customerEmail">Email Address</label>
-                        <input
-                            type="email"
-                            id="customerEmail"
-                            placeholder="Enter your email"
-                            required
-                        >
-                    </div>
-
-                    <div class="form-group">
-                        <label for="customerPhone">Phone Number</label>
-                        <input
-                            type="tel"
-                            id="customerPhone"
-                            placeholder="Enter your phone number"
-                            required
-                        >
-                    </div>
-
-                    <div class="form-group">
-                        <label for="bookingCategory">Service Category</label>
-                        <select id="bookingCategory" required>
-                            <option value="">Select a category</option>
-                            <option value="Beauty & Personal Care">Beauty & Personal Care</option>
-                            <option value="Home Services">Home Services</option>
-                            <option value="Technology">Technology</option>
-                            <option value="Events">Events</option>
-                            <option value="Education">Education</option>
-                            <option value="Professional Services">Professional Services</option>
-                            <option value="Other">Other</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="serviceName">Service Required</label>
-                        <input
-                            type="text"
-                            id="serviceName"
-                            placeholder="e.g. Home cleaning, makeup..."
-                            required
-                        >
-                    </div>
-
-                    <div class="form-group">
-                        <label for="providerName">Preferred Provider</label>
-                        <input
-                            type="text"
-                            id="providerName"
-                            placeholder="Enter provider name (if known)"
-                        >
-                    </div>
-
-                    <div class="form-group">
-                        <label for="bookingDate">Preferred Date</label>
-                        <input
-                            type="date"
-                            id="bookingDate"
-                            required
-                        >
-                    </div>
-
-                    <div class="form-group">
-                        <label for="bookingTime">Preferred Time</label>
-                        <select id="bookingTime" required>
-                            <option value="">Choose a time</option>
-                            <option value="8:00 AM">8:00 AM</option>
-                            <option value="9:00 AM">9:00 AM</option>
-                            <option value="10:00 AM">10:00 AM</option>
-                            <option value="11:00 AM">11:00 AM</option>
-                            <option value="12:00 PM">12:00 PM</option>
-                            <option value="1:00 PM">1:00 PM</option>
-                            <option value="2:00 PM">2:00 PM</option>
-                            <option value="3:00 PM">3:00 PM</option>
-                            <option value="4:00 PM">4:00 PM</option>
-                            <option value="5:00 PM">5:00 PM</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group full-width">
-                        <label for="serviceLocation">Service Location</label>
-                        <input
-                            type="text"
-                            id="serviceLocation"
-                            placeholder="Enter your address or preferred meeting location"
-                            required
-                        >
-                    </div>
-
-                    <div class="form-group full-width">
-                        <label for="bookingDetails">Additional Details</label>
-                        <textarea
-                            id="bookingDetails"
-                            rows="4"
-                            placeholder="Describe what you need or any special instructions..."
-                        ></textarea>
-                    </div>
-
-                </div>
-
-                <button type="submit" class="submit-booking">
-                    Submit Booking Request
-                </button>
-
-                <p id="bookingMessage" class="booking-message" aria-live="polite"></p>
-
-                <p class="booking-disclaimer">
-                    Demo booking form: requests are not yet sent to real providers.
-                </p>
-
-            </form>
-        </section>
-
-
-        <!-- CUSTOMER BOOKING SUMMARY -->
-        <section class="booking-section customer-bookings">
-
-            <div class="section-heading">
-                <p class="eyebrow">YOUR ACTIVITY</p>
-                <h2>Recent Booking Requests</h2>
-                <p>Your demo booking requests will appear here.</p>
-            </div>
-
-            <div id="customerBookingList" class="booking-list">
-                <div class="empty-bookings">
-                    <h3>No booking requests yet</h3>
-                    <p>Your submitted demo requests will appear here.</p>
-                </div>
-            </div>
-
-        </section>
-
-
-        <!-- PROVIDER DASHBOARD -->
-        <section class="provider-dashboard">
-
-            <div class="section-heading">
-                <p class="eyebrow">FOR SERVICE PROVIDERS</p>
-                <h2>Manage Your Appointments</h2>
-                <p>A preview of the appointment management area.</p>
-            </div>
-
-            <div class="provider-stats">
-
-                <div class="provider-stat-card">
-                    <span>Today's Appointments</span>
-                    <h3>04</h3>
-                </div>
-
-                <div class="provider-stat-card">
-                    <span>Pending Requests</span>
-                    <h3>03</h3>
-                </div>
-
-                <div class="provider-stat-card">
-                    <span>Upcoming Appointments</span>
-                    <h3>08</h3>
-                </div>
-
-            </div>
-
-
-            <div class="appointment-panel">
-
-                <div class="appointment-panel-heading">
-                    <h3>Appointment Schedule</h3>
-
-                    <span class="demo-label">DEMO PREVIEW</span>
-                </div>
-
-                <div class="appointment-table-wrapper">
-                    <table class="appointment-table">
-
-                        <thead>
-                            <tr>
-                                <th>Customer</th>
-                                <th>Service</th>
-                                <th>Date</th>
-                                <th>Time</th>
-                                <th>Location</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-
-                            <tr>
-                                <td>Sarah Johnson</td>
-                                <td>Home Cleaning</td>
-                                <td>26 Dec 2026</td>
-                                <td>10:00 AM</td>
-                                <td>Lagos</td>
-                                <td><span class="status pending">Pending</span></td>
-                            </tr>
-
-                            <tr>
-                                <td>David James</td>
-                                <td>Website Design</td>
-                                <td>27 Dec 2026</td>
-                                <td>12:00 PM</td>
-                                <td>Online</td>
-                                <td><span class="status confirmed">Confirmed</span></td>
-                            </tr>
-
-                            <tr>
-                                <td>Amaka Peter</td>
-                                <td>Makeup</td>
-                                <td>28 Dec 2026</td>
-                                <td>2:00 PM</td>
-                                <td>Abuja</td>
-                                <td><span class="status pending">Pending</span></td>
-                            </tr>
-
-                        </tbody>
-
-                    </table>
-                </div>
-
-            </div>
-
-            <p class="provider-dashboard-note">
-                Provider appointment management, confirmations and
-                customer notifications will be connected to accounts
-                and the backend in a later development stage.
-            </p>
-
-        </section>
-
-    </main>
-
-
-    <!-- FOOTER -->
-    <footer class="site-footer">
-
-        <div class="footer-content">
-
-            <div>
-                <a href="index.html" class="logo">
-                    Trust<span>Link.</span>
-                </a>
-
-                <p>Discover. Connect. Trade. Grow.</p>
-            </div>
-
-            <div class="footer-links">
-                <a href="marketplace.html">Marketplace</a>
-                <a href="services.html">Services</a>
-                <a href="bookings.html">Booking</a>
-                <a href="careers.html">Careers</a>
-                <a href="travel.html">Travel & Explore</a>
-            </div>
-
-        </div>
-
-        <p class="copyright">
-            &copy; 2026 TrustLink. All rights reserved.
-        </p>
-
-    </footer>
-
-
-    <script src="bookings.js"></script>
-
-</body>
-</html>
+/* =========================================
+   TRUSTLINK BOOKINGS PAGE
+========================================= */
+
+:root {
+    --booking-purple: #7654E8;
+    --booking-light-purple: #A78BFA;
+    --booking-dark: #191522;
+    --booking-text: #292536;
+    --booking-muted: #777383;
+    --booking-border: #EAE7F1;
+    --booking-background: #F8F7FC;
+}
+
+/* PAGE BACKGROUND */
+
+body {
+    background: var(--booking-background);
+    color: var(--booking-text);
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.booking-hero {
+    position: relative;
+    padding: 85px 7%;
+    background: linear-gradient(120deg, #191522, #30234D);
+    overflow: hidden;
+}
+
+.booking-hero::after {
+    content: "";
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    right: 8%;
+    top: -130px;
+    border-radius: 50%;
+    background: rgba(167, 139, 250, 0.13);
+}
+
+.booking-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+}
+
+.booking-hero .eyebrow {
+    color: var(--booking-light-purple);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.booking-hero h1 {
+    color: #FFFFFF;
+    font-size: clamp(32px, 4.5vw, 52px);
+    line-height: 1.15;
+    margin-bottom: 18px;
+    max-width: 650px;
+}
+
+.booking-hero-content > p:not(.eyebrow) {
+    color: #D4D0DE;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 550px;
+    margin-bottom: 28px;
+}
+
+.booking-hero-button {
+    display: inline-block;
+    background: var(--booking-purple);
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 14px 25px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+
+.booking-hero-button:hover {
+    background: #6542D5;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   MAIN PAGE CONTAINER
+========================================= */
+
+.booking-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 55px auto 75px;
+}
+
+.booking-section,
+.provider-dashboard {
+    margin-bottom: 55px;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-heading .eyebrow {
+    color: var(--booking-purple);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    margin-bottom: 9px;
+}
+
+.section-heading h2 {
+    color: var(--booking-dark);
+    font-size: clamp(23px, 3vw, 30px);
+    margin-bottom: 9px;
+}
+
+.section-heading > p:last-child {
+    color: var(--booking-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   BOOKING FORM
+========================================= */
+
+.booking-form {
+    background: #FFFFFF;
+    border: 1px solid var(--booking-border);
+    border-radius: 13px;
+    padding: 32px;
+    box-shadow: 0 8px 28px rgba(35, 25, 65, 0.04);
+}
+
+.booking-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    color: var(--booking-text);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #DDD9E8;
+    border-radius: 7px;
+    padding: 13px 14px;
+    background: #FFFFFF;
+    color: var(--booking-text);
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input,
+.form-group select {
+    min-height: 46px;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #A29EAD;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--booking-purple);
+    box-shadow: 0 0 0 3px rgba(118, 84, 232, 0.10);
+}
+
+.submit-booking {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 7px;
+    background: var(--booking-purple);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.submit-booking:hover {
+    background: #6542D5;
+    transform: translateY(-1px);
+}
+
+.booking-message {
+    margin-top: 15px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.booking-disclaimer {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 6px;
+    background: #F5F2FC;
+    color: #70658C;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   CUSTOMER BOOKING REQUESTS
+========================================= */
+
+.booking-list {
+    display: grid;
+    gap: 14px;
+}
+
+.empty-bookings {
+    background: #FFFFFF;
+    border: 1px dashed #D8D1E8;
+    border-radius: 12px;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.empty-bookings h3 {
+    color: var(--booking-dark);
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.empty-bookings p {
+    color: var(--booking-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.booking-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 22px;
+    background: #FFFFFF;
+    border: 1px solid var(--booking-border);
+    border-radius: 11px;
+    box-shadow: 0 4px 15px rgba(35, 25, 65, 0.03);
+}
+
+.booking-card-details h3 {
+    color: var(--booking-dark);
+    font-size: 17px;
+    margin-bottom: 13px;
+}
+
+.booking-card-details p {
+    color: var(--booking-muted);
+    font-size: 13px;
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.booking-card-details strong {
+    color: var(--booking-text);
+}
+
+.booking-card-actions {
+    flex-shrink: 0;
+}
+
+/* =========================================
+   STATUS LABELS
+========================================= */
+
+.status {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.status.pending {
+    color: #9A6700;
+    background: #FFF3CD;
+}
+
+.status.confirmed {
+    color: #187443;
+    background: #DDF5E8;
+}
+
+/* =========================================
+   PROVIDER DASHBOARD
+========================================= */
+
+.provider-dashboard {
+    padding: 32px;
+    background: #FFFFFF;
+    border: 1px solid var(--booking-border);
+    border-radius: 13px;
+    box-shadow: 0 8px 28px rgba(35, 25, 65, 0.04);
+}
+
+.provider-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.provider-stat-card {
+    padding: 22px;
+    border: 1px solid var(--booking-border);
+    border-radius: 10px;
+    background: #FBFAFE;
+}
+
+.provider-stat-card span {
+    display: block;
+    color: var(--booking-muted);
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.provider-stat-card h3 {
+    color: var(--booking-purple);
+    font-size: 30px;
+}
+
+/* =========================================
+   APPOINTMENT TABLE
+========================================= */
+
+.appointment-panel {
+    border: 1px solid var(--booking-border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.appointment-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: #FBFAFE;
+    border-bottom: 1px solid var(--booking-border);
+}
+
+.appointment-panel-heading h3 {
+    color: var(--booking-dark);
+    font-size: 16px;
+}
+
+.demo-label {
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #EEE8FC;
+    color: var(--booking-purple);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.appointment-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.appointment-table {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.appointment-table th {
+    padding: 15px;
+    background: #F8F7FC;
+    color: #625D70;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.appointment-table td {
+    padding: 16px 15px;
+    border-top: 1px solid #F0EDF5;
+    color: var(--booking-text);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.appointment-table tbody tr:hover {
+    background: #FBFAFE;
+}
+
+.provider-dashboard-note {
+    margin-top: 20px;
+    padding: 14px 16px;
+    border-radius: 7px;
+    background: #F5F2FC;
+    color: #70658C;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.site-footer {
+    background: #17151F;
+    color: #FFFFFF;
+    padding: 38px 7% 20px;
+}
+
+.site-footer .footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    text-align: center;
+}
+
+.site-footer .logo {
+    color: #FFFFFF;
+    font-size: 26px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.site-footer .logo span {
+    color: var(--booking-light-purple);
+}
+
+.site-footer .footer-content p {
+    color: #C6C1D1;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.site-footer .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+}
+
+.site-footer .footer-links a {
+    color: #D0CCDA;
+    font-size: 12px;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.site-footer .footer-links a:hover {
+    color: var(--booking-light-purple);
+}
+
+.site-footer .copyright {
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    color: #AAA5B7;
+    text-align: center;
+    font-size: 11px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+    .booking-hero {
+        padding: 70px 6%;
+    }
+
+    .booking-container {
+        width: 92%;
+    }
+
+    .booking-form {
+        padding: 25px;
+    }
+
+    .provider-dashboard {
+        padding: 25px;
+    }
+
+    .provider-stats {
+        gap: 12px;
+    }
+
+    .provider-stat-card {
+        padding: 17px;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+    .booking-hero {
+        padding: 55px 6%;
+    }
+
+    .booking-hero h1 {
+        font-size: 32px;
+    }
+
+    .booking-hero-content > p:not(.eyebrow) {
+        font-size: 14px;
+    }
+
+    .booking-container {
+        width: 92%;
+        margin: 35px auto 50px;
+    }
+
+    .booking-section,
+    .provider-dashboard {
+        margin-bottom: 38px;
+    }
+
+    .booking-form {
+        padding: 19px;
+    }
+
+    .booking-form-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .form-group.full-width {
+        grid-column: auto;
+    }
+
+    .submit-booking {
+        width: 100%;
+    }
+
+    .booking-card {
+        flex-direction: column;
+        padding: 18px;
+        gap: 12px;
+    }
+
+    .provider-dashboard {
+        padding: 19px;
+    }
+
+    .provider-stats {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .provider-stat-card {
+        padding: 16px;
+    }
+
+    .provider-stat-card h3 {
+        font-size: 25px;
+    }
+
+    .appointment-panel-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .site-footer {
+        padding: 32px 5% 18px;
+    }
+
+    .site-footer .footer-links {
+        gap: 12px 16px;
+    }
+}
