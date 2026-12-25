@@ -1,144 +1,244 @@
+
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* =================================
+   GLOBAL AUTHENTICATION STYLES
+================================= */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
+
 body {
     font-family: 'DM Sans', sans-serif;
-    background: #f7f6fc;
+    background: #f7f5fc;
     color: #211b39;
+    overflow-x: hidden;
 }
+
+.logo {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    color: #30206f;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #8755ee;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+.form-group input {
+    max-width: 100%;
+    min-width: 0;
+}
+
+a {
+    overflow-wrap: anywhere;
+}
+
+/* =================================
+   SIGNUP HEADER
+================================= */
+
 .signup-header {
-    height: 78px;
+    min-height: 78px;
     padding: 0 7%;
     display: flex;
     align-items: center;
     justify-content: space-between;
     background: #fff;
 }
-.logo {
-    font-family: 'Manrope', sans-serif;
+
+.signup-header .logo {
     font-size: 27px;
-    font-weight: 800;
-    color: #30206f;
-    text-decoration: none;
 }
-.logo span {
-    color: #8755ee;
-}
+
 .home-link {
     color: #665b82;
     text-decoration: none;
     font-size: 14px;
     font-weight: 600;
 }
+
+/* =================================
+   SIGNUP PAGE LAYOUT
+================================= */
+
 .signup-layout {
     display: grid;
     grid-template-columns: 0.9fr 1.1fr;
     min-height: calc(100vh - 78px);
 }
+
 .signup-showcase {
     position: relative;
+    isolation: isolate;
     overflow: hidden;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 90px 9%;
+    padding: 75px 9%;
     color: #fff;
-    background: linear-gradient(145deg, #24115e, #5530b8 55%, #8755ee);
+    background: linear-gradient(
+        145deg,
+        #1d104e 0%,
+        #43218f 48%,
+        #8755ee 100%
+    );
 }
+
+.signup-showcase::before,
+.signup-showcase::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.signup-showcase::before {
+    width: 420px;
+    height: 420px;
+    right: -220px;
+    top: 5%;
+}
+
+.signup-showcase::after {
+    width: 550px;
+    height: 550px;
+    right: -270px;
+    top: 10%;
+}
+
 .showcase-content {
     position: relative;
     z-index: 2;
 }
+
 .eyebrow,
 .form-label {
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 2px;
 }
+
 .eyebrow {
     color: #d9c9ff;
 }
+
 .showcase-content h1 {
     font-family: 'Manrope', sans-serif;
     font-size: clamp(38px, 4.2vw, 59px);
     line-height: 1.15;
-    margin: 28px 0;
+    margin: 25px 0;
+    overflow-wrap: break-word;
 }
+
 .showcase-content h1 span {
     color: #d5c3ff;
 }
+
 .showcase-content > p {
     max-width: 440px;
     color: #e5dcff;
     line-height: 1.9;
     font-size: 15px;
 }
+
 .showcase-features {
-    margin-top: 42px;
+    margin-top: 35px;
     display: grid;
-    gap: 19px;
+    gap: 16px;
     font-size: 14px;
     color: #f2edff;
 }
+
 .showcase-footer {
     position: relative;
     z-index: 2;
+    margin-top: 45px;
     font-size: 12px;
     color: #e3d8ff;
 }
-.showcase-decoration {
+
+/* Signup showcase floating feature cards */
+
+.signup-showcase .showcase-decoration {
     position: absolute;
     border: 1px solid rgba(255,255,255,0.13);
     border-radius: 50%;
 }
-.decoration-one {
+
+.signup-showcase .decoration-one {
     width: 350px;
     height: 350px;
     right: -170px;
     top: 10%;
 }
-.decoration-two {
+
+.signup-showcase .decoration-two {
     width: 500px;
     height: 500px;
     right: -240px;
     top: 5%;
 }
+
+/* =================================
+   SIGNUP FORM SECTION
+================================= */
+
 .signup-form-section {
     padding: 55px 7%;
     display: flex;
     justify-content: center;
     align-items: center;
 }
+
 .signup-card {
     width: 100%;
     max-width: 540px;
+    min-width: 0;
     background: #fff;
     padding: 40px;
+    border: 1px solid #eee9f8;
     border-radius: 22px;
-    box-shadow: 0 15px 55px rgba(49, 29, 100, 0.07);
+    box-shadow: 0 18px 55px rgba(49, 29, 100, 0.08);
 }
+
 .form-heading {
     margin-bottom: 30px;
 }
+
 .form-label {
     color: #8054dd;
 }
+
 .form-heading h2 {
     font-family: 'Manrope', sans-serif;
     font-size: 29px;
     margin: 10px 0;
+    overflow-wrap: break-word;
 }
+
 .form-heading p {
     color: #817b92;
     font-size: 13px;
     line-height: 1.7;
 }
+
 .form-group {
     margin-bottom: 19px;
+    min-width: 0;
 }
+
 .form-group > label,
 .role-heading > div > label {
     display: block;
@@ -146,35 +246,52 @@ body {
     font-weight: 700;
     margin-bottom: 9px;
 }
+
 .form-group input {
     width: 100%;
-    height: 48px;
+    height: 49px;
     border: 1px solid #e4e0ed;
-    border-radius: 9px;
+    border-radius: 10px;
     padding: 0 14px;
-    font-family: inherit;
+    background: #fdfcff;
     font-size: 13px;
     outline: none;
     transition: 0.2s;
 }
+
+.form-group input::placeholder {
+    color: #aaa3b9;
+}
+
 .form-group input:focus {
     border-color: #8054dd;
-    box-shadow: 0 0 0 3px rgba(128,84,221,0.09);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(128,84,221,0.10);
 }
+
+/* =================================
+   ACCOUNT ROLE SELECTION
+================================= */
+
 .role-heading {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
     margin: 27px 0 15px;
 }
+
 .role-heading > div > label {
     margin-bottom: 5px;
 }
+
 .role-heading p {
     font-size: 12px;
     color: #898398;
 }
+
 .optional-tag {
+    flex-shrink: 0;
     font-size: 9px;
     font-weight: 800;
     letter-spacing: 1px;
@@ -183,39 +300,47 @@ body {
     padding: 7px 10px;
     border-radius: 20px;
 }
+
 .role-options {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
 }
+
 .role-card {
     position: relative;
     display: flex;
     align-items: center;
     gap: 10px;
     min-height: 70px;
+    min-width: 0;
     padding: 11px;
     border: 1px solid #e9e5f1;
     border-radius: 11px;
     cursor: pointer;
     transition: 0.2s ease;
 }
+
 .role-card:hover {
     border-color: #a58ae8;
     background: #faf8ff;
 }
+
 .role-card:has(input:checked) {
     border-color: #8054dd;
     background: #f5f0ff;
 }
+
 .role-card input {
     position: absolute;
     opacity: 0;
     pointer-events: none;
 }
+
 .role-icon {
     width: 35px;
     height: 35px;
+    flex-shrink: 0;
     border-radius: 9px;
     background: #f0eaff;
     display: flex;
@@ -223,36 +348,50 @@ body {
     align-items: center;
     font-size: 17px;
 }
+
 .role-text {
     display: flex;
     flex-direction: column;
     gap: 4px;
+    min-width: 0;
 }
+
 .role-text strong {
     font-size: 11px;
 }
+
 .role-text small {
     font-size: 10px;
     color: #8a8498;
+    overflow-wrap: anywhere;
 }
+
 .role-check {
     display: none;
     margin-left: auto;
     color: #7046c9;
     font-weight: 800;
 }
+
 .role-card:has(input:checked) .role-check {
     display: block;
 }
+
 .access-note {
     font-size: 11px;
     color: #827b91;
     line-height: 1.7;
     margin: 13px 0 23px;
 }
+
+/* =================================
+   TERMS, MESSAGES AND BUTTONS
+================================= */
+
 .terms-group {
     margin: 17px 0;
 }
+
 .terms-group label {
     display: flex;
     gap: 9px;
@@ -261,151 +400,570 @@ body {
     line-height: 1.6;
     color: #777187;
 }
+
 .terms-group input {
     margin-top: 3px;
+    flex-shrink: 0;
     accent-color: #7046c9;
 }
-#formMessage {
+
+#formMessage,
+.form-message {
     font-size: 12px;
-    line-height: 1.5;
+    line-height: 1.6;
     margin-bottom: 12px;
+    overflow-wrap: anywhere;
 }
-.signup-button {
+
+.signup-button,
+.auth-button {
     width: 100%;
-    height: 51px;
+    min-height: 51px;
     border: none;
-    border-radius: 10px;
+    border-radius: 11px;
     background: linear-gradient(100deg, #5530b8, #8755ee);
     color: #fff;
-    font-family: inherit;
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
-    transition: 0.25s;
+    transition: 0.25s ease;
 }
+
 .signup-button span {
     margin-left: 8px;
 }
-.signup-button:hover {
+
+.signup-button:hover,
+.auth-button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(85,48,184,0.22);
+    box-shadow: 0 9px 24px rgba(85,48,184,0.25);
 }
+
+.signup-button:disabled,
+.auth-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
 .login-prompt {
     text-align: center;
     margin-top: 23px;
     font-size: 12px;
     color: #817b92;
+    line-height: 1.7;
 }
+
 .login-prompt a {
     color: #7046c9;
     font-weight: 800;
     text-decoration: none;
     margin-left: 4px;
 }
-@media (max-width: 900px) {
+
+/* =================================
+   LOGIN PAGE HEADER
+================================= */
+
+.navbar {
+    position: relative;
+    z-index: 10;
+}
+
+.navbar .logo {
+    font-family: 'Manrope', sans-serif;
+}
+
+/* =================================
+   LOGIN PAGE LAYOUT
+================================= */
+
+.auth-container {
+    width: 100%;
+    min-height: calc(100vh - 75px);
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    align-items: stretch;
+    background: #f7f5fc;
+}
+
+/* Left welcome panel */
+
+.auth-intro {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 75px 10%;
+    color: #fff;
+    background: linear-gradient(
+        145deg,
+        #1b1049 0%,
+        #41218e 48%,
+        #8654ed 100%
+    );
+}
+
+.auth-intro::before,
+.auth-intro::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.auth-intro::before {
+    width: 440px;
+    height: 440px;
+    right: -210px;
+    top: -100px;
+}
+
+.auth-intro::after {
+    width: 580px;
+    height: 580px;
+    right: -280px;
+    bottom: -220px;
+}
+
+.auth-intro > * {
+    position: relative;
+    z-index: 1;
+}
+
+.auth-intro .eyebrow {
+    color: #ddceff;
+    margin-bottom: 18px;
+}
+
+.auth-intro h1 {
+    max-width: 600px;
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(38px, 4.3vw, 61px);
+    font-weight: 800;
+    line-height: 1.14;
+    margin-bottom: 23px;
+    overflow-wrap: break-word;
+}
+
+.auth-intro h1 span {
+    color: #d6c4ff;
+}
+
+.auth-intro > p {
+    max-width: 470px;
+    color: #e8e0ff;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* Login page feature highlights */
+
+.auth-highlight {
+    max-width: 490px;
+    margin-top: 23px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    border: 1px solid rgba(255,255,255,0.19);
+    border-radius: 15px;
+    background: rgba(255,255,255,0.10);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 12px 30px rgba(15,7,48,0.10);
+}
+
+.auth-highlight > span {
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 11px;
+    background: rgba(255,255,255,0.17);
+    font-size: 19px;
+}
+
+.auth-highlight h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.auth-highlight p {
+    color: #e5dcff;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* =================================
+   LOGIN FORM AREA
+================================= */
+
+.auth-form-section {
+    min-width: 0;
+    padding: 65px 8%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(circle at 90% 10%, #eee5ff 0, transparent 34%),
+        #f8f6fd;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 460px;
+    min-width: 0;
+    padding: 43px;
+    border: 1px solid #eee8f8;
+    border-radius: 23px;
+    background: #fff;
+    box-shadow: 0 20px 65px rgba(47,27,96,0.10);
+}
+
+.auth-card h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 30px;
+    line-height: 1.25;
+    color: #26194c;
+    margin-bottom: 10px;
+    overflow-wrap: break-word;
+}
+
+.auth-card > p {
+    color: #817b92;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.auth-card .form-group {
+    margin-bottom: 21px;
+}
+
+.auth-card .form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #34284f;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.auth-card .form-group input {
+    width: 100%;
+    height: 52px;
+    padding: 0 15px;
+    border: 1px solid #e5e0ef;
+    border-radius: 11px;
+    background: #fdfcff;
+    color: #302447;
+    font-size: 13px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.auth-card .form-group input:focus {
+    border-color: #8054dd;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(128,84,221,0.10);
+}
+
+.auth-card .form-group input::placeholder {
+    color: #aaa3b9;
+}
+
+/* Password field */
+
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+.password-wrapper input {
+    padding-right: 65px !important;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 14px;
+    border: none;
+    background: transparent;
+    color: #7046c9;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.password-toggle:hover {
+    color: #43218e;
+}
+
+/* Forgot password */
+
+.forgot-password {
+    display: inline-block;
+    margin-top: 3px;
+    color: #7046c9;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+/* Login button */
+
+.auth-card .auth-button {
+    margin-top: 13px;
+    min-height: 53px;
+    font-size: 14px;
+    letter-spacing: 0.2px;
+}
+
+/* Login messages */
+
+.auth-card .form-message {
+    margin-top: 14px;
+    margin-bottom: 0;
+    font-size: 12px;
+}
+
+/* Signup link below login */
+
+.auth-switch {
+    margin-top: 27px;
+    padding-top: 22px;
+    border-top: 1px solid #eeeaf5;
+    text-align: center;
+    color: #817b92;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.auth-switch a {
+    color: #7046c9;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.auth-switch a:hover {
+    text-decoration: underline;
+}
+
+/* =================================
+   TABLET RESPONSIVENESS
+================================= */
+
+@media (max-width: 1000px) {
+
     .signup-layout {
         grid-template-columns: 1fr;
     }
+
     .signup-showcase {
+        min-height: 410px;
         padding: 55px 8%;
-        min-height: 390px;
     }
-    .showcase-content h1 {
-        font-size: 42px;
+
+    .auth-container {
+        grid-template-columns: 1fr;
     }
-    .signup-form-section {
-        padding: 40px 20px;
+
+    .auth-intro {
+        padding: 65px 8%;
+        min-height: 440px;
+    }
+
+    .auth-form-section {
+        padding: 55px 25px;
+    }
+
+    .auth-card {
+        max-width: 520px;
     }
 }
-@media (max-width: 520px) {
+
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        overflow-x: hidden;
+    }
+
     .signup-header {
+        min-height: 68px;
         padding: 0 6%;
-        height: 68px;
     }
+
+    .signup-header .logo {
+        font-size: 23px;
+    }
+
+    .home-link {
+        font-size: 12px;
+    }
+
     .signup-showcase {
-        min-height: 350px;
-        padding: 45px 7%;
+        min-height: auto;
+        padding: 43px 7%;
     }
+
     .showcase-content h1 {
-        font-size: 35px;
+        font-size: clamp(32px, 9vw, 42px);
+        margin: 18px 0;
     }
+
     .showcase-content > p {
         font-size: 13px;
+        line-height: 1.8;
     }
+
+    .showcase-features {
+        margin-top: 25px;
+        gap: 12px;
+        font-size: 12px;
+    }
+
+    .showcase-footer {
+        margin-top: 30px;
+    }
+
+    .signup-form-section {
+        padding: 30px 15px;
+    }
+
     .signup-card {
-        padding: 27px 19px;
+        padding: 28px 20px;
+        border-radius: 17px;
     }
+
     .form-heading h2 {
         font-size: 25px;
     }
+
     .role-options {
         grid-template-columns: 1fr;
     }
-}
-/* TrustLink welcome panel visual showcase */
-.signup-showcase {
-    isolation: isolate;
-}
-.signup-showcase::before {
-    content: "🛍️  SHOP & DISCOVER     ✦     💼  CAREER OPPORTUNITIES";
-    position: absolute;
-    z-index: 1;
-    right: 7%;
-    bottom: 390px;
-    width: 80%;
-    max-width: 420px;
-    padding: 25px 18px;
-    border: 1px solid rgba(255,255,255,0.25);
-    border-radius: 16px;
-    background: rgba(255,255,255,0.13);
-    backdrop-filter: blur(12px);
-    color: #fff;
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 2;
-    box-shadow: 0 15px 35px rgba(20,10,60,0.15);
-    transform: rotate(-3deg);
-}
-.signup-showcase::after {
-    content: "✈️  TRAVEL & EXPLORE     ✦     🛠️  FIND SERVICES";
-    position: absolute;
-    z-index: 1;
-    right: 12%;
-    bottom: 320px;
-    width: 75%;
-    max-width: 390px;
-    padding: 23px 18px;
-    border: 1px solid rgba(255,255,255,0.3);
-    border-radius: 16px;
-    background: rgba(255,255,255,0.19);
-    backdrop-filter: blur(12px);
-    color: #fff;
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 2;
-    box-shadow: 0 15px 35px rgba(20,10,60,0.18);
-    transform: rotate(3deg);
-}
-@media (max-width: 900px) {
-    .signup-showcase::before {
-        bottom: 105px;
-        right: 5%;
+
+    .role-heading {
+        align-items: flex-start;
     }
-    .signup-showcase::after {
-        bottom: 35px;
-        right: 10%;
+
+    .role-text strong {
+        font-size: 12px;
     }
-    .showcase-footer {
-        position: relative;
-        z-index: 2;
-        margin-top: 170px;
+
+    .role-text small {
+        font-size: 11px;
+    }
+
+    /* Login mobile layout */
+
+    .auth-container {
+        display: flex;
+        flex-direction: column;
+        min-height: auto;
+    }
+
+    .auth-intro {
+        min-height: auto;
+        padding: 48px 7% 38px;
+    }
+
+    .auth-intro h1 {
+        font-size: clamp(32px, 9vw, 43px);
+        margin-bottom: 17px;
+    }
+
+    .auth-intro > p {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .auth-highlight {
+        margin-top: 16px;
+        padding: 14px;
+        gap: 12px;
+    }
+
+    .auth-highlight h3 {
+        font-size: 13px;
+    }
+
+    .auth-highlight p {
+        font-size: 11px;
+    }
+
+    .auth-form-section {
+        padding: 32px 15px 45px;
+    }
+
+    .auth-card {
+        padding: 29px 21px;
+        border-radius: 18px;
+    }
+
+    .auth-card h2 {
+        font-size: 26px;
+    }
+
+    .auth-card > p {
+        font-size: 12px;
+        margin-bottom: 25px;
+    }
+
+    .auth-card .form-group input {
+        height: 49px;
+        font-size: 13px;
+    }
+
+    .auth-card .auth-button {
+        min-height: 50px;
     }
 }
-@media (max-width: 520px) {
-    .signup-showcase::before,
-    .signup-showcase::after {
-        font-size: 10px;
-        width: 90%;
-        right: 5%;
+
+/* =================================
+   SMALL MOBILE SCREENS
+================================= */
+
+@media (max-width: 380px) {
+
+    .signup-card,
+    .auth-card {
+        padding: 24px 16px;
+    }
+
+    .showcase-content h1,
+    .auth-intro h1 {
+        font-size: 31px;
+    }
+
+    .auth-intro {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .auth-form-section {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .role-card {
+        gap: 8px;
+        padding: 9px;
     }
 }
