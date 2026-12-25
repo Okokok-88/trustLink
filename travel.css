@@ -457,27 +457,42 @@ body {
     color: #5D3BC9 !important;
 }
 
+
 .travel-footer {
     padding: 45px 8%;
     text-align: center;
-    background: #24213F;
-    color: white;
+    background: #17152B;
+    color: #FFFFFF;
 }
 
-.travel-footer > a {
-    color: white;
+.travel-footer .footer-content {
+    text-align: center;
 }
 
-.travel-footer p {
+.travel-footer .footer-content h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: #FFFFFF;
+    margin: 0 0 12px;
+}
+
+.travel-footer .footer-content h2 span {
+    color: #7654E8;
+}
+
+.travel-footer .footer-content p {
     color: #D1CDE3;
     font-size: 14px;
+    margin: 10px 0;
 }
 
-.travel-footer small {
-    display: block;
+.travel-footer .footer-content p:last-child {
     margin-top: 20px;
     color: #AAA5C3;
+    font-size: 13px;
 }
+
 
 @keyframes travelFade {
     from {
