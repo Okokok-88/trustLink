@@ -1,0 +1,359 @@
+
+/* SERVICES PAGE */
+
+.services-hero {
+    min-height: 420px;
+    padding: 90px 8%;
+    display: flex;
+    align-items: center;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(169, 138, 255, 0.25), transparent 30%),
+        linear-gradient(120deg, #211b2b, #38245e);
+    color: #fff;
+}
+
+.services-hero-content {
+    max-width: 720px;
+}
+
+.services-hero .eyebrow,
+.services-categories .section-heading > span,
+.service-listings .section-heading > span {
+    color: #a98aff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.services-hero h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.12;
+    margin: 18px 0;
+}
+
+.services-hero h1 span {
+    color: #b69aff;
+}
+
+.services-hero p {
+    max-width: 550px;
+    color: #e1dbea;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.services-search {
+    display: flex;
+    max-width: 620px;
+    background: #fff;
+    padding: 7px;
+    border-radius: 10px;
+    gap: 8px;
+}
+
+.services-search input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    padding: 14px;
+    font-size: 14px;
+}
+
+.services-search button {
+    border: none;
+    background: #6841b5;
+    color: #fff;
+    padding: 0 24px;
+    border-radius: 7px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.services-search button:hover,
+.service-button:hover {
+    background: #4f2d96;
+}
+
+/* CATEGORIES */
+
+.services-categories,
+.service-listings {
+    padding: 75px 7%;
+}
+
+.services-categories {
+    background: #faf9fc;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    color: #211b2b;
+    font-size: clamp(25px, 3vw, 36px);
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: #77717f;
+    line-height: 1.7;
+}
+
+.service-category-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.service-category {
+    border: 1px solid #e5dff0;
+    background: #fff;
+    color: #51465f;
+    padding: 13px 20px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.service-category:hover,
+.service-category.active {
+    background: #6841b5;
+    border-color: #6841b5;
+    color: #fff;
+}
+
+/* SERVICE LISTINGS */
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px;
+}
+
+.service-card {
+    background: #fff;
+    border: 1px solid #eeeaf3;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 5px 22px rgba(35, 23, 55, 0.05);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(35, 23, 55, 0.11);
+}
+
+.service-card > img {
+    display: block;
+    width: 100%;
+    height: 215px;
+    object-fit: cover;
+}
+
+.service-card-content {
+    padding: 22px;
+}
+
+.service-type {
+    display: inline-block;
+    color: #6841b5;
+    background: #f1ebff;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.service-card h3 {
+    color: #292231;
+    font-size: 19px;
+    margin: 15px 0 9px;
+}
+
+.service-card-content > p {
+    color: #77717f;
+    font-size: 13px;
+    line-height: 1.7;
+    min-height: 65px;
+}
+
+.service-price {
+    color: #35234f;
+    font-weight: 800;
+    font-size: 16px;
+    margin: 18px 0;
+}
+
+.service-button {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background: #6841b5;
+    color: #fff;
+    padding: 13px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.25s ease;
+}
+
+.services-notice {
+    text-align: center;
+    color: #898390;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 35px;
+}
+
+/* PROVIDER BANNER */
+
+.provider-banner {
+    margin: 20px 7% 75px;
+    padding: 45px;
+    background: linear-gradient(120deg, #211b2b, #493078);
+    border-radius: 15px;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.provider-banner span {
+    color: #c1aaff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.provider-banner h2 {
+    font-size: 26px;
+    margin: 12px 0;
+}
+
+.provider-banner p {
+    color: #e2dbea;
+    line-height: 1.7;
+}
+
+.provider-banner a {
+    flex-shrink: 0;
+    text-decoration: none;
+    background: #fff;
+    color: #493078;
+    padding: 15px 22px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 800;
+    transition: 0.25s ease;
+}
+
+.provider-banner a:hover {
+    background: #e9ddff;
+    color: #352052;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+    .service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .services-hero {
+        padding: 75px 6%;
+    }
+
+    .provider-banner {
+        padding: 32px;
+    }
+}
+
+@media (max-width: 600px) {
+    .services-hero {
+        min-height: 380px;
+        padding: 65px 6%;
+    }
+
+    .services-hero h1 {
+        font-size: 39px;
+    }
+
+    .services-search {
+        flex-direction: column;
+        background: transparent;
+        padding: 0;
+    }
+
+    .services-search input {
+        width: 100%;
+        min-height: 50px;
+        border-radius: 7px;
+        box-sizing: border-box;
+    }
+
+    .services-search button {
+        min-height: 48px;
+    }
+
+    .services-categories,
+    .service-listings {
+        padding: 55px 5%;
+    }
+
+    .service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+    }
+
+    .service-card > img {
+        height: 145px;
+    }
+
+    .service-card-content {
+        padding: 13px;
+    }
+
+    .service-card h3 {
+        font-size: 15px;
+    }
+
+    .service-card-content > p {
+        font-size: 12px;
+        min-height: 85px;
+    }
+
+    .service-type {
+        font-size: 9px;
+    }
+
+    .service-price {
+        font-size: 14px;
+    }
+
+    .service-button {
+        padding: 11px 6px;
+        font-size: 11px;
+    }
+
+    .provider-banner {
+        margin: 10px 5% 50px;
+        padding: 28px 22px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .provider-banner h2 {
+        font-size: 22px;
+    }
+}
