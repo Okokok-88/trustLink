@@ -27,8 +27,7 @@ loginForm.addEventListener("submit", async function (event) {
     const password = passwordInput.value;
 
     if (!supabase) {
-        loginMessage.textContent =
-            "Connection error. Please refresh and try again.";
+        loginMessage.textContent = "Connection error. Please refresh and try again.";
         loginMessage.style.color = "#e53935";
         return;
     }
@@ -46,35 +45,71 @@ loginForm.addEventListener("submit", async function (event) {
     loginMessage.textContent = "Signing you in...";
 
     try {
-        let result;
+        let session;
 
         if (identifier.includes("@")) {
             // Email login
-            result = await supabase.auth.signInWithPassword({
+            const { data, error } = await supabase.auth.signInWithPassword({
                 email: identifier,
-                password: password
+                password
             });
 
-        } else if (/^\+?[0-9\s()-]{7,20}$/.test(identifier)) {
-            // Phone login
-            result = await supabase.auth.signInWithPassword({
-                phone: identifier.replace(/[\s()-]/g, ""),
-                password: password
+            if (error) throw error;
+            session = data.session;
+
+        } else if (identifier.startsWith("+")) {
+            // International-format phone login
+            const { data, error } = await supabase.auth.signInWithPassword({
+                phone: identifier.replace(/[^\d+]/g, ""),
+                password
             });
+
+            if (error) throw error;
+            session = data.session;
 
         } else {
-            throw new Error(
-                "Username login is not active yet. Please use your email address or registered phone number for now."
+            // Username login through the Edge Function
+            const { data, error } = await supabase.functions.invoke(
+                "username-login",
+                {
+                    body: {
+                        username: identifier,
+                        password
+                    }
+                }
             );
+
+            if (error) throw error;
+
+            if (!data || !data.session) {
+                throw new Error(
+                    data?.error || "Unable to sign in. Please try again."
+                );
+            }
+
+            // Save the returned session in the browser
+            const { data: sessionData, error: sessionError } =
+                await supabase.auth.setSession({
+                    access_token: data.session.access_token,
+                    refresh_token: data.session.refresh_token
+                });
+
+            if (sessionError) throw sessionError;
+            session = sessionData.session;
         }
 
-        if (result.error) {
-            throw result.error;
+        if (!session) {
+            throw new Error("Login could not be completed. Please try again.");
         }
 
         loginMessage.style.color = "#16834a";
         loginMessage.textContent =
             "Welcome back! You have successfully signed in to TrustLink.";
+
+        // Redirect to homepage after successful login
+        setTimeout(() => {
+            window.location.href = "index.html";
+        }, 1200);
 
     } catch (error) {
         console.error("TrustLink login error:", error);
@@ -88,13 +123,13 @@ loginForm.addEventListener("submit", async function (event) {
     }
 });
 
-// Password recovery
+// Password recovery (email only)
 forgotPassword.addEventListener("click", async function (event) {
     event.preventDefault();
 
     const identifier = loginIdentifier.value.trim();
 
-    if (!identifier || !identifier.includes("@")) {
+    if (!identifier.includes("@")) {
         loginMessage.style.color = "#e53935";
         loginMessage.textContent =
             "Please enter your email address to reset your password.";
@@ -105,17 +140,13 @@ forgotPassword.addEventListener("click", async function (event) {
     loginMessage.textContent = "Sending password recovery email...";
 
     try {
-        const { error } = await supabase.auth.resetPasswordForEmail(
-            identifier
-        );
+        const { error } = await supabase.auth.resetPasswordForEmail(identifier);
 
-        if (error) {
-            throw error;
-        }
+        if (error) throw error;
 
         loginMessage.style.color = "#16834a";
         loginMessage.textContent =
-            "If an account exists for this email, a password recovery link will be sent.";
+            "If an account exists for this email, a recovery link will be sent.";
 
     } catch (error) {
         console.error("Password recovery error:", error);
