@@ -1,10 +1,6 @@
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 
-/* ========================================
-   TRUSTLINK TRAVEL - GLOBAL STYLES
-======================================== */
-
 :root {
     --travel-purple: #7654E8;
     --travel-dark: #24213F;
@@ -19,19 +15,15 @@ body {
     margin: 0;
     font-family: 'DM Sans', sans-serif;
     color: var(--travel-dark);
-    background: #FFFFFF;
+    background: #fff;
 }
-
-/* ========================================
-   NAVIGATION
-======================================== */
 
 .travel-navbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 18px 7%;
-    background: #FFFFFF;
+    background: white;
     box-shadow: 0 3px 20px rgba(36, 33, 63, 0.06);
     position: sticky;
     top: 0;
@@ -77,24 +69,15 @@ body {
     border-radius: 30px;
 }
 
-/* ========================================
-   HERO SECTION
-======================================== */
-
 .travel-hero {
     min-height: 540px;
     display: flex;
     align-items: center;
     padding: 60px 8%;
-    color: #FFFFFF;
+    color: white;
     background:
-        linear-gradient(
-            90deg,
-            rgba(25, 24, 54, 0.82),
-            rgba(25, 24, 54, 0.12)
-        ),
-        url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1800')
-        center/cover no-repeat;
+        linear-gradient(90deg, rgba(25, 24, 54, 0.82), rgba(25, 24, 54, 0.12)),
+        url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1800') center/cover no-repeat;
 }
 
 .travel-hero-content {
@@ -127,7 +110,7 @@ body {
     font-size: 17px;
     line-height: 1.8;
     max-width: 530px;
-    color: rgba(255, 255, 255, 0.9);
+    color: rgba(255,255,255,0.9);
     margin-bottom: 32px;
 }
 
@@ -135,7 +118,7 @@ body {
     display: inline-block;
     padding: 15px 28px;
     background: var(--travel-orange);
-    color: #FFFFFF;
+    color: white;
     border-radius: 30px;
     font-weight: 700;
     text-decoration: none;
@@ -146,10 +129,6 @@ body {
     background: var(--travel-purple);
     transform: translateY(-3px);
 }
-
-/* ========================================
-   TRAVEL INTRODUCTION
-======================================== */
 
 .travel-intro,
 .travel-discovery {
@@ -174,10 +153,6 @@ body {
     margin-bottom: 40px;
 }
 
-/* ========================================
-   TRAVEL CATEGORY CARDS
-======================================== */
-
 .travel-category-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -194,7 +169,7 @@ body {
     display: flex;
     align-items: flex-end;
     text-decoration: none;
-    color: #FFFFFF;
+    color: white;
     transition: transform 0.35s, box-shadow 0.35s;
 }
 
@@ -220,10 +195,7 @@ body {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-        transparent 5%,
-        rgba(18, 17, 40, 0.88)
-    );
+    background: linear-gradient(transparent 5%, rgba(18, 17, 40, 0.88));
 }
 
 .travel-card-overlay {
@@ -243,7 +215,7 @@ body {
 }
 
 .travel-card-overlay p {
-    color: rgba(255, 255, 255, 0.88);
+    color: rgba(255,255,255,0.88);
     font-size: 13px;
     line-height: 1.6;
     margin-bottom: 16px;
@@ -253,10 +225,6 @@ body {
     font-size: 13px;
     color: #FFC18F;
 }
-
-/* ========================================
-   FLIGHT BOOKING SECTION
-======================================== */
 
 .travel-booking-section {
     padding: 80px 8%;
@@ -272,7 +240,7 @@ body {
     max-width: 1100px;
     margin: 35px auto 0;
     padding: 32px;
-    background: #FFFFFF;
+    background: #fff;
     border-radius: 22px;
     box-shadow: 0 12px 40px rgba(36, 33, 63, 0.09);
 }
@@ -288,13 +256,13 @@ body {
     display: flex;
     align-items: center;
     gap: 9px;
-    color: #34304F;
+    color: #34304f;
     font-weight: 600;
     cursor: pointer;
 }
 
 .flight-trip-options input {
-    accent-color: var(--travel-purple);
+    accent-color: #7654E8;
     width: 17px;
     height: 17px;
 }
@@ -313,7 +281,7 @@ body {
 .flight-search-fields label {
     display: block;
     margin-bottom: 9px;
-    color: #45415F;
+    color: #45415f;
     font-size: 13px;
     font-weight: 700;
 }
@@ -324,9 +292,9 @@ body {
     min-width: 0;
     box-sizing: border-box;
     padding: 14px 10px;
-    border: 1px solid #E5E2EF;
+    border: 1px solid #e5e2ef;
     border-radius: 10px;
-    background: #FAF9FD;
+    background: #faf9fd;
     color: #292541;
     font: inherit;
     font-size: 13px;
@@ -345,35 +313,35 @@ body {
     margin-bottom: 5px;
     border: none;
     border-radius: 50%;
-    background: #F0EBFF;
-    color: var(--travel-purple);
+    background: #f0ebff;
+    color: #7654E8;
     font-size: 22px;
     cursor: pointer;
 }
 
 .swap-flight-button:hover {
-    background: var(--travel-purple);
-    color: #FFFFFF;
+    background: #7654E8;
+    color: #fff;
 }
 
-.flight-search-submit,
-#flightSearchButton {
+#flightSearchButton,
+.flight-search-submit {
     display: block;
     width: 100%;
     margin-top: 28px;
     padding: 16px;
     border: none;
     border-radius: 12px;
-    background: linear-gradient(110deg, #7654E8, #A17CF4);
-    color: #FFFFFF;
+    background: linear-gradient(110deg, #7654E8, #a17cf4);
+    color: white;
     font-size: 16px;
     font-weight: 700;
     cursor: pointer;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.flight-search-submit:hover,
-#flightSearchButton:hover {
+#flightSearchButton:hover,
+.flight-search-submit:hover {
     transform: translateY(-2px);
     box-shadow: 0 8px 20px rgba(118, 84, 232, 0.2);
 }
@@ -385,10 +353,6 @@ body {
     font-size: 14px;
     line-height: 1.6;
 }
-
-/* ========================================
-   TRAVEL DISCOVERY FEATURES
-======================================== */
 
 .travel-feature-grid {
     display: grid;
@@ -441,21 +405,12 @@ body {
     line-height: 1.7;
 }
 
-/* ========================================
-   TRAVEL BUSINESS & PARTNERSHIP
-======================================== */
-
 .travel-partner-banner {
     margin: 40px 8% 80px;
     padding: 50px;
     border-radius: 25px;
-    background: linear-gradient(
-        115deg,
-        #7654E8,
-        #A16AE8,
-        #EF7EAC
-    );
-    color: #FFFFFF;
+    background: linear-gradient(115deg, #7654E8, #A16AE8, #EF7EAC);
+    color: white;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -480,48 +435,37 @@ body {
     max-width: 500px;
 }
 
-/* Travel Partner Button - Corrected */
+/* ONLY VISIBILITY FIX: TRAVEL PARTNER BUTTON */
 
 .travel-partner-banner a {
     flex-shrink: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: #24213F;
-    color: #FFFFFF;
+    background: white !important;
+    color: #7654E8 !important;
     text-decoration: none;
     padding: 15px 25px;
-    border: 1px solid #24213F;
     border-radius: 30px;
     font-size: 13px;
     font-weight: 800;
-    transition: all 0.3s ease;
 }
 
 .travel-partner-banner a:visited {
-    color: #FFFFFF;
+    color: #7654E8 !important;
 }
 
 .travel-partner-banner a:hover {
-    background: #FFFFFF;
-    color: #24213F;
-    border-color: #FFFFFF;
-    transform: translateY(-3px);
+    background: #F1EDFF !important;
+    color: #5D3BC9 !important;
 }
-
-/* ========================================
-   FOOTER
-======================================== */
 
 .travel-footer {
     padding: 45px 8%;
     text-align: center;
     background: #24213F;
-    color: #FFFFFF;
+    color: white;
 }
 
 .travel-footer > a {
-    color: #FFFFFF;
+    color: white;
 }
 
 .travel-footer p {
@@ -535,10 +479,6 @@ body {
     color: #AAA5C3;
 }
 
-/* ========================================
-   ANIMATIONS
-======================================== */
-
 @keyframes travelFade {
     from {
         opacity: 0;
@@ -551,12 +491,7 @@ body {
     }
 }
 
-/* ========================================
-   TABLET RESPONSIVENESS
-======================================== */
-
 @media (max-width: 900px) {
-
     .travel-category-grid,
     .travel-feature-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -573,18 +508,9 @@ body {
     .travel-hero {
         min-height: 460px;
     }
-
-    .travel-partner-banner {
-        padding: 35px;
-    }
 }
 
-/* ========================================
-   MOBILE RESPONSIVENESS
-======================================== */
-
 @media (max-width: 600px) {
-
     .travel-navbar {
         padding: 15px 5%;
         flex-wrap: wrap;
@@ -667,8 +593,6 @@ body {
     }
 
     .travel-partner-banner a {
-        width: 100%;
-        box-sizing: border-box;
         text-align: center;
     }
 }
