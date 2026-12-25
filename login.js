@@ -6,7 +6,7 @@ const loginMessage = document.getElementById("loginMessage");
 const forgotPassword = document.getElementById("forgotPassword");
 const loginIdentifier = document.getElementById("loginIdentifier");
 
-const supabase = window.supabaseClient;
+const supabaseClient = window.supabaseClient;
 
 // Show or hide password
 togglePassword.addEventListener("click", function () {
