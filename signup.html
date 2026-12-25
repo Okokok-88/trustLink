@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,60 +8,103 @@
     <link rel="stylesheet" href="auth.css">
 </head>
 <body>
+
 <header class="signup-header">
     <a href="index.html" class="logo">Trust<span>Link.</span></a>
     <a href="index.html" class="home-link">← Back to Home</a>
 </header>
+
 <main class="signup-layout">
+
     <section class="signup-showcase">
         <div class="showcase-content">
+
             <span class="eyebrow">WELCOME TO TRUSTLINK</span>
+
             <h1>One account.<br>
                 <span>Endless possibilities.</span>
             </h1>
+
             <p>
                 Discover opportunities, shop from vendors, connect with
                 professionals, find jobs and plan your next adventure.
                 Everything comes together here.
             </p>
+
             <div class="showcase-features">
                 <div>✦ Discover products and services</div>
                 <div>✦ Connect with opportunities</div>
                 <div>✦ Book travel and experiences</div>
                 <div>✦ Build and grow your business</div>
             </div>
+
             <div class="showcase-decoration decoration-one"></div>
             <div class="showcase-decoration decoration-two"></div>
+
         </div>
+
         <div class="showcase-footer">
             Your world. Your opportunities. Your TrustLink.
         </div>
     </section>
+
     <section class="signup-form-section">
+
         <div class="signup-card">
+
             <div class="form-heading">
                 <span class="form-label">GET STARTED</span>
                 <h2>Create your account</h2>
                 <p>Join TrustLink and explore everything we have to offer.</p>
             </div>
+
             <form id="signupForm">
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="fullname">Full name</label>
-                        <input type="text" id="fullname"
-                            placeholder="Your full name" required>
-                    </div>
+
+                <div class="form-group">
+                    <label for="fullname">Full name</label>
+                    <input
+                        type="text"
+                        id="fullname"
+                        placeholder="Your full name"
+                        autocomplete="name"
+                        required>
                 </div>
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Choose a unique username"
+                        autocomplete="username"
+                        minlength="3"
+                        maxlength="20"
+                        pattern="[A-Za-z0-9_]+"
+                        title="Use only letters, numbers and underscores."
+                        required>
+                    <small>3–20 characters. Letters, numbers and underscores only.</small>
+                </div>
+
                 <div class="form-group">
                     <label for="email">Email address</label>
-                    <input type="email" id="email"
-                        placeholder="name@example.com" required>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="name@example.com"
+                        autocomplete="email"
+                        required>
                 </div>
+
                 <div class="form-group">
                     <label for="phone">Phone number</label>
-                    <input type="tel" id="phone"
-                        placeholder="Enter your phone number" required>
+                    <input
+                        type="tel"
+                        id="phone"
+                        placeholder="e.g. +2348012345678"
+                        autocomplete="tel"
+                        required>
                 </div>
+
                 <div class="role-heading">
                     <div>
                         <label>How would you like to use TrustLink?</label>
@@ -68,7 +112,9 @@
                     </div>
                     <span class="optional-tag">FLEXIBLE</span>
                 </div>
+
                 <div class="role-options">
+
                     <label class="role-card">
                         <input type="checkbox" name="roles" value="customer">
                         <span class="role-icon">🛍️</span>
@@ -78,6 +124,7 @@
                         </span>
                         <span class="role-check">✓</span>
                     </label>
+
                     <label class="role-card">
                         <input type="checkbox" name="roles" value="provider">
                         <span class="role-icon">🛠️</span>
@@ -87,6 +134,7 @@
                         </span>
                         <span class="role-check">✓</span>
                     </label>
+
                     <label class="role-card">
                         <input type="checkbox" name="roles" value="vendor">
                         <span class="role-icon">🏪</span>
@@ -96,6 +144,7 @@
                         </span>
                         <span class="role-check">✓</span>
                     </label>
+
                     <label class="role-card">
                         <input type="checkbox" name="roles" value="jobseeker">
                         <span class="role-icon">💼</span>
@@ -105,6 +154,7 @@
                         </span>
                         <span class="role-check">✓</span>
                     </label>
+
                     <label class="role-card">
                         <input type="checkbox" name="roles" value="employer">
                         <span class="role-icon">🤝</span>
@@ -114,41 +164,63 @@
                         </span>
                         <span class="role-check">✓</span>
                     </label>
+
                 </div>
+
                 <p class="access-note">
                     Your selections won't restrict your access to other
                     TrustLink features. You can update your preferences later.
                 </p>
+
                 <div class="form-group">
                     <label for="password">Create password</label>
-                    <input type="password" id="password"
-                        placeholder="At least 8 characters" required>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="At least 8 characters"
+                        autocomplete="new-password"
+                        required>
                 </div>
+
                 <div class="form-group">
                     <label for="confirmPassword">Confirm password</label>
-                    <input type="password" id="confirmPassword"
-                        placeholder="Enter your password again" required>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Enter your password again"
+                        autocomplete="new-password"
+                        required>
                 </div>
+
                 <div class="terms-group">
                     <label>
                         <input type="checkbox" id="terms" required>
                         <span>I agree to the Terms and Conditions and Privacy Policy.</span>
                     </label>
                 </div>
+
                 <p id="formMessage"></p>
+
                 <button type="submit" class="signup-button">
                     Create My Account <span>→</span>
                 </button>
+
             </form>
+
             <div class="login-prompt">
                 Already have an account?
                 <a href="login.html">Sign in</a>
             </div>
+
         </div>
+
     </section>
+
 </main>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabaseClient.js"></script>
 <script src="signup.js"></script>
+
 </body>
 </html>
