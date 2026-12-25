@@ -1,5 +1,7 @@
 ```css
-/* MARKETPLACE NAVIGATION */
+/* =================================
+   MARKETPLACE NAVIGATION
+================================= */
 
 .market-nav {
     display: flex;
@@ -36,7 +38,9 @@
     margin-left: 5px;
 }
 
-/* MARKETPLACE HERO */
+/* =================================
+   MARKETPLACE HERO
+================================= */
 
 .market-hero {
     margin: 25px auto;
@@ -50,6 +54,7 @@
     overflow: hidden;
     background: linear-gradient(115deg, #7654E8, #A66BEA, #F18BAF);
     color: white;
+    box-sizing: border-box;
 }
 
 .market-hero-content {
@@ -99,7 +104,9 @@
     font-size: 72px;
 }
 
-/* SEARCH BAR */
+/* =================================
+   SEARCH BAR
+================================= */
 
 .market-search {
     width: 92%;
@@ -133,7 +140,9 @@
     cursor: pointer;
 }
 
-/* SECTION HEADINGS */
+/* =================================
+   SECTION HEADINGS
+================================= */
 
 .market-categories,
 .market-products {
@@ -157,7 +166,9 @@
     margin-top: 6px;
 }
 
-/* CATEGORIES */
+/* =================================
+   PRODUCT CATEGORIES
+================================= */
 
 .category-list {
     display: flex;
@@ -191,7 +202,9 @@
     border-color: #7654E8;
 }
 
-/* PRODUCT GRID */
+/* =================================
+   PRODUCT GRID
+================================= */
 
 .product-grid {
     display: grid;
@@ -279,7 +292,9 @@
     color: white;
 }
 
-/* DEMONSTRATION NOTICE */
+/* =================================
+   MARKETPLACE NOTICE
+================================= */
 
 .market-notice {
     margin-top: 25px;
@@ -290,13 +305,103 @@
     padding: 0 12px;
 }
 
-/* FOOTER */
+/* =================================
+   TRAVEL & TRIPS CATEGORY CARD
+================================= */
 
-.marketplace-page .footer {
+.travel-category-link {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 22px;
+    margin: 22px 0;
+    background: linear-gradient(120deg, #7654E8, #A68AF5, #FF719D);
+    color: white;
+    text-decoration: none;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(118, 84, 232, 0.18);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.travel-category-link:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(118, 84, 232, 0.25);
+}
+
+.travel-category-icon {
+    font-size: 32px;
+}
+
+.travel-category-link strong {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.travel-category-link small {
+    display: block;
+    color: rgba(255,255,255,0.9);
+    font-size: 12px;
+}
+
+.travel-category-arrow {
+    margin-left: auto;
+    font-size: 22px;
+}
+
+/* =================================
+   TRUSTLINK FOOTER
+================================= */
+
+body .marketplace-footer {
+    width: 100%;
+    box-sizing: border-box;
+    background: #17151F !important;
+    color: #FFFFFF;
+    text-align: center !important;
+    padding: 40px 20px 28px;
     margin-top: 55px;
 }
 
-/* MEDIUM DESKTOP */
+body .marketplace-footer .footer-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center !important;
+    margin: 0 auto;
+}
+
+body .marketplace-footer .footer-content h2 {
+    color: #FFFFFF !important;
+    font-family: 'Manrope', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    margin: 0 0 10px;
+    text-align: center;
+}
+
+body .marketplace-footer .footer-content h2 span {
+    color: #A78BFA !important;
+}
+
+body .marketplace-footer .footer-content p {
+    color: #D0CBDC !important;
+    font-size: 13px;
+    margin: 5px 0;
+    text-align: center;
+}
+
+body .marketplace-footer .footer-content .footer-copyright {
+    color: #A9A4B5 !important;
+    font-size: 11px;
+    margin-top: 18px;
+}
+
+/* =================================
+   MEDIUM DESKTOP
+================================= */
 
 @media (max-width: 1100px) {
     .product-grid {
@@ -313,7 +418,9 @@
     }
 }
 
-/* TABLETS */
+/* =================================
+   TABLETS
+================================= */
 
 @media (max-width: 900px) {
     .product-grid {
@@ -341,9 +448,12 @@
     }
 }
 
-/* MOBILE PHONES */
+/* =================================
+   MOBILE PHONES
+================================= */
 
 @media (max-width: 650px) {
+
     .market-nav {
         display: none;
     }
@@ -413,49 +523,7 @@
         font-size: 8px;
         margin-bottom: 4px;
     }
-```css
-/* CENTRED TRUSTLINK FOOTER */
 
-.marketplace-footer {
-    background: #17151F;
-    color: #FFFFFF;
-    text-align: center;
-    padding: 38px 20px 25px;
-    margin-top: 55px;
-}
-
-.marketplace-footer .footer-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-}
-
-.marketplace-footer .footer-content h2 {
-    color: #FFFFFF;
-    font-family: 'Manrope', sans-serif;
-    font-size: 27px;
-    font-weight: 800;
-    margin: 0 0 10px;
-}
-
-.marketplace-footer .footer-content h2 span {
-    color: #A78BFA;
-}
-
-.marketplace-footer .footer-content p {
-    color: #D0CBDC;
-    font-size: 13px;
-    margin: 5px 0;
-}
-
-.marketplace-footer .footer-content .footer-copyright {
-    margin-top: 18px;
-    font-size: 11px;
-    color: #A9A4B5;
-}
-```
     .product-details h3 {
         font-size: 10px;
         line-height: 1.3;
@@ -515,11 +583,27 @@
     .travel-category-arrow {
         font-size: 18px;
     }
+
+    .marketplace-footer {
+        padding: 35px 15px 25px;
+        margin-top: 40px;
+    }
+
+    .marketplace-footer .footer-content h2 {
+        font-size: 24px;
+    }
+
+    .marketplace-footer .footer-content p {
+        font-size: 12px;
+    }
 }
 
-/* VERY SMALL PHONES */
+/* =================================
+   VERY SMALL PHONES
+================================= */
 
 @media (max-width: 360px) {
+
     .product-grid {
         gap: 4px;
     }
@@ -543,47 +627,5 @@
     .add-cart {
         font-size: 7px;
     }
-}
-
-/* TRAVEL & TRIPS CATEGORY CARD */
-
-.travel-category-link {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    padding: 18px 22px;
-    margin: 22px 0;
-    background: linear-gradient(120deg, #7654E8, #A68AF5, #FF719D);
-    color: white;
-    text-decoration: none;
-    border-radius: 16px;
-    box-shadow: 0 8px 24px rgba(118, 84, 232, 0.18);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.travel-category-link:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 28px rgba(118, 84, 232, 0.25);
-}
-
-.travel-category-icon {
-    font-size: 32px;
-}
-
-.travel-category-link strong {
-    display: block;
-    font-size: 16px;
-    margin-bottom: 4px;
-}
-
-.travel-category-link small {
-    display: block;
-    color: rgba(255, 255, 255, 0.9);
-    font-size: 12px;
-}
-
-.travel-category-arrow {
-    margin-left: auto;
-    font-size: 22px;
 }
 ```
