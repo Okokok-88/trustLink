@@ -1,461 +1,503 @@
 
 /* =========================================
-   TRUSTLINK BOOKINGS — BOLD PURPLE DESIGN
+   TRUSTLINK BOOKINGS PAGE
 ========================================= */
 
 :root {
     --booking-purple: #7654E8;
-    --booking-deep: #542BC4;
-    --booking-light: #A78BFA;
-    --booking-pale: #F4F0FF;
-    --booking-ink: #21183A;
-    --booking-muted: #77718A;
-    --booking-white: #FFFFFF;
-    --booking-border: #EAE5F5;
-    --booking-shadow: 0 18px 45px rgba(76, 43, 150, 0.10);
+    --booking-light-purple: #A78BFA;
+    --booking-dark: #191522;
+    --booking-text: #292536;
+    --booking-muted: #777383;
+    --booking-border: #EAE7F1;
+    --booking-background: #F8F7FC;
 }
 
-body:has(#bookingForm) {
-    background: #F8F7FC;
-    color: var(--booking-ink);
-}
+/* PAGE BACKGROUND */
 
-/* =========================================
-   NAVIGATION
-========================================= */
-
-body:has(#bookingForm) .navbar {
-    background: rgba(255, 255, 255, 0.96);
-    border-bottom: 1px solid rgba(118, 84, 232, 0.10);
-    box-shadow: 0 4px 22px rgba(42, 24, 82, 0.04);
-    position: relative;
-    z-index: 5;
-}
-
-body:has(#bookingForm) .navbar .logo {
-    font-weight: 800;
-    letter-spacing: -1px;
-}
-
-body:has(#bookingForm) .navbar .logo span {
-    color: var(--booking-purple);
+body {
+    background: var(--booking-background);
+    color: var(--booking-text);
 }
 
 /* =========================================
    HERO SECTION
 ========================================= */
 
-body:has(#bookingForm) .booking-hero,
-body:has(#bookingForm) main > section:first-of-type {
+.booking-hero {
     position: relative;
-    overflow: hidden;
     padding: 85px 7%;
-    color: white;
-    background:
-        radial-gradient(circle at 85% 15%, rgba(196, 169, 255, 0.35), transparent 28%),
-        radial-gradient(circle at 10% 100%, rgba(255, 255, 255, 0.12), transparent 30%),
-        linear-gradient(125deg, #392078 0%, #6841D4 48%, #9875F5 100%);
+    background: linear-gradient(120deg, #191522, #30234D);
+    overflow: hidden;
 }
 
-body:has(#bookingForm) .booking-hero::before,
-body:has(#bookingForm) main > section:first-of-type::before {
+.booking-hero::after {
     content: "";
     position: absolute;
-    width: 300px;
-    height: 300px;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 50%;
-    top: -145px;
+    width: 320px;
+    height: 320px;
     right: 8%;
-    box-shadow:
-        0 0 0 35px rgba(255,255,255,0.035),
-        0 0 0 75px rgba(255,255,255,0.025);
-    pointer-events: none;
+    top: -130px;
+    border-radius: 50%;
+    background: rgba(167, 139, 250, 0.13);
 }
 
-body:has(#bookingForm) .booking-hero h1,
-body:has(#bookingForm) main > section:first-of-type h1 {
-    max-width: 750px;
-    color: white;
-    font-size: clamp(2.5rem, 5vw, 4.3rem);
-    line-height: 1.08;
-    letter-spacing: -2px;
-    font-weight: 850;
-    margin-bottom: 20px;
+.booking-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
 }
 
-body:has(#bookingForm) .booking-hero p,
-body:has(#bookingForm) main > section:first-of-type p {
-    max-width: 620px;
-    color: rgba(255,255,255,0.84);
-    font-size: 1.05rem;
+.booking-hero .eyebrow {
+    color: var(--booking-light-purple);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.booking-hero h1 {
+    color: #FFFFFF;
+    font-size: clamp(32px, 4.5vw, 52px);
+    line-height: 1.15;
+    margin-bottom: 18px;
+    max-width: 650px;
+}
+
+.booking-hero-content > p:not(.eyebrow) {
+    color: #D4D0DE;
+    font-size: 16px;
     line-height: 1.8;
+    max-width: 550px;
+    margin-bottom: 28px;
 }
 
-body:has(#bookingForm) .booking-hero .btn,
-body:has(#bookingForm) .booking-hero a,
-body:has(#bookingForm) main > section:first-of-type a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 18px;
-    padding: 15px 27px;
-    border-radius: 12px;
-    background: white;
-    color: #5B35C5;
-    font-weight: 800;
+.booking-hero-button {
+    display: inline-block;
+    background: var(--booking-purple);
+    color: #FFFFFF;
     text-decoration: none;
-    box-shadow: 0 10px 25px rgba(29, 14, 69, 0.20);
+    padding: 14px 25px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
     transition: 0.25s ease;
 }
 
-body:has(#bookingForm) .booking-hero a:hover,
-body:has(#bookingForm) main > section:first-of-type a:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 15px 30px rgba(29, 14, 69, 0.25);
+.booking-hero-button:hover {
+    background: #6542D5;
+    transform: translateY(-2px);
 }
 
 /* =========================================
-   GENERAL SECTION STYLING
+   MAIN PAGE CONTAINER
 ========================================= */
 
-body:has(#bookingForm) main > section {
-    padding: 65px 7%;
+.booking-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 55px auto 75px;
 }
 
-body:has(#bookingForm) section h2 {
-    color: var(--booking-ink);
-    font-size: clamp(1.7rem, 3vw, 2.3rem);
-    font-weight: 850;
-    letter-spacing: -0.8px;
-    margin-bottom: 12px;
+.booking-section,
+.provider-dashboard {
+    margin-bottom: 55px;
 }
 
-body:has(#bookingForm) section h3 {
-    color: var(--booking-ink);
+.section-heading {
+    margin-bottom: 25px;
 }
 
-body:has(#bookingForm) section p {
+.section-heading .eyebrow {
+    color: var(--booking-purple);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    margin-bottom: 9px;
+}
+
+.section-heading h2 {
+    color: var(--booking-dark);
+    font-size: clamp(23px, 3vw, 30px);
+    margin-bottom: 9px;
+}
+
+.section-heading > p:last-child {
     color: var(--booking-muted);
-    line-height: 1.7;
+    font-size: 14px;
+    line-height: 1.6;
 }
 
 /* =========================================
    BOOKING FORM
 ========================================= */
 
-body:has(#bookingForm) section:has(#bookingForm) {
-    position: relative;
-    background:
-        radial-gradient(circle at 100% 0%, rgba(167, 139, 250, 0.12), transparent 30%),
-        #F8F7FC;
+.booking-form {
+    background: #FFFFFF;
+    border: 1px solid var(--booking-border);
+    border-radius: 13px;
+    padding: 32px;
+    box-shadow: 0 8px 28px rgba(35, 25, 65, 0.04);
 }
 
-body:has(#bookingForm) #bookingForm {
-    max-width: 1050px;
-    margin: 30px auto 0;
-    padding: 38px;
+.booking-form-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 22px;
-    background: white;
-    border: 1px solid rgba(118, 84, 232, 0.12);
-    border-radius: 22px;
-    box-shadow: var(--booking-shadow);
-    position: relative;
 }
 
-body:has(#bookingForm) #bookingForm label {
-    display: block;
-    color: #443A5E;
-    font-size: 0.91rem;
-    font-weight: 750;
+.form-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    color: var(--booking-text);
+    font-size: 13px;
+    font-weight: 600;
     margin-bottom: 9px;
 }
 
-body:has(#bookingForm) #bookingForm input,
-body:has(#bookingForm) #bookingForm select,
-body:has(#bookingForm) #bookingForm textarea {
+.form-group input,
+.form-group select,
+.form-group textarea {
     width: 100%;
-    min-height: 49px;
-    padding: 13px 15px;
-    border: 1px solid #E4DFF0;
-    border-radius: 10px;
-    background: #FBFAFE;
-    color: var(--booking-ink);
-    font: inherit;
+    box-sizing: border-box;
+    border: 1px solid #DDD9E8;
+    border-radius: 7px;
+    padding: 13px 14px;
+    background: #FFFFFF;
+    color: var(--booking-text);
+    font-family: inherit;
+    font-size: 13px;
     outline: none;
-    transition: 0.2s ease;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-body:has(#bookingForm) #bookingForm textarea {
-    min-height: 120px;
+.form-group input,
+.form-group select {
+    min-height: 46px;
+}
+
+.form-group textarea {
     resize: vertical;
+    min-height: 110px;
 }
 
-body:has(#bookingForm) #bookingForm input:focus,
-body:has(#bookingForm) #bookingForm select:focus,
-body:has(#bookingForm) #bookingForm textarea:focus {
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #A29EAD;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
     border-color: var(--booking-purple);
-    background: white;
-    box-shadow: 0 0 0 4px rgba(118, 84, 232, 0.12);
+    box-shadow: 0 0 0 3px rgba(118, 84, 232, 0.10);
 }
 
-body:has(#bookingForm) #bookingForm input::placeholder,
-body:has(#bookingForm) #bookingForm textarea::placeholder {
-    color: #AAA4B8;
-}
-
-body:has(#bookingForm) #bookingForm button,
-body:has(#bookingForm) #bookingForm .submit-booking {
-    grid-column: 1 / -1;
-    width: 100%;
-    min-height: 54px;
+.submit-booking {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 14px 25px;
     border: none;
-    border-radius: 12px;
-    color: white;
-    background: linear-gradient(110deg, #5D35C9, #8C65F0);
-    font-size: 1rem;
-    font-weight: 800;
+    border-radius: 7px;
+    background: var(--booking-purple);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 10px 22px rgba(104, 65, 212, 0.23);
     transition: 0.25s ease;
 }
 
-body:has(#bookingForm) #bookingForm button:hover,
-body:has(#bookingForm) #bookingForm .submit-booking:hover {
-    transform: translateY(-2px);
-    background: linear-gradient(110deg, #4925AE, #7654E8);
-    box-shadow: 0 14px 26px rgba(104, 65, 212, 0.30);
+.submit-booking:hover {
+    background: #6542D5;
+    transform: translateY(-1px);
 }
 
-body:has(#bookingForm) #bookingMessage {
+.booking-message {
     margin-top: 15px;
-    font-weight: 700;
+    font-size: 13px;
+    line-height: 1.5;
 }
 
-body:has(#bookingForm) .booking-disclaimer {
-    max-width: 1050px;
-    margin: 18px auto 0;
-    padding: 15px 18px;
-    border-left: 4px solid var(--booking-light);
-    border-radius: 8px;
-    background: #F0EBFF;
-    color: #62547F;
-    font-size: 0.9rem;
+.booking-disclaimer {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 6px;
+    background: #F5F2FC;
+    color: #70658C;
+    font-size: 12px;
+    line-height: 1.6;
 }
 
 /* =========================================
    CUSTOMER BOOKING REQUESTS
 ========================================= */
 
-body:has(#bookingForm) section:has(#customerBookingList) {
-    background: white;
-}
-
-body:has(#bookingForm) #customerBookingList {
+.booking-list {
     display: grid;
-    gap: 15px;
-    margin-top: 25px;
+    gap: 14px;
 }
 
-body:has(#bookingForm) .empty-bookings {
-    padding: 35px 25px;
+.empty-bookings {
+    background: #FFFFFF;
+    border: 1px dashed #D8D1E8;
+    border-radius: 12px;
+    padding: 35px 20px;
     text-align: center;
-    border: 1px dashed #CFC3F0;
-    border-radius: 17px;
-    background: linear-gradient(135deg, #F8F5FF, #FFFFFF);
 }
 
-body:has(#bookingForm) .empty-bookings h3 {
+.empty-bookings h3 {
+    color: var(--booking-dark);
+    font-size: 17px;
     margin-bottom: 8px;
-    color: #4D329A;
 }
 
-body:has(#bookingForm) .booking-card {
+.empty-bookings p {
+    color: var(--booking-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.booking-card {
     display: flex;
-    align-items: center;
     justify-content: space-between;
+    align-items: flex-start;
     gap: 20px;
-    padding: 23px;
+    padding: 22px;
+    background: #FFFFFF;
     border: 1px solid var(--booking-border);
-    border-left: 5px solid var(--booking-purple);
-    border-radius: 15px;
-    background: white;
-    box-shadow: 0 7px 22px rgba(54, 35, 100, 0.06);
-    transition: 0.2s ease;
+    border-radius: 11px;
+    box-shadow: 0 4px 15px rgba(35, 25, 65, 0.03);
 }
 
-body:has(#bookingForm) .booking-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 13px 28px rgba(76, 43, 150, 0.11);
+.booking-card-details h3 {
+    color: var(--booking-dark);
+    font-size: 17px;
+    margin-bottom: 13px;
 }
 
-body:has(#bookingForm) .booking-card-details h3 {
-    margin-bottom: 12px;
-    font-size: 1.1rem;
+.booking-card-details p {
+    color: var(--booking-muted);
+    font-size: 13px;
+    margin-bottom: 8px;
+    line-height: 1.5;
 }
 
-body:has(#bookingForm) .booking-card-details p {
-    margin: 5px 0;
-    font-size: 0.91rem;
+.booking-card-details strong {
+    color: var(--booking-text);
 }
 
-body:has(#bookingForm) .booking-card-details strong {
-    color: #443A5E;
+.booking-card-actions {
+    flex-shrink: 0;
 }
 
 /* =========================================
    STATUS LABELS
 ========================================= */
 
-body:has(#bookingForm) .status {
-    display: inline-flex;
-    align-items: center;
-    padding: 8px 14px;
+.status {
+    display: inline-block;
+    padding: 7px 12px;
     border-radius: 30px;
-    font-size: 0.78rem;
-    font-weight: 800;
-    white-space: nowrap;
+    font-size: 11px;
+    font-weight: 700;
 }
 
-body:has(#bookingForm) .status.pending {
-    color: #946000;
-    background: #FFF3D5;
+.status.pending {
+    color: #9A6700;
+    background: #FFF3CD;
 }
 
-body:has(#bookingForm) .status.confirmed {
-    color: #16734A;
-    background: #DDF8E9;
+.status.confirmed {
+    color: #187443;
+    background: #DDF5E8;
 }
 
 /* =========================================
    PROVIDER DASHBOARD
 ========================================= */
 
-body:has(#bookingForm) .provider-dashboard {
-    background:
-        radial-gradient(circle at 100% 0%, rgba(167, 139, 250, 0.13), transparent 30%),
-        #F3F0FA;
-}
-
-body:has(#bookingForm) .provider-dashboard table {
-    width: 100%;
-    margin-top: 25px;
-    border-collapse: separate;
-    border-spacing: 0;
-    overflow: hidden;
-    background: white;
+.provider-dashboard {
+    padding: 32px;
+    background: #FFFFFF;
     border: 1px solid var(--booking-border);
-    border-radius: 15px;
-    box-shadow: 0 8px 25px rgba(54, 35, 100, 0.06);
+    border-radius: 13px;
+    box-shadow: 0 8px 28px rgba(35, 25, 65, 0.04);
 }
 
-body:has(#bookingForm) .provider-dashboard th {
-    padding: 17px 18px;
-    background: linear-gradient(110deg, #5530B8, #8060DF);
-    color: white;
-    text-align: left;
-    font-size: 0.88rem;
-    font-weight: 800;
-}
-
-body:has(#bookingForm) .provider-dashboard td {
-    padding: 17px 18px;
-    border-bottom: 1px solid #EEEAF5;
-    color: #554D68;
-    font-size: 0.9rem;
-}
-
-body:has(#bookingForm) .provider-dashboard tbody tr:last-child td {
-    border-bottom: none;
-}
-
-body:has(#bookingForm) .provider-dashboard tbody tr:hover {
-    background: #F8F5FF;
-}
-
-body:has(#bookingForm) .provider-dashboard > p {
-    margin-top: 20px;
-    padding: 15px 18px;
-    border-radius: 10px;
-    background: #EDE7FF;
-    color: #5B4692;
-    font-size: 0.9rem;
-}
-
-/* Dashboard statistic cards */
-
-body:has(#bookingForm) .provider-dashboard .dashboard-stats,
-body:has(#bookingForm) .provider-dashboard .stats-grid,
-body:has(#bookingForm) .provider-dashboard .stats-container {
+.provider-stats {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
-    margin: 25px 0;
+    gap: 16px;
+    margin-bottom: 30px;
 }
 
-body:has(#bookingForm) .provider-dashboard .stat-card,
-body:has(#bookingForm) .provider-dashboard .stat,
-body:has(#bookingForm) .provider-dashboard .dashboard-card {
-    padding: 25px;
-    border-radius: 16px;
-    background: linear-gradient(135deg, #5932BF, #9270F1);
-    color: white;
-    box-shadow: 0 12px 25px rgba(91, 50, 191, 0.18);
+.provider-stat-card {
+    padding: 22px;
+    border: 1px solid var(--booking-border);
+    border-radius: 10px;
+    background: #FBFAFE;
 }
 
-body:has(#bookingForm) .provider-dashboard .stat-card h3,
-body:has(#bookingForm) .provider-dashboard .stat h3,
-body:has(#bookingForm) .provider-dashboard .dashboard-card h3 {
-    color: white;
-    font-size: 0.9rem;
-    font-weight: 650;
+.provider-stat-card span {
+    display: block;
+    color: var(--booking-muted);
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 12px;
 }
 
-body:has(#bookingForm) .provider-dashboard .stat-card p,
-body:has(#bookingForm) .provider-dashboard .stat p,
-body:has(#bookingForm) .provider-dashboard .dashboard-card p {
-    color: white;
-    font-size: 2rem;
-    font-weight: 850;
-    margin-top: 8px;
+.provider-stat-card h3 {
+    color: var(--booking-purple);
+    font-size: 30px;
+}
+
+/* =========================================
+   APPOINTMENT TABLE
+========================================= */
+
+.appointment-panel {
+    border: 1px solid var(--booking-border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.appointment-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: #FBFAFE;
+    border-bottom: 1px solid var(--booking-border);
+}
+
+.appointment-panel-heading h3 {
+    color: var(--booking-dark);
+    font-size: 16px;
+}
+
+.demo-label {
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #EEE8FC;
+    color: var(--booking-purple);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.appointment-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.appointment-table {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.appointment-table th {
+    padding: 15px;
+    background: #F8F7FC;
+    color: #625D70;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.appointment-table td {
+    padding: 16px 15px;
+    border-top: 1px solid #F0EDF5;
+    color: var(--booking-text);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.appointment-table tbody tr:hover {
+    background: #FBFAFE;
+}
+
+.provider-dashboard-note {
+    margin-top: 20px;
+    padding: 14px 16px;
+    border-radius: 7px;
+    background: #F5F2FC;
+    color: #70658C;
+    font-size: 12px;
+    line-height: 1.7;
 }
 
 /* =========================================
    FOOTER
 ========================================= */
 
-body:has(#bookingForm) .site-footer {
-    padding: 38px 20px;
-    background: #171222;
-    color: white;
+.site-footer {
+    background: #17151F;
+    color: #FFFFFF;
+    padding: 38px 7% 20px;
+}
+
+.site-footer .footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
     text-align: center;
 }
 
-body:has(#bookingForm) .site-footer .logo {
-    color: white;
-    font-size: 1.8rem;
-    font-weight: 850;
+.site-footer .logo {
+    color: #FFFFFF;
+    font-size: 26px;
+    font-weight: 800;
     text-decoration: none;
 }
 
-body:has(#bookingForm) .site-footer .logo span {
-    color: #A78BFA;
+.site-footer .logo span {
+    color: var(--booking-light-purple);
 }
 
-body:has(#bookingForm) .site-footer p {
-    color: #C2BBD2;
-    margin: 10px 0;
+.site-footer .footer-content p {
+    color: #C6C1D1;
+    font-size: 13px;
+    margin-top: 8px;
 }
 
-body:has(#bookingForm) .site-footer a {
-    color: #DDD3FF;
+.site-footer .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+}
+
+.site-footer .footer-links a {
+    color: #D0CCDA;
+    font-size: 12px;
     text-decoration: none;
+    transition: color 0.2s;
 }
 
-body:has(#bookingForm) .site-footer a:hover {
-    color: white;
+.site-footer .footer-links a:hover {
+    color: var(--booking-light-purple);
+}
+
+.site-footer .copyright {
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    color: #AAA5B7;
+    text-align: center;
+    font-size: 11px;
 }
 
 /* =========================================
@@ -463,17 +505,28 @@ body:has(#bookingForm) .site-footer a:hover {
 ========================================= */
 
 @media (max-width: 900px) {
-    body:has(#bookingForm) main > section {
-        padding: 55px 5%;
+    .booking-hero {
+        padding: 70px 6%;
     }
 
-    body:has(#bookingForm) #bookingForm {
-        padding: 28px;
-        gap: 18px;
+    .booking-container {
+        width: 92%;
     }
 
-    body:has(#bookingForm) .provider-dashboard {
-        overflow-x: auto;
+    .booking-form {
+        padding: 25px;
+    }
+
+    .provider-dashboard {
+        padding: 25px;
+    }
+
+    .provider-stats {
+        gap: 12px;
+    }
+
+    .provider-stat-card {
+        padding: 17px;
     }
 }
 
@@ -482,52 +535,78 @@ body:has(#bookingForm) .site-footer a:hover {
 ========================================= */
 
 @media (max-width: 600px) {
-    body:has(#bookingForm) .booking-hero,
-    body:has(#bookingForm) main > section:first-of-type {
-        padding: 65px 6%;
+    .booking-hero {
+        padding: 55px 6%;
     }
 
-    body:has(#bookingForm) .booking-hero h1,
-    body:has(#bookingForm) main > section:first-of-type h1 {
-        font-size: 2.35rem;
-        letter-spacing: -1.2px;
+    .booking-hero h1 {
+        font-size: 32px;
     }
 
-    body:has(#bookingForm) main > section {
-        padding: 45px 5%;
+    .booking-hero-content > p:not(.eyebrow) {
+        font-size: 14px;
     }
 
-    body:has(#bookingForm) #bookingForm {
-        grid-template-columns: 1fr;
-        padding: 22px 18px;
-        border-radius: 17px;
-        gap: 17px;
+    .booking-container {
+        width: 92%;
+        margin: 35px auto 50px;
     }
 
-    body:has(#bookingForm) #bookingForm button,
-    body:has(#bookingForm) #bookingForm .submit-booking {
-        grid-column: auto;
+    .booking-section,
+    .provider-dashboard {
+        margin-bottom: 38px;
     }
 
-    body:has(#bookingForm) .booking-card {
-        align-items: flex-start;
-        flex-direction: column;
+    .booking-form {
         padding: 19px;
     }
 
-    body:has(#bookingForm) .provider-dashboard .dashboard-stats,
-    body:has(#bookingForm) .provider-dashboard .stats-grid,
-    body:has(#bookingForm) .provider-dashboard .stats-container {
+    .booking-form-grid {
         grid-template-columns: 1fr;
+        gap: 17px;
     }
 
-    body:has(#bookingForm) .provider-dashboard table {
-        min-width: 600px;
+    .form-group.full-width {
+        grid-column: auto;
     }
 
-    body:has(#bookingForm) .provider-dashboard th,
-    body:has(#bookingForm) .provider-dashboard td {
-        padding: 13px 12px;
-        font-size: 0.82rem;
+    .submit-booking {
+        width: 100%;
+    }
+
+    .booking-card {
+        flex-direction: column;
+        padding: 18px;
+        gap: 12px;
+    }
+
+    .provider-dashboard {
+        padding: 19px;
+    }
+
+    .provider-stats {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .provider-stat-card {
+        padding: 16px;
+    }
+
+    .provider-stat-card h3 {
+        font-size: 25px;
+    }
+
+    .appointment-panel-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .site-footer {
+        padding: 32px 5% 18px;
+    }
+
+    .site-footer .footer-links {
+        gap: 12px 16px;
     }
 }
