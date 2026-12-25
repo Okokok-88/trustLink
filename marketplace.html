@@ -1,13 +1,15 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shop & Discover | TrustLink</title>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="marketplace.css">
+    <title>Shop & Discover | TrustLink</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="marketplace.css">
 </head>
 <body>
+
 <!-- NAVIGATION -->
 <header class="navbar">
     <a href="index.html" class="logo">
@@ -29,25 +31,34 @@
         <a href="cart.html" class="cart-button">🛒 My Cart <span>0</span></a>
     </div>
 </header>
-<!-- MARKETPLACE HERO -->
+
 <main>
+
+    <!-- MARKETPLACE HERO -->
     <section class="market-hero">
         <div class="market-hero-content">
             <span class="eyebrow">THE TRUSTLINK MARKETPLACE</span>
-            <h1>Discover products.<br>
-                Find your next favourite.</h1>
+
+            <h1>
+                Discover products.<br>
+                Find your next favourite.
+            </h1>
+
             <p>
                 Explore products from independent vendors and discover
                 something worth having.
             </p>
+
             <a href="#products" class="market-hero-button">
                 Start Shopping →
             </a>
         </div>
+
         <div class="market-hero-decoration">
             <span>🛍️</span>
         </div>
     </section>
+
     <!-- SEARCH -->
     <section class="market-search">
         <input
@@ -57,54 +68,68 @@
         >
         <button type="button" id="searchButton">Search</button>
     </section>
+
     <!-- CATEGORIES -->
     <section class="market-categories">
         <div class="section-heading">
             <h2>Explore Categories</h2>
             <p>Find exactly what you're looking for.</p>
         </div>
+
         <div class="category-list">
+
             <button class="category-item active" data-category="all">
                 <span>✨</span>
                 All Products
             </button>
+
             <button class="category-item" data-category="fashion">
                 <span>👗</span>
                 Fashion
             </button>
+
             <button class="category-item" data-category="beauty">
                 <span>💄</span>
                 Beauty
             </button>
+
             <button class="category-item" data-category="electronics">
                 <span>🎧</span>
                 Electronics
             </button>
+
             <button class="category-item" data-category="home">
                 <span>🏠</span>
                 Home & Living
             </button>
+
             <button class="category-item" data-category="accessories">
                 <span>👜</span>
                 Accessories
             </button>
+
             <a href="travel.html" class="travel-category-link">
-    <span class="travel-category-icon">✈️</span>
-    <span>
-        <strong>Travel & Trips</strong>
-        <small>Flights, hotels, holidays and adventures</small>
-    </span>
-    <span class="travel-category-arrow">→</span>
-</a>
+                <span class="travel-category-icon">✈️</span>
+                <span>
+                    <strong>Travel & Trips</strong>
+                    <small>Flights, hotels, holidays and adventures</small>
+                </span>
+                <span class="travel-category-arrow">→</span>
+            </a>
+
         </div>
     </section>
+
     <!-- PRODUCTS -->
     <section class="market-products" id="products">
+
         <div class="section-heading">
             <h2>Discover Products</h2>
             <p>Explore what's available on TrustLink.</p>
         </div>
+
         <div class="product-grid">
+
             <article class="product-card" data-category="fashion">
                 <div class="product-image">
                     <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=600"
@@ -118,6 +143,7 @@
                     <button class="add-cart">Add to Cart</button>
                 </div>
             </article>
+
             <article class="product-card" data-category="beauty">
                 <div class="product-image">
                     <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600"
@@ -131,6 +157,7 @@
                     <button class="add-cart">Add to Cart</button>
                 </div>
             </article>
+
             <article class="product-card" data-category="electronics">
                 <div class="product-image">
                     <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600"
@@ -144,6 +171,7 @@
                     <button class="add-cart">Add to Cart</button>
                 </div>
             </article>
+
             <article class="product-card" data-category="home">
                 <div class="product-image">
                     <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600"
@@ -157,6 +185,7 @@
                     <button class="add-cart">Add to Cart</button>
                 </div>
             </article>
+
             <article class="product-card" data-category="accessories">
                 <div class="product-image">
                     <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600"
@@ -170,6 +199,7 @@
                     <button class="add-cart">Add to Cart</button>
                 </div>
             </article>
+
             <article class="product-card" data-category="fashion">
                 <div class="product-image">
                     <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"
@@ -183,21 +213,35 @@
                     <button class="add-cart">Add to Cart</button>
                 </div>
             </article>
+
         </div>
+
         <p class="market-notice">
             These are demonstration products and prices. Real vendor listings
             will be connected when the marketplace backend is developed.
         </p>
+
     </section>
+
 </main>
-<!-- FOOTER -->
-<footer class="footer">
+
+<!-- TRUSTLINK FOOTER -->
+<footer class="footer marketplace-footer">
     <div class="footer-content">
-        <h2>TrustLink<span>.</span></h2>
+
+        <h2>Trust<span>Link.</span></h2>
+
         <p>Discover. Connect. Trade. Grow.</p>
-        <p>© 2026 TrustLink. All rights reserved.</p>
+
+        <p class="footer-copyright">
+            © 2026 TrustLink. All rights reserved.
+        </p>
+
     </div>
 </footer>
-    <script src="marketplace.js"></script>
+
+<script src="marketplace.js"></script>
+
 </body>
 </html>
+```
