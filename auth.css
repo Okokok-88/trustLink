@@ -1,9 +1,9 @@
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 
-/* =================================
-   GLOBAL AUTHENTICATION STYLES
-================================= */
+/* =========================================
+   1. GLOBAL STYLES
+========================================= */
 
 * {
     margin: 0;
@@ -13,13 +13,35 @@
 
 body {
     font-family: 'DM Sans', sans-serif;
-    background: #f7f5fc;
+    background: #f7f6fc;
     color: #211b39;
-    overflow-x: hidden;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+a {
+    transition: 0.2s ease;
+}
+
+/* =========================================
+   2. SIGNUP HEADER
+========================================= */
+
+.signup-header {
+    height: 78px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
 }
 
 .logo {
     font-family: 'Manrope', sans-serif;
+    font-size: 27px;
     font-weight: 800;
     color: #30206f;
     text-decoration: none;
@@ -29,37 +51,6 @@ body {
     color: #8755ee;
 }
 
-button,
-input {
-    font-family: inherit;
-}
-
-.form-group input {
-    max-width: 100%;
-    min-width: 0;
-}
-
-a {
-    overflow-wrap: anywhere;
-}
-
-/* =================================
-   SIGNUP HEADER
-================================= */
-
-.signup-header {
-    min-height: 78px;
-    padding: 0 7%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: #fff;
-}
-
-.signup-header .logo {
-    font-size: 27px;
-}
-
 .home-link {
     color: #665b82;
     text-decoration: none;
@@ -67,9 +58,9 @@ a {
     font-weight: 600;
 }
 
-/* =================================
-   SIGNUP PAGE LAYOUT
-================================= */
+/* =========================================
+   3. SIGNUP PAGE LAYOUT
+========================================= */
 
 .signup-layout {
     display: grid;
@@ -84,38 +75,9 @@ a {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 75px 9%;
+    padding: 90px 9%;
     color: #fff;
-    background: linear-gradient(
-        145deg,
-        #1d104e 0%,
-        #43218f 48%,
-        #8755ee 100%
-    );
-}
-
-.signup-showcase::before,
-.signup-showcase::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    border: 1px solid rgba(255,255,255,0.14);
-    border-radius: 50%;
-    pointer-events: none;
-}
-
-.signup-showcase::before {
-    width: 420px;
-    height: 420px;
-    right: -220px;
-    top: 5%;
-}
-
-.signup-showcase::after {
-    width: 550px;
-    height: 550px;
-    right: -270px;
-    top: 10%;
+    background: linear-gradient(145deg, #24115e, #5530b8 55%, #8755ee);
 }
 
 .showcase-content {
@@ -138,8 +100,7 @@ a {
     font-family: 'Manrope', sans-serif;
     font-size: clamp(38px, 4.2vw, 59px);
     line-height: 1.15;
-    margin: 25px 0;
-    overflow-wrap: break-word;
+    margin: 28px 0;
 }
 
 .showcase-content h1 span {
@@ -154,9 +115,9 @@ a {
 }
 
 .showcase-features {
-    margin-top: 35px;
+    margin-top: 42px;
     display: grid;
-    gap: 16px;
+    gap: 19px;
     font-size: 14px;
     color: #f2edff;
 }
@@ -164,38 +125,80 @@ a {
 .showcase-footer {
     position: relative;
     z-index: 2;
-    margin-top: 45px;
     font-size: 12px;
     color: #e3d8ff;
 }
 
-/* Signup showcase floating feature cards */
-
-.signup-showcase .showcase-decoration {
+.showcase-decoration {
     position: absolute;
     border: 1px solid rgba(255,255,255,0.13);
     border-radius: 50%;
 }
 
-.signup-showcase .decoration-one {
+.decoration-one {
     width: 350px;
     height: 350px;
     right: -170px;
     top: 10%;
 }
 
-.signup-showcase .decoration-two {
+.decoration-two {
     width: 500px;
     height: 500px;
     right: -240px;
     top: 5%;
 }
 
-/* =================================
-   SIGNUP FORM SECTION
-================================= */
+/* Signup floating showcase cards */
+
+.signup-showcase::before {
+    content: "🛍️ SHOP & DISCOVER     ✦     💼 CAREER OPPORTUNITIES";
+    position: absolute;
+    z-index: 1;
+    right: 7%;
+    bottom: 390px;
+    width: 80%;
+    max-width: 420px;
+    padding: 25px 18px;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 16px;
+    background: rgba(255,255,255,0.13);
+    backdrop-filter: blur(12px);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 2;
+    box-shadow: 0 15px 35px rgba(20,10,60,0.15);
+    transform: rotate(-3deg);
+}
+
+.signup-showcase::after {
+    content: "✈️ TRAVEL & EXPLORE     ✦     🛠️ FIND SERVICES";
+    position: absolute;
+    z-index: 1;
+    right: 12%;
+    bottom: 320px;
+    width: 75%;
+    max-width: 390px;
+    padding: 23px 18px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 16px;
+    background: rgba(255,255,255,0.19);
+    backdrop-filter: blur(12px);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 2;
+    box-shadow: 0 15px 35px rgba(20,10,60,0.18);
+    transform: rotate(3deg);
+}
+
+/* =========================================
+   4. SIGNUP FORM
+========================================= */
 
 .signup-form-section {
+    min-width: 0;
     padding: 55px 7%;
     display: flex;
     justify-content: center;
@@ -205,12 +208,10 @@ a {
 .signup-card {
     width: 100%;
     max-width: 540px;
-    min-width: 0;
     background: #fff;
     padding: 40px;
-    border: 1px solid #eee9f8;
     border-radius: 22px;
-    box-shadow: 0 18px 55px rgba(49, 29, 100, 0.08);
+    box-shadow: 0 15px 55px rgba(49,29,100,0.07);
 }
 
 .form-heading {
@@ -225,7 +226,6 @@ a {
     font-family: 'Manrope', sans-serif;
     font-size: 29px;
     margin: 10px 0;
-    overflow-wrap: break-word;
 }
 
 .form-heading p {
@@ -235,8 +235,8 @@ a {
 }
 
 .form-group {
-    margin-bottom: 19px;
     min-width: 0;
+    margin-bottom: 19px;
 }
 
 .form-group > label,
@@ -249,29 +249,31 @@ a {
 
 .form-group input {
     width: 100%;
-    height: 49px;
+    max-width: 100%;
+    height: 48px;
     border: 1px solid #e4e0ed;
-    border-radius: 10px;
+    border-radius: 9px;
     padding: 0 14px;
-    background: #fdfcff;
+    font-family: inherit;
     font-size: 13px;
     outline: none;
     transition: 0.2s;
 }
 
-.form-group input::placeholder {
-    color: #aaa3b9;
-}
-
 .form-group input:focus {
     border-color: #8054dd;
-    background: #fff;
-    box-shadow: 0 0 0 4px rgba(128,84,221,0.10);
+    box-shadow: 0 0 0 3px rgba(128,84,221,0.09);
 }
 
-/* =================================
-   ACCOUNT ROLE SELECTION
-================================= */
+.form-group small {
+    display: block;
+    margin-top: 7px;
+    color: #898398;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* Signup role selection */
 
 .role-heading {
     display: flex;
@@ -309,11 +311,11 @@ a {
 
 .role-card {
     position: relative;
+    min-width: 0;
     display: flex;
     align-items: center;
     gap: 10px;
     min-height: 70px;
-    min-width: 0;
     padding: 11px;
     border: 1px solid #e9e5f1;
     border-radius: 11px;
@@ -338,9 +340,9 @@ a {
 }
 
 .role-icon {
+    flex-shrink: 0;
     width: 35px;
     height: 35px;
-    flex-shrink: 0;
     border-radius: 9px;
     background: #f0eaff;
     display: flex;
@@ -350,10 +352,10 @@ a {
 }
 
 .role-text {
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 4px;
-    min-width: 0;
 }
 
 .role-text strong {
@@ -363,7 +365,6 @@ a {
 .role-text small {
     font-size: 10px;
     color: #8a8498;
-    overflow-wrap: anywhere;
 }
 
 .role-check {
@@ -384,10 +385,6 @@ a {
     margin: 13px 0 23px;
 }
 
-/* =================================
-   TERMS, MESSAGES AND BUTTONS
-================================= */
-
 .terms-group {
     margin: 17px 0;
 }
@@ -402,45 +399,41 @@ a {
 }
 
 .terms-group input {
-    margin-top: 3px;
     flex-shrink: 0;
+    margin-top: 3px;
     accent-color: #7046c9;
 }
 
-#formMessage,
-.form-message {
+#formMessage {
     font-size: 12px;
-    line-height: 1.6;
+    line-height: 1.5;
     margin-bottom: 12px;
-    overflow-wrap: anywhere;
 }
 
-.signup-button,
-.auth-button {
+.signup-button {
     width: 100%;
     min-height: 51px;
     border: none;
-    border-radius: 11px;
+    border-radius: 10px;
     background: linear-gradient(100deg, #5530b8, #8755ee);
     color: #fff;
+    font-family: inherit;
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
-    transition: 0.25s ease;
+    transition: 0.25s;
 }
 
 .signup-button span {
     margin-left: 8px;
 }
 
-.signup-button:hover,
-.auth-button:hover {
+.signup-button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 9px 24px rgba(85,48,184,0.25);
+    box-shadow: 0 8px 20px rgba(85,48,184,0.22);
 }
 
-.signup-button:disabled,
-.auth-button:disabled {
+.signup-button:disabled {
     opacity: 0.65;
     cursor: not-allowed;
     transform: none;
@@ -461,48 +454,74 @@ a {
     margin-left: 4px;
 }
 
-/* =================================
-   LOGIN PAGE HEADER
-================================= */
+/* =========================================
+   5. LOGIN PAGE HEADER
+========================================= */
 
 .navbar {
-    position: relative;
-    z-index: 10;
+    min-height: 78px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: #fff;
 }
 
 .navbar .logo {
     font-family: 'Manrope', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    color: #30206f;
+    text-decoration: none;
 }
 
-/* =================================
-   LOGIN PAGE LAYOUT
-================================= */
+.navbar .logo span {
+    color: #8755ee;
+}
+
+.back-home {
+    color: #665b82;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.back-home:hover {
+    color: #7046c9;
+}
+
+/* =========================================
+   6. LOGIN PAGE MAIN LAYOUT
+========================================= */
 
 .auth-container {
     width: 100%;
-    min-height: calc(100vh - 75px);
+    min-height: calc(100vh - 78px);
     display: grid;
     grid-template-columns: 1fr 0.9fr;
-    align-items: stretch;
-    background: #f7f5fc;
+    background: #f5f2fc;
 }
 
-/* Left welcome panel */
+/* =========================================
+   7. LOGIN INTRO / PURPLE SHOWCASE
+========================================= */
 
 .auth-intro {
     position: relative;
     isolation: isolate;
     overflow: hidden;
+    min-width: 0;
+    padding: 85px 9%;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 75px 10%;
     color: #fff;
     background: linear-gradient(
-        145deg,
-        #1b1049 0%,
-        #41218e 48%,
-        #8654ed 100%
+        135deg,
+        #211052 0%,
+        #4923a2 48%,
+        #8755ee 100%
     );
 }
 
@@ -511,162 +530,178 @@ a {
     content: "";
     position: absolute;
     z-index: -1;
-    border: 1px solid rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.13);
     border-radius: 50%;
     pointer-events: none;
 }
 
 .auth-intro::before {
-    width: 440px;
-    height: 440px;
-    right: -210px;
+    width: 430px;
+    height: 430px;
+    right: -180px;
     top: -100px;
 }
 
 .auth-intro::after {
-    width: 580px;
-    height: 580px;
-    right: -280px;
-    bottom: -220px;
-}
-
-.auth-intro > * {
-    position: relative;
-    z-index: 1;
+    width: 300px;
+    height: 300px;
+    right: -100px;
+    bottom: -100px;
 }
 
 .auth-intro .eyebrow {
+    display: inline-block;
     color: #ddceff;
-    margin-bottom: 18px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
 }
 
 .auth-intro h1 {
-    max-width: 600px;
+    max-width: 570px;
     font-family: 'Manrope', sans-serif;
-    font-size: clamp(38px, 4.3vw, 61px);
+    font-size: clamp(36px, 4.2vw, 58px);
+    line-height: 1.15;
     font-weight: 800;
-    line-height: 1.14;
-    margin-bottom: 23px;
-    overflow-wrap: break-word;
+    margin-bottom: 22px;
+    overflow-wrap: anywhere;
 }
 
 .auth-intro h1 span {
-    color: #d6c4ff;
+    color: #d7c3ff;
 }
 
 .auth-intro > p {
-    max-width: 470px;
-    color: #e8e0ff;
+    max-width: 490px;
+    color: #e6dcff;
     font-size: 15px;
     line-height: 1.9;
+    overflow-wrap: anywhere;
 }
 
-/* Login page feature highlights */
+/* Login highlight cards */
 
 .auth-highlight {
-    max-width: 490px;
-    margin-top: 23px;
-    padding: 18px 20px;
+    width: 100%;
+    max-width: 510px;
+    min-width: 0;
     display: flex;
     align-items: flex-start;
     gap: 15px;
-    border: 1px solid rgba(255,255,255,0.19);
+    padding: 19px;
+    margin-top: 17px;
+    border: 1px solid rgba(255,255,255,0.17);
     border-radius: 15px;
     background: rgba(255,255,255,0.10);
     backdrop-filter: blur(12px);
-    box-shadow: 0 12px 30px rgba(15,7,48,0.10);
+    transition: 0.25s ease;
 }
 
-.auth-highlight > span {
-    width: 39px;
-    height: 39px;
-    flex-shrink: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 11px;
+.auth-highlight:hover {
     background: rgba(255,255,255,0.17);
-    font-size: 19px;
+    transform: translateY(-3px);
 }
 
-.auth-highlight h3 {
-    font-family: 'Manrope', sans-serif;
+.auth-highlight strong {
+    display: block;
+    color: #fff;
     font-size: 14px;
     margin-bottom: 5px;
+    overflow-wrap: anywhere;
 }
 
 .auth-highlight p {
-    color: #e5dcff;
+    color: #e4d9ff;
     font-size: 12px;
     line-height: 1.7;
     overflow-wrap: anywhere;
 }
 
-/* =================================
-   LOGIN FORM AREA
-================================= */
+/* =========================================
+   8. LOGIN FORM AREA
+========================================= */
 
 .auth-form-section {
     min-width: 0;
-    padding: 65px 8%;
+    padding: 55px 8%;
     display: flex;
     justify-content: center;
     align-items: center;
     background:
-        radial-gradient(circle at 90% 10%, #eee5ff 0, transparent 34%),
-        #f8f6fd;
+        radial-gradient(
+            circle at top right,
+            rgba(135,85,238,0.10),
+            transparent 35%
+        ),
+        #f7f5fc;
 }
 
 .auth-card {
     width: 100%;
     max-width: 460px;
     min-width: 0;
-    padding: 43px;
-    border: 1px solid #eee8f8;
-    border-radius: 23px;
+    padding: 42px;
+    border: 1px solid rgba(120,90,180,0.09);
+    border-radius: 24px;
     background: #fff;
-    box-shadow: 0 20px 65px rgba(47,27,96,0.10);
+    box-shadow: 0 22px 65px rgba(47,25,100,0.11);
 }
 
 .auth-card h2 {
     font-family: 'Manrope', sans-serif;
+    color: #26164f;
     font-size: 30px;
     line-height: 1.25;
-    color: #26194c;
     margin-bottom: 10px;
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
 }
 
-.auth-card > p {
-    color: #817b92;
+.auth-subtitle {
+    color: #817991;
     font-size: 13px;
     line-height: 1.8;
     margin-bottom: 30px;
+    overflow-wrap: anywhere;
 }
 
+/* =========================================
+   9. LOGIN INPUT FIELDS
+========================================= */
+
 .auth-card .form-group {
-    margin-bottom: 21px;
+    min-width: 0;
+    margin-bottom: 22px;
 }
 
 .auth-card .form-group label {
     display: block;
-    margin-bottom: 9px;
-    color: #34284f;
+    color: #342653;
     font-size: 13px;
     font-weight: 700;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
 }
 
 .auth-card .form-group input {
+    display: block;
     width: 100%;
-    height: 52px;
+    max-width: 100%;
+    min-width: 0;
+    height: 53px;
     padding: 0 15px;
     border: 1px solid #e5e0ef;
     border-radius: 11px;
-    background: #fdfcff;
-    color: #302447;
-    font-size: 13px;
     outline: none;
-    transition: 0.2s ease;
+    background: #fcfbff;
+    color: #261b3d;
+    font-family: inherit;
+    font-size: 13px;
+    transition: 0.25s ease;
+}
+
+.auth-card .form-group input::placeholder {
+    color: #aaa3b8;
 }
 
 .auth-card .form-group input:focus {
@@ -675,80 +710,104 @@ a {
     box-shadow: 0 0 0 4px rgba(128,84,221,0.10);
 }
 
-.auth-card .form-group input::placeholder {
-    color: #aaa3b9;
-}
-
 /* Password field */
 
 .password-wrapper {
     position: relative;
-    display: flex;
-    align-items: center;
+    width: 100%;
     min-width: 0;
 }
 
 .password-wrapper input {
-    padding-right: 65px !important;
+    padding-right: 75px !important;
 }
 
 .password-toggle {
     position: absolute;
+    top: 50%;
     right: 14px;
+    transform: translateY(-50%);
     border: none;
     background: transparent;
     color: #7046c9;
+    font-family: inherit;
     font-size: 12px;
     font-weight: 800;
     cursor: pointer;
 }
 
 .password-toggle:hover {
-    color: #43218e;
+    color: #42218e;
 }
 
 /* Forgot password */
 
 .forgot-password {
-    display: inline-block;
-    margin-top: 3px;
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: -7px 0 23px auto;
     color: #7046c9;
     font-size: 12px;
     font-weight: 700;
     text-decoration: none;
+    overflow-wrap: anywhere;
 }
 
 .forgot-password:hover {
     text-decoration: underline;
 }
 
-/* Login button */
+/* =========================================
+   10. LOGIN BUTTON AND MESSAGES
+========================================= */
 
-.auth-card .auth-button {
-    margin-top: 13px;
-    min-height: 53px;
+.auth-button {
+    width: 100%;
+    min-height: 54px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(110deg, #4923a2, #8755ee);
+    color: #fff;
+    font-family: inherit;
     font-size: 14px;
-    letter-spacing: 0.2px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 9px 22px rgba(85,48,184,0.19);
+    transition: 0.25s ease;
 }
 
-/* Login messages */
+.auth-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 13px 27px rgba(85,48,184,0.27);
+}
 
-.auth-card .form-message {
-    margin-top: 14px;
-    margin-bottom: 0;
+.auth-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.form-message,
+#loginMessage {
+    min-height: 18px;
+    margin: 0 0 13px;
     font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
 }
 
-/* Signup link below login */
+/* Signup link on login page */
 
 .auth-switch {
-    margin-top: 27px;
-    padding-top: 22px;
+    margin-top: 25px;
+    padding-top: 21px;
     border-top: 1px solid #eeeaf5;
     text-align: center;
-    color: #817b92;
+    color: #817991;
     font-size: 12px;
-    line-height: 1.7;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
 }
 
 .auth-switch a {
@@ -761,19 +820,41 @@ a {
     text-decoration: underline;
 }
 
-/* =================================
-   TABLET RESPONSIVENESS
-================================= */
+/* =========================================
+   11. TABLET RESPONSIVENESS
+========================================= */
 
-@media (max-width: 1000px) {
+@media (max-width: 950px) {
 
     .signup-layout {
         grid-template-columns: 1fr;
     }
 
     .signup-showcase {
-        min-height: 410px;
         padding: 55px 8%;
+        min-height: 390px;
+    }
+
+    .showcase-content h1 {
+        font-size: 42px;
+    }
+
+    .signup-form-section {
+        padding: 40px 20px;
+    }
+
+    .signup-showcase::before {
+        bottom: 105px;
+        right: 5%;
+    }
+
+    .signup-showcase::after {
+        bottom: 35px;
+        right: 10%;
+    }
+
+    .showcase-footer {
+        margin-top: 170px;
     }
 
     .auth-container {
@@ -782,73 +863,55 @@ a {
 
     .auth-intro {
         padding: 65px 8%;
-        min-height: 440px;
+    }
+
+    .auth-intro h1 {
+        max-width: 650px;
+        font-size: 43px;
+    }
+
+    .auth-highlight {
+        max-width: 600px;
     }
 
     .auth-form-section {
         padding: 55px 25px;
     }
-
-    .auth-card {
-        max-width: 520px;
-    }
 }
 
-/* =================================
-   MOBILE RESPONSIVENESS
-================================= */
+/* =========================================
+   12. MOBILE RESPONSIVENESS
+========================================= */
 
-@media (max-width: 600px) {
-
-    body {
-        overflow-x: hidden;
-    }
+@media (max-width: 520px) {
 
     .signup-header {
-        min-height: 68px;
         padding: 0 6%;
-    }
-
-    .signup-header .logo {
-        font-size: 23px;
-    }
-
-    .home-link {
-        font-size: 12px;
+        height: 68px;
     }
 
     .signup-showcase {
-        min-height: auto;
-        padding: 43px 7%;
+        min-height: 350px;
+        padding: 45px 7%;
     }
 
     .showcase-content h1 {
-        font-size: clamp(32px, 9vw, 42px);
-        margin: 18px 0;
+        font-size: 35px;
     }
 
     .showcase-content > p {
         font-size: 13px;
-        line-height: 1.8;
     }
 
-    .showcase-features {
-        margin-top: 25px;
-        gap: 12px;
-        font-size: 12px;
-    }
-
-    .showcase-footer {
-        margin-top: 30px;
-    }
-
-    .signup-form-section {
-        padding: 30px 15px;
+    .signup-showcase::before,
+    .signup-showcase::after {
+        font-size: 10px;
+        width: 90%;
+        right: 5%;
     }
 
     .signup-card {
-        padding: 28px 20px;
-        border-radius: 17px;
+        padding: 27px 19px;
     }
 
     .form-heading h2 {
@@ -859,34 +922,36 @@ a {
         grid-template-columns: 1fr;
     }
 
-    .role-heading {
-        align-items: flex-start;
+    /* Login header */
+
+    .navbar {
+        min-height: 68px;
+        padding: 0 5%;
     }
 
-    .role-text strong {
+    .navbar .logo {
+        font-size: 23px;
+    }
+
+    .back-home {
         font-size: 12px;
     }
 
-    .role-text small {
-        font-size: 11px;
-    }
-
-    /* Login mobile layout */
+    /* Login layout */
 
     .auth-container {
-        display: flex;
-        flex-direction: column;
+        display: block;
+        width: 100%;
         min-height: auto;
     }
 
     .auth-intro {
-        min-height: auto;
-        padding: 48px 7% 38px;
+        padding: 48px 7% 35px;
     }
 
     .auth-intro h1 {
-        font-size: clamp(32px, 9vw, 43px);
-        margin-bottom: 17px;
+        font-size: 34px;
+        line-height: 1.2;
     }
 
     .auth-intro > p {
@@ -895,12 +960,12 @@ a {
     }
 
     .auth-highlight {
-        margin-top: 16px;
-        padding: 14px;
-        gap: 12px;
+        padding: 15px;
+        gap: 11px;
+        margin-top: 13px;
     }
 
-    .auth-highlight h3 {
+    .auth-highlight strong {
         font-size: 13px;
     }
 
@@ -909,61 +974,91 @@ a {
     }
 
     .auth-form-section {
-        padding: 32px 15px 45px;
+        padding: 32px 16px 45px;
     }
 
     .auth-card {
         padding: 29px 21px;
-        border-radius: 18px;
+        border-radius: 19px;
     }
 
     .auth-card h2 {
         font-size: 26px;
     }
 
-    .auth-card > p {
+    .auth-subtitle {
         font-size: 12px;
-        margin-bottom: 25px;
     }
 
     .auth-card .form-group input {
-        height: 49px;
+        height: 50px;
         font-size: 13px;
-    }
-
-    .auth-card .auth-button {
-        min-height: 50px;
     }
 }
 
-/* =================================
-   SMALL MOBILE SCREENS
-================================= */
+/* =========================================
+   13. EXTRA SMALL PHONES
+========================================= */
 
-@media (max-width: 380px) {
+@media (max-width: 360px) {
 
-    .signup-card,
-    .auth-card {
-        padding: 24px 16px;
+    .signup-card {
+        padding: 24px 15px;
     }
 
-    .showcase-content h1,
+    .showcase-content h1 {
+        font-size: 30px;
+    }
+
     .auth-intro h1 {
-        font-size: 31px;
+        font-size: 29px;
     }
 
-    .auth-intro {
-        padding-left: 6%;
-        padding-right: 6%;
+    .auth-card {
+        padding: 25px 16px;
     }
 
-    .auth-form-section {
-        padding-left: 12px;
-        padding-right: 12px;
+    .navbar .logo {
+        font-size: 21px;
     }
+}
 
-    .role-card {
-        gap: 8px;
-        padding: 9px;
-    }
+/* =========================================
+   14. TEXT AND LAYOUT PROTECTION
+========================================= */
+
+.signup-layout,
+.signup-showcase,
+.signup-form-section,
+.signup-card,
+.auth-container,
+.auth-intro,
+.auth-form-section,
+.auth-card,
+.auth-highlight {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.signup-showcase p,
+.showcase-content h1,
+.auth-intro p,
+.auth-intro h1,
+.auth-highlight p,
+.auth-highlight strong,
+.auth-card h2,
+.auth-subtitle,
+.auth-switch,
+.auth-card label,
+.signup-card p {
+    overflow-wrap: anywhere;
+}
+
+.signup-form-section,
+.auth-form-section {
+    overflow-wrap: anywhere;
+}
+
+img {
+    max-width: 100%;
 }
