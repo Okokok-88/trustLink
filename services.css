@@ -1,4 +1,7 @@
+
 /* SERVICES PAGE */
+
+/* HERO */
 
 .services-hero {
     min-height: 420px;
@@ -12,13 +15,12 @@
 }
 
 .services-hero-content {
+    width: 100%;
     max-width: 720px;
 }
 
-.services-hero .eyebrow,
-.services-categories .section-heading > span,
-.service-listings .section-heading > span {
-    color: #a98aff;
+.services-hero .eyebrow {
+    color: #c1aaff;
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 2px;
@@ -29,10 +31,7 @@
     font-size: clamp(38px, 5vw, 62px);
     line-height: 1.12;
     margin: 18px 0;
-}
-
-.services-hero h1 span {
-    color: #b69aff;
+    color: #fff;
 }
 
 .services-hero p {
@@ -42,13 +41,17 @@
     margin-bottom: 28px;
 }
 
+/* SEARCH */
+
 .services-search {
     display: flex;
+    width: 100%;
     max-width: 620px;
     background: #fff;
     padding: 7px;
     border-radius: 10px;
     gap: 8px;
+    box-sizing: border-box;
 }
 
 .services-search input {
@@ -56,8 +59,14 @@
     min-width: 0;
     border: none;
     outline: none;
+    background: #fff;
+    color: #292231;
     padding: 14px;
     font-size: 14px;
+}
+
+.services-search input::placeholder {
+    color: #898390;
 }
 
 .services-search button {
@@ -70,25 +79,27 @@
     cursor: pointer;
 }
 
-.services-search button:hover,
-.service-button:hover {
+.services-search button:hover {
     background: #4f2d96;
 }
 
-/* CATEGORIES */
+/* SERVICE CATEGORIES */
 
-.services-categories,
-.service-listings {
+.services-section {
     padding: 75px 7%;
-}
-
-.services-categories {
     background: #faf9fc;
 }
 
 .section-heading {
     text-align: center;
     margin-bottom: 35px;
+}
+
+.section-heading .eyebrow {
+    color: #6841b5;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
 }
 
 .section-heading h2 {
@@ -98,15 +109,18 @@
 }
 
 .section-heading p {
-    color: #77717f;
+    color: #625b69;
     line-height: 1.7;
 }
 
-.service-category-grid {
+/* CATEGORY BUTTONS */
+
+.service-categories {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 12px;
+    margin-bottom: 55px;
 }
 
 .service-category {
@@ -161,7 +175,7 @@
     padding: 22px;
 }
 
-.service-type {
+.service-tag {
     display: inline-block;
     color: #6841b5;
     background: #f1ebff;
@@ -180,17 +194,25 @@
 }
 
 .service-card-content > p {
-    color: #77717f;
+    color: #625b69;
     font-size: 13px;
     line-height: 1.7;
     min-height: 65px;
 }
 
-.service-price {
+.service-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.service-card-bottom strong {
     color: #35234f;
     font-weight: 800;
     font-size: 16px;
-    margin: 18px 0;
 }
 
 .service-button {
@@ -206,9 +228,13 @@
     transition: 0.25s ease;
 }
 
+.service-button:hover {
+    background: #4f2d96;
+}
+
 .services-notice {
     text-align: center;
-    color: #898390;
+    color: #625b69;
     font-size: 12px;
     line-height: 1.7;
     margin-top: 35px;
@@ -228,20 +254,21 @@
     gap: 25px;
 }
 
-.provider-banner span {
-    color: #c1aaff;
+.provider-banner .eyebrow {
+    color: #d1c0ff;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 1.5px;
 }
 
 .provider-banner h2 {
+    color: #fff;
     font-size: 26px;
     margin: 12px 0;
 }
 
 .provider-banner p {
-    color: #e2dbea;
+    color: #f0eaf7;
     line-height: 1.7;
 }
 
@@ -260,6 +287,32 @@
 .provider-banner a:hover {
     background: #e9ddff;
     color: #352052;
+}
+
+/* NAVIGATION VISIBILITY */
+
+.navbar .logo {
+    color: #fff;
+}
+
+.navbar .logo span {
+    color: #a98aff;
+}
+
+.navbar nav a {
+    color: #fff;
+}
+
+.navbar .nav-buttons .login {
+    color: #211b2b;
+    background: #fff;
+    border: 1px solid #fff;
+}
+
+.navbar .nav-buttons .signup {
+    color: #fff;
+    background: #6841b5;
+    border: 1px solid #6841b5;
 }
 
 /* RESPONSIVE DESIGN */
@@ -305,9 +358,18 @@
         min-height: 48px;
     }
 
-    .services-categories,
-    .service-listings {
+    .services-section {
         padding: 55px 5%;
+    }
+
+    .service-categories {
+        margin-bottom: 40px;
+        gap: 10px;
+    }
+
+    .service-category {
+        padding: 11px 14px;
+        font-size: 12px;
     }
 
     .service-grid {
@@ -332,15 +394,22 @@
         min-height: 85px;
     }
 
-    .service-type {
+    .service-tag {
         font-size: 9px;
     }
 
-    .service-price {
+    .service-card-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .service-card-bottom strong {
         font-size: 14px;
     }
 
     .service-button {
+        width: 100%;
+        box-sizing: border-box;
         padding: 11px 6px;
         font-size: 11px;
     }
