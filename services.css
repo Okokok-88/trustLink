@@ -1,13 +1,8 @@
-
-/* =====================================
-   TRUSTLINK SERVICES PAGE
-===================================== */
-
-/* HERO SECTION */
+/* SERVICES PAGE */
 
 .services-hero {
-    min-height: 440px;
-    padding: 85px 8%;
+    min-height: 420px;
+    padding: 90px 8%;
     display: flex;
     align-items: center;
     background:
@@ -17,11 +12,12 @@
 }
 
 .services-hero-content {
-    max-width: 760px;
-    width: 100%;
+    max-width: 720px;
 }
 
-.services-hero .eyebrow {
+.services-hero .eyebrow,
+.services-categories .section-heading > span,
+.service-listings .section-heading > span {
     color: #a98aff;
     font-size: 12px;
     font-weight: 800;
@@ -39,115 +35,44 @@
     color: #b69aff;
 }
 
-.services-hero-content > p:not(.eyebrow) {
+.services-hero p {
     max-width: 550px;
     color: #e1dbea;
     line-height: 1.8;
     margin-bottom: 28px;
 }
 
-/* PREMIUM SERVICE SEARCH */
-
-.service-search {
-    position: relative;
+.services-search {
     display: flex;
-    align-items: center;
-    width: 100%;
-    max-width: 680px;
-    min-height: 70px;
-    padding: 8px 9px 8px 52px;
+    max-width: 620px;
     background: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 12px;
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
-    gap: 10px;
-    box-sizing: border-box;
-    transition: 0.25s ease;
+    padding: 7px;
+    border-radius: 10px;
+    gap: 8px;
 }
 
-.search-icon {
-    position: absolute;
-    left: 20px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #8061b5;
-    font-size: 29px;
-    line-height: 1;
-}
-
-.service-search input {
+.services-search input {
     flex: 1;
     min-width: 0;
-    height: 48px;
     border: none;
     outline: none;
-    background: transparent;
-    color: #292231;
+    padding: 14px;
     font-size: 14px;
-    padding: 0 8px;
 }
 
-.service-search input::placeholder {
-    color: #9993a2;
-}
-
-.service-search:focus-within {
-    border-color: #b69aff;
-    box-shadow: 0 0 0 4px rgba(182, 154, 255, 0.16);
-}
-
-.service-search button {
+.services-search button {
     border: none;
     background: #6841b5;
     color: #fff;
-    padding: 15px 23px;
-    border-radius: 8px;
-    font-size: 13px;
+    padding: 0 24px;
+    border-radius: 7px;
     font-weight: 700;
     cursor: pointer;
-    transition: 0.25s ease;
-    white-space: nowrap;
 }
 
-.service-search button:hover {
+.services-search button:hover,
+.service-button:hover {
     background: #4f2d96;
-}
-
-.service-search button span {
-    margin-left: 8px;
-    font-size: 16px;
-}
-
-/* POPULAR SEARCHES */
-
-.popular-searches {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 9px;
-    margin-top: 18px;
-    color: #e1dbea;
-    font-size: 12px;
-}
-
-.popular-searches > span {
-    font-weight: 700;
-}
-
-.popular-searches button {
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    background: rgba(255, 255, 255, 0.08);
-    color: #fff;
-    padding: 7px 12px;
-    border-radius: 20px;
-    font-size: 11px;
-    cursor: pointer;
-    transition: 0.2s ease;
-}
-
-.popular-searches button:hover {
-    background: #fff;
-    color: #493078;
 }
 
 /* CATEGORIES */
@@ -236,7 +161,6 @@
     padding: 22px;
 }
 
-.service-tag,
 .service-type {
     display: inline-block;
     color: #6841b5;
@@ -282,10 +206,6 @@
     transition: 0.25s ease;
 }
 
-.service-button:hover {
-    background: #4f2d96;
-}
-
 .services-notice {
     text-align: center;
     color: #898390;
@@ -308,7 +228,7 @@
     gap: 25px;
 }
 
-.provider-banner .eyebrow {
+.provider-banner span {
     color: #c1aaff;
     font-size: 11px;
     font-weight: 800;
@@ -360,7 +280,7 @@
 
 @media (max-width: 600px) {
     .services-hero {
-        min-height: auto;
+        min-height: 380px;
         padding: 65px 6%;
     }
 
@@ -368,38 +288,21 @@
         font-size: 39px;
     }
 
-    .service-search {
-        min-height: 60px;
-        padding: 6px 7px 6px 42px;
-        gap: 5px;
+    .services-search {
+        flex-direction: column;
+        background: transparent;
+        padding: 0;
     }
 
-    .search-icon {
-        left: 14px;
-        font-size: 24px;
+    .services-search input {
+        width: 100%;
+        min-height: 50px;
+        border-radius: 7px;
+        box-sizing: border-box;
     }
 
-    .service-search input {
-        font-size: 12px;
-        padding: 0 4px;
-    }
-
-    .service-search button {
-        padding: 13px 12px;
-        font-size: 11px;
-    }
-
-    .service-search button span {
-        display: none;
-    }
-
-    .popular-searches {
-        gap: 7px;
-        margin-top: 14px;
-    }
-
-    .popular-searches button {
-        padding: 7px 10px;
+    .services-search button {
+        min-height: 48px;
     }
 
     .services-categories,
@@ -429,7 +332,6 @@
         min-height: 85px;
     }
 
-    .service-tag,
     .service-type {
         font-size: 9px;
     }
@@ -454,4 +356,3 @@
         font-size: 22px;
     }
 }
-
