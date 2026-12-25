@@ -1,14 +1,16 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Discover flights, holiday packages, road trips and accommodation with TrustLink Travel.">
-<title>Travel & Explore | TrustLink</title>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="travel.css">
+    <meta name="description" content="Discover flights, holiday packages, road trips and accommodation with TrustLink Travel.">
+    <title>Travel & Explore | TrustLink</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="travel.css">
 </head>
 <body>
+
 <!-- NAVIGATION -->
 <header class="navbar">
     <a href="index.html" class="logo">
@@ -20,7 +22,7 @@
         <a href="marketplace.html">Marketplace</a>
         <a href="services.html">Services</a>
         <a href="bookings.html">Booking</a>
-        <a href="careers.html">Careers</a>
+        <a href="jobs.html">Jobs & Opportunities</a>
         <a href="travel.html">Travel & Explore</a>
     </nav>
 
@@ -29,27 +31,40 @@
         <a href="signup.html" class="signup">Get Started</a>
     </div>
 </header>
+
 <main>
+
 <section class="travel-hero">
     <div class="travel-hero-content">
         <span class="travel-tag">DISCOVER MORE. EXPERIENCE MORE.</span>
+
         <h1>Your next adventure<br>starts <span>here.</span></h1>
+
         <p>
             From weekend getaways to international adventures,
             discover exciting destinations and unforgettable experiences.
         </p>
+
         <a href="#travel-options" class="travel-primary-btn">
             Explore Travel Options
         </a>
     </div>
 </section>
+
+
 <section class="travel-intro" id="travel-options">
+
     <span class="section-label">TRAVEL YOUR WAY</span>
+
     <h2>Where would you like to go?</h2>
+
     <p>Find the perfect way to make your next journey memorable.</p>
+
     <div class="travel-category-grid">
+
         <a href="#flight-booking" class="travel-category flight-card">
             <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900" alt="Passenger aeroplane in the sky">
+
             <div class="travel-card-overlay">
                 <span>✈️</span>
                 <h3>Book a Flight</h3>
@@ -57,8 +72,10 @@
                 <strong>Explore flights →</strong>
             </div>
         </a>
+
         <a href="#travel-packages" class="travel-category package-card">
             <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=900" alt="Beautiful holiday destination">
+
             <div class="travel-card-overlay">
                 <span>🧳</span>
                 <h3>Travel Packages</h3>
@@ -66,8 +83,10 @@
                 <strong>Explore packages →</strong>
             </div>
         </a>
+
         <a href="#road-trips" class="travel-category road-card">
             <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900" alt="Scenic mountain road">
+
             <div class="travel-card-overlay">
                 <span>🚌</span>
                 <h3>Road Trips</h3>
@@ -75,8 +94,10 @@
                 <strong>Explore trips →</strong>
             </div>
         </a>
+
         <a href="#accommodation" class="travel-category hotel-card">
             <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=900" alt="Luxury hotel swimming pool">
+
             <div class="travel-card-overlay">
                 <span>🏨</span>
                 <h3>Hotels & Stays</h3>
@@ -84,8 +105,10 @@
                 <strong>Find accommodation →</strong>
             </div>
         </a>
+
         <a href="#destinations" class="travel-category destination-card">
             <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=900" alt="Colourful coastal destination">
+
             <div class="travel-card-overlay">
                 <span>🌍</span>
                 <h3>Explore Destinations</h3>
@@ -93,8 +116,10 @@
                 <strong>Discover places →</strong>
             </div>
         </a>
+
         <a href="#experiences" class="travel-category experience-card">
             <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?w=900" alt="Beautiful seaside travel experience">
+
             <div class="travel-card-overlay">
                 <span>🎉</span>
                 <h3>Experiences & Excursions</h3>
@@ -102,127 +127,174 @@
                 <strong>Explore experiences →</strong>
             </div>
         </a>
+
     </div>
 </section>
+
+
 <section class="travel-booking-section" id="flight-booking">
+
     <div class="booking-heading">
         <span class="section-label">LET'S GET YOU THERE</span>
         <h2>Where are you flying to? ✈️</h2>
         <p>Find your next flight with TrustLink Travel.</p>
     </div>
-<div class="flight-search-box">
-    <div class="flight-trip-options">
-        <label>
-            <input type="radio" name="tripType" value="round-trip" checked>
-            Round trip
-        </label>
-        <label>
-            <input type="radio" name="tripType" value="one-way">
-            One way
-        </label>
-    </div>
-    <div class="flight-search-fields">
-        <div class="flight-location-field">
-            <label for="departure">From</label>
-            <input type="text" id="departure" placeholder="City or airport" autocomplete="off">
+
+    <div class="flight-search-box">
+
+        <div class="flight-trip-options">
+            <label>
+                <input type="radio" name="tripType" value="round-trip" checked>
+                Round trip
+            </label>
+
+            <label>
+                <input type="radio" name="tripType" value="one-way">
+                One way
+            </label>
         </div>
-        <button type="button" id="swapLocations" class="swap-flight-button" aria-label="Swap departure and arrival">
-            ⇄
+
+        <div class="flight-search-fields">
+
+            <div class="flight-location-field">
+                <label for="departure">From</label>
+                <input type="text" id="departure" placeholder="City or airport" autocomplete="off">
+            </div>
+
+            <button type="button" id="swapLocations" class="swap-flight-button" aria-label="Swap departure and arrival">
+                ⇄
+            </button>
+
+            <div class="flight-location-field">
+                <label for="arrival">To</label>
+                <input type="text" id="arrival" placeholder="Where to?" autocomplete="off">
+            </div>
+
+            <div>
+                <label for="departDate">Departure</label>
+                <input type="date" id="departDate">
+            </div>
+
+            <div id="returnDateField">
+                <label for="returnDate">Return</label>
+                <input type="date" id="returnDate">
+            </div>
+
+            <div>
+                <label for="passengers">Passengers</label>
+                <select id="passengers">
+                    <option value="1">1 passenger</option>
+                    <option value="2">2 passengers</option>
+                    <option value="3">3 passengers</option>
+                    <option value="4">4 passengers</option>
+                    <option value="5">5 passengers</option>
+                    <option value="6">6 passengers</option>
+                    <option value="7">7 passengers</option>
+                    <option value="8">8 passengers</option>
+                    <option value="9">9 passengers</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="cabinClass">Cabin class</label>
+                <select id="cabinClass">
+                    <option value="economy">Economy</option>
+                    <option value="premium-economy">Premium Economy</option>
+                    <option value="business">Business</option>
+                    <option value="first">First Class</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button type="button" id="flightSearchButton" class="flight-search-submit">
+            Search Flights →
         </button>
-        <div class="flight-location-field">
-            <label for="arrival">To</label>
-            <input type="text" id="arrival" placeholder="Where to?" autocomplete="off">
-        </div>
-        <div>
-            <label for="departDate">Departure</label>
-            <input type="date" id="departDate">
-        </div>
-        <div id="returnDateField">
-            <label for="returnDate">Return</label>
-            <input type="date" id="returnDate">
-        </div>
-        <div>
-            <label for="passengers">Passengers</label>
-            <select id="passengers">
-                <option value="1">1 passenger</option>
-                <option value="2">2 passengers</option>
-                <option value="3">3 passengers</option>
-                <option value="4">4 passengers</option>
-                <option value="5">5 passengers</option>
-                <option value="6">6 passengers</option>
-                <option value="7">7 passengers</option>
-                <option value="8">8 passengers</option>
-                <option value="9">9 passengers</option>
-            </select>
-        </div>
-        <div>
-            <label for="cabinClass">Cabin class</label>
-            <select id="cabinClass">
-                <option value="economy">Economy</option>
-                <option value="premium-economy">Premium Economy</option>
-                <option value="business">Business</option>
-                <option value="first">First Class</option>
-            </select>
-        </div>
+
+        <p id="flightSearchMessage" role="status" aria-live="polite"></p>
+
     </div>
-    <button type="button" id="flightSearchButton" class="flight-search-submit">
-        Search Flights →
-    </button>
-    <p id="flightSearchMessage" role="status" aria-live="polite"></p>
-</div>
 </section>
+
+
 <section class="travel-discovery" id="travel-packages">
+
     <span class="section-label">MAKE MEMORIES</span>
+
     <h2>Travel experiences worth discovering.</h2>
+
     <p>
         Discover exciting getaways, holidays, excursions and
         travel opportunities.
     </p>
+
     <div class="travel-feature-grid">
+
         <article>
             <div class="feature-icon">🌴</div>
             <h3>Holiday Packages</h3>
             <p>Discover holiday experiences for individuals, couples and families.</p>
         </article>
+
         <article id="road-trips">
             <div class="feature-icon">🚐</div>
             <h3>Road Adventures</h3>
             <p>Explore road journeys, intercity travel and group excursions.</p>
         </article>
+
         <article id="accommodation">
             <div class="feature-icon">🛏️</div>
             <h3>Accommodation</h3>
             <p>Find hotels, resorts and short-let apartments for your stay.</p>
         </article>
+
         <article id="destinations">
             <div class="feature-icon">📍</div>
             <h3>Destination Discovery</h3>
             <p>Get inspired by places to visit in Nigeria and around the world.</p>
         </article>
+
         <article id="experiences">
             <div class="feature-icon">🎡</div>
             <h3>Activities & Excursions</h3>
             <p>Discover tours, sightseeing and exciting activities.</p>
         </article>
+
     </div>
 </section>
+
+
 <section class="travel-partner-banner">
+
     <div>
         <span>TRAVEL BUSINESSES & PARTNERS</span>
+
         <h2>Have a travel business?</h2>
+
         <p>
             Connect with travellers and showcase your travel services
             on TrustLink.
         </p>
     </div>
+
     <a href="signup.html">Become a Travel Partner</a>
+
 </section>
+
 </main>
+
+
 <footer class="travel-footer">
+
     <a href="index.html">TrustLink<span>.</span></a>
+
     <p>Discover more. Connect better. Experience life.</p>
+
     <small>© 2026 TrustLink. All rights reserved.</small>
+
 </footer>
+
 <script src="travel.js"></script>
+
 </body>
 </html>
