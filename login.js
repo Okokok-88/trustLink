@@ -5,6 +5,8 @@ const togglePassword = document.getElementById("togglePassword");
 const loginMessage = document.getElementById("loginMessage");
 const forgotPassword = document.getElementById("forgotPassword");
 
+const supabase = window.supabaseClient;
+
 // Show or hide password
 togglePassword.addEventListener("click", function () {
     if (passwordInput.type === "password") {
@@ -16,8 +18,8 @@ togglePassword.addEventListener("click", function () {
     }
 });
 
-// Login form validation
-loginForm.addEventListener("submit", function (event) {
+// Login
+loginForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
     const email = document.getElementById("email").value.trim();
@@ -29,23 +31,75 @@ loginForm.addEventListener("submit", function (event) {
         return;
     }
 
-    if (password.length < 8) {
+    const submitButton = loginForm.querySelector('button[type="submit"]');
+
+    if (submitButton) {
+        submitButton.disabled = true;
+    }
+
+    loginMessage.style.color = "#7654E8";
+    loginMessage.textContent = "Signing you in...";
+
+    try {
+        const { data, error } = await supabase.auth.signInWithPassword({
+            email: email,
+            password: password
+        });
+
+        if (error) {
+            throw error;
+        }
+
+        loginMessage.style.color = "#16834a";
         loginMessage.textContent =
-            "Your password must contain at least 8 characters.";
+            "Welcome back! You have successfully signed in to TrustLink.";
+
+    } catch (error) {
+        console.error("TrustLink login error:", error);
+
         loginMessage.style.color = "#e53935";
+        loginMessage.textContent =
+            error.message || "Login failed. Please check your details.";
+
+    } finally {
+        if (submitButton) {
+            submitButton.disabled = false;
+        }
+    }
+});
+
+// Password recovery
+forgotPassword.addEventListener("click", async function (event) {
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+
+    if (!email) {
+        loginMessage.style.color = "#e53935";
+        loginMessage.textContent =
+            "Please enter your email address first.";
         return;
     }
 
-    loginMessage.textContent =
-        "Your details passed validation. Secure login will be activated when authentication is connected.";
-    loginMessage.style.color = "#16834a";
-});
-
-// Forgot password
-forgotPassword.addEventListener("click", function (event) {
-    event.preventDefault();
-
-    loginMessage.textContent =
-        "Password recovery will be available when secure authentication is connected.";
     loginMessage.style.color = "#7654E8";
+    loginMessage.textContent = "Sending password recovery email...";
+
+    try {
+        const { error } = await supabase.auth.resetPasswordForEmail(email);
+
+        if (error) {
+            throw error;
+        }
+
+        loginMessage.style.color = "#16834a";
+        loginMessage.textContent =
+            "If an account exists for this email, a password recovery link will be sent.";
+
+    } catch (error) {
+        console.error("Password recovery error:", error);
+
+        loginMessage.style.color = "#e53935";
+        loginMessage.textContent =
+            error.message || "Unable to send recovery email. Please try again.";
+    }
 });
