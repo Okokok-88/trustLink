@@ -4,6 +4,7 @@ const passwordInput = document.getElementById("password");
 const togglePassword = document.getElementById("togglePassword");
 const loginMessage = document.getElementById("loginMessage");
 const forgotPassword = document.getElementById("forgotPassword");
+const loginIdentifier = document.getElementById("loginIdentifier");
 
 const supabase = window.supabaseClient;
 
@@ -22,10 +23,17 @@ togglePassword.addEventListener("click", function () {
 loginForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
-    const email = document.getElementById("email").value.trim();
+    const identifier = loginIdentifier.value.trim();
     const password = passwordInput.value;
 
-    if (!email || !password) {
+    if (!supabase) {
+        loginMessage.textContent =
+            "Connection error. Please refresh and try again.";
+        loginMessage.style.color = "#e53935";
+        return;
+    }
+
+    if (!identifier || !password) {
         loginMessage.textContent = "Please complete all fields.";
         loginMessage.style.color = "#e53935";
         return;
@@ -33,21 +41,35 @@ loginForm.addEventListener("submit", async function (event) {
 
     const submitButton = loginForm.querySelector('button[type="submit"]');
 
-    if (submitButton) {
-        submitButton.disabled = true;
-    }
-
+    submitButton.disabled = true;
     loginMessage.style.color = "#7654E8";
     loginMessage.textContent = "Signing you in...";
 
     try {
-        const { data, error } = await supabase.auth.signInWithPassword({
-            email: email,
-            password: password
-        });
+        let result;
 
-        if (error) {
-            throw error;
+        if (identifier.includes("@")) {
+            // Email login
+            result = await supabase.auth.signInWithPassword({
+                email: identifier,
+                password: password
+            });
+
+        } else if (/^\+?[0-9\s()-]{7,20}$/.test(identifier)) {
+            // Phone login
+            result = await supabase.auth.signInWithPassword({
+                phone: identifier.replace(/[\s()-]/g, ""),
+                password: password
+            });
+
+        } else {
+            throw new Error(
+                "Username login is not active yet. Please use your email address or registered phone number for now."
+            );
+        }
+
+        if (result.error) {
+            throw result.error;
         }
 
         loginMessage.style.color = "#16834a";
@@ -62,9 +84,7 @@ loginForm.addEventListener("submit", async function (event) {
             error.message || "Login failed. Please check your details.";
 
     } finally {
-        if (submitButton) {
-            submitButton.disabled = false;
-        }
+        submitButton.disabled = false;
     }
 });
 
@@ -72,12 +92,12 @@ loginForm.addEventListener("submit", async function (event) {
 forgotPassword.addEventListener("click", async function (event) {
     event.preventDefault();
 
-    const email = document.getElementById("email").value.trim();
+    const identifier = loginIdentifier.value.trim();
 
-    if (!email) {
+    if (!identifier || !identifier.includes("@")) {
         loginMessage.style.color = "#e53935";
         loginMessage.textContent =
-            "Please enter your email address first.";
+            "Please enter your email address to reset your password.";
         return;
     }
 
@@ -85,7 +105,9 @@ forgotPassword.addEventListener("click", async function (event) {
     loginMessage.textContent = "Sending password recovery email...";
 
     try {
-        const { error } = await supabase.auth.resetPasswordForEmail(email);
+        const { error } = await supabase.auth.resetPasswordForEmail(
+            identifier
+        );
 
         if (error) {
             throw error;
