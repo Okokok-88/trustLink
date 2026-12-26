@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -23,275 +23,406 @@
 <header class="navbar">
 
     <a href="index.html" class="logo">
-        Trust<span>Link.</span>
+        <span class="logo-symbol">T</span>
+        TrustLink.
     </a>
 
-    <nav>
-        <a href="index.html">Home</a>
+    <nav class="main-nav" id="mainNav">
+        <a href="index.html" class="active">Home</a>
         <a href="marketplace.html">Marketplace</a>
-        <a href="services.html">Services</a>
-        <a href="bookings.html">Booking</a>
-        <a href="jobs.html">Jobs & Opportunities</a>
         <a href="travel.html">Travel & Explore</a>
+        <a href="services.html">Services</a>
+        <a href="jobs.html">Jobs</a>
+        <a href="bookings.html">Bookings</a>
     </nav>
 
-    <div class="nav-buttons">
-        <a href="login.html" class="login">Log In</a>
-        <a href="signup.html" class="signup">Get Started</a>
+    <div class="nav-actions">
+
+        <button class="nav-icon search-toggle" id="searchToggle"
+                type="button" aria-label="Search TrustLink">
+            <span class="search-symbol"></span>
+        </button>
+
+        <a href="login.html" class="profile-button"
+           aria-label="My account">
+            <span class="profile-symbol">♟</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+                type="button" aria-label="Open navigation menu"
+                aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
     </div>
 
 </header>
 
+
+<!-- SEARCH PANEL -->
+<div class="search-panel" id="searchPanel" hidden>
+    <form action="search.html" method="GET">
+        <input type="search" name="q"
+               placeholder="What are you looking for?"
+               aria-label="Search TrustLink">
+        <button type="submit">Search</button>
+    </form>
+</div>
+
+
+<!-- MOBILE / SLIDE-OUT MENU -->
+<div class="menu-backdrop" id="menuBackdrop"></div>
+
+<aside class="side-menu" id="sideMenu"
+       aria-label="TrustLink navigation">
+
+    <div class="side-menu-header">
+        <a href="index.html" class="logo">
+            <span class="logo-symbol">T</span>
+            TrustLink.
+        </a>
+
+        <button class="menu-close" id="menuClose"
+                type="button" aria-label="Close menu">
+            ×
+        </button>
+    </div>
+
+    <a href="login.html" class="menu-profile">
+        <span class="menu-avatar">♟</span>
+        <span>
+            <strong>Hello, Friend 👋</strong>
+            <small>Sign In / Register</small>
+        </span>
+        <span class="menu-arrow">›</span>
+    </a>
+
+    <div class="menu-links">
+
+        <a href="marketplace.html" class="menu-link">
+            <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=180&q=80"
+                 alt="">
+            <span><strong>Marketplace</strong><small>Shop, Sell & Discover</small></span>
+            <b>›</b>
+        </a>
+
+        <a href="travel.html" class="menu-link">
+            <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=180&q=80"
+                 alt="">
+            <span><strong>Travel & Explore</strong><small>Plan Your Next Trip</small></span>
+            <b>›</b>
+        </a>
+
+        <a href="services.html" class="menu-link">
+            <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=180&q=80"
+                 alt="">
+            <span><strong>Services</strong><small>Find Trusted Services</small></span>
+            <b>›</b>
+        </a>
+
+        <a href="jobs.html" class="menu-link">
+            <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=180&q=80"
+                 alt="">
+            <span><strong>Jobs & Opportunities</strong><small>Build Your Career</small></span>
+            <b>›</b>
+        </a>
+
+        <a href="bookings.html" class="menu-link">
+            <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=180&q=80"
+                 alt="">
+            <span><strong>Bookings</strong><small>Book with Ease</small></span>
+            <b>›</b>
+        </a>
+
+    </div>
+
+    <div class="menu-footer">
+        <div class="menu-footer-links">
+            <a href="#about">About Us</a>
+            <a href="#help">Help</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <a href="login.html" class="menu-login">Sign In / Register</a>
+    </div>
+
+</aside>
+
+
 <main>
 
-    <!-- HERO SECTION -->
+    <!-- HERO -->
     <section class="hero">
 
         <div class="hero-content">
 
-            <span class="tagline">DISCOVER. CONNECT. GROW.</span>
+            <span class="hero-eyebrow">
+                ✈ TRAVEL & EXPLORE
+            </span>
 
             <h1>
-                Everything you need.<br>
-                <span>All in one place.</span>
+                Discover the World
+                <span>with TrustLink.</span>
             </h1>
 
             <p>
-                Shop exciting products, discover skilled professionals,
-                book appointments, explore new destinations and find
-                opportunities to grow. Your next experience starts here.
+                Explore breathtaking destinations, discover
+                exciting products, find trusted professionals
+                and experience more.
             </p>
 
-            <div class="hero-actions">
+            <a href="travel.html" class="hero-button">
+                Explore TrustLink <span>→</span>
+            </a>
 
-                <a href="#explore" class="primary-button">
-                    Explore TrustLink →
-                </a>
-
-                <a href="signup.html" class="secondary-button">
-                    Join TrustLink
-                </a>
-
-            </div>
-
-            <div class="hero-trust-note">
-                <span>✦</span>
-                One account. Multiple possibilities.
+            <div class="hero-dots" aria-label="Featured highlights">
+                <span class="active"></span>
+                <span></span>
+                <span></span>
             </div>
 
         </div>
 
-        <div class="hero-visual hero-photo">
-
+        <div class="hero-visual">
             <img
-                src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1100&q=85"
-                alt="Fashion shopping and lifestyle"
-                fetchpriority="high"
-            >
-
-            <div class="hero-image-caption">
-                <span>DISCOVER MORE</span>
-                <strong>Find your next favourite.</strong>
-            </div>
-
-            <a href="marketplace.html" class="floating-item item-one">
-                🛍️ <span>Shop & Discover</span>
-            </a>
-
-            <a href="jobs.html" class="floating-item item-two">
-                💼 <span>Job Opportunities</span>
-            </a>
-
-            <a href="services.html" class="floating-item item-three">
-                ✨ <span>Find Services</span>
-            </a>
-
-            <a href="travel.html" class="floating-item item-four">
-                ✈️ <span>Flights & Trips</span>
-            </a>
-
+                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1100&q=85"
+                alt="Lifestyle and travel inspiration"
+                fetchpriority="high">
         </div>
 
     </section>
 
 
-    <!-- EXPLORE TRUSTLINK -->
-    <section class="explore" id="explore">
+    <!-- FIVE QUICK CATEGORY CARDS -->
+    <section class="quick-categories" id="explore">
 
-        <div class="section-heading">
+        <a href="marketplace.html" class="quick-card">
+            <img
+                src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=500&q=80"
+                alt="Fashion handbags"
+                loading="lazy">
+            <div class="quick-card-overlay">
+                <h3>Marketplace</h3>
+                <span>Shop Now →</span>
+            </div>
+        </a>
 
-            <span>WELCOME TO TRUSTLINK</span>
+        <a href="travel.html" class="quick-card">
+            <img
+                src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=500&q=80"
+                alt="Airplane in the sky"
+                loading="lazy">
+            <div class="quick-card-overlay">
+                <h3>Travel & Explore</h3>
+                <span>Explore More →</span>
+            </div>
+        </a>
 
-            <h2>What would you like to discover?</h2>
+        <a href="services.html" class="quick-card">
+            <img
+                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80"
+                alt="Professional services"
+                loading="lazy">
+            <div class="quick-card-overlay">
+                <h3>Services</h3>
+                <span>Find Services →</span>
+            </div>
+        </a>
 
-            <p>
-                From everyday needs to exciting opportunities,
-                explore different experiences and possibilities
-                all in one place.
-            </p>
+        <a href="jobs.html" class="quick-card">
+            <img
+                src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=500&q=80"
+                alt="People working together"
+                loading="lazy">
+            <div class="quick-card-overlay">
+                <h3>Jobs & Opportunities</h3>
+                <span>Discover Jobs →</span>
+            </div>
+        </a>
 
-        </div>
-
-        <div class="category-grid">
-
-            <a href="marketplace.html" class="category shopping image-category">
-                <img
-                    src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=750&q=80"
-                    alt="Fashion and shopping"
-                    loading="lazy"
-                >
-                <div class="category-overlay">
-                    <span class="category-label">SHOP & DISCOVER</span>
-                    <h3>Explore the Marketplace</h3>
-                    <p>Discover products, fashion, beauty, accessories and more.</p>
-                    <span class="category-link">Explore marketplace →</span>
-                </div>
-            </a>
-
-            <a href="services.html" class="category services image-category">
-                <img
-                    src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=750&q=80"
-                    alt="Professionals working together"
-                    loading="lazy"
-                >
-                <div class="category-overlay">
-                    <span class="category-label">SERVICES</span>
-                    <h3>Find Skilled Professionals</h3>
-                    <p>Connect with people who can help you get things done.</p>
-                    <span class="category-link">Explore services →</span>
-                </div>
-            </a>
-
-            <a href="bookings.html" class="category booking image-category">
-                <img
-                    src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=750&q=80"
-                    alt="Professional appointment setting"
-                    loading="lazy"
-                >
-                <div class="category-overlay">
-                    <span class="category-label">APPOINTMENTS</span>
-                    <h3>Make Time for What Matters</h3>
-                    <p>Discover professionals and arrange convenient appointments.</p>
-                    <span class="category-link">Explore bookings →</span>
-                </div>
-            </a>
-
-            <a href="jobs.html" class="category jobs image-category">
-                <img
-                    src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=750&q=80"
-                    alt="Professional business meeting"
-                    loading="lazy"
-                >
-                <div class="category-overlay">
-                    <span class="category-label">CAREER & GROWTH</span>
-                    <h3>Discover Opportunities</h3>
-                    <p>Explore jobs, internships, freelance and remote work.</p>
-                    <span class="category-link">Find opportunities →</span>
-                </div>
-            </a>
-
-            <a href="#providers" class="category providers image-category">
-                <img
-                    src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=750&q=80"
-                    alt="Business owners collaborating"
-                    loading="lazy"
-                >
-                <div class="category-overlay">
-                    <span class="category-label">FOR PROFESSIONALS</span>
-                    <h3>Showcase Your Skills</h3>
-                    <p>Introduce your services and connect with potential customers.</p>
-                    <span class="category-link">Become a provider →</span>
-                </div>
-            </a>
-
-            <a href="#hiring" class="category hiring image-category">
-                <img
-                    src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=750&q=80"
-                    alt="Team collaborating in an office"
-                    loading="lazy"
-                >
-                <div class="category-overlay">
-                    <span class="category-label">FOR EMPLOYERS</span>
-                    <h3>Find the Right Talent</h3>
-                    <p>Connect with skilled people and discover potential employees.</p>
-                    <span class="category-link">Find talent →</span>
-                </div>
-            </a>
-
-            <a href="travel.html" class="category travel-category image-category">
-                <img
-                    src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=750&q=80"
-                    alt="Beautiful mountain travel destination"
-                    loading="lazy"
-                >
-                <div class="category-overlay">
-                    <span class="category-label">TRAVEL & EXPLORE</span>
-                    <h3>Where Will You Go Next?</h3>
-                    <p>Discover destinations, holidays, accommodation and experiences.</p>
-                    <span class="category-link">Explore travel →</span>
-                </div>
-            </a>
-
-        </div>
+        <a href="bookings.html" class="quick-card">
+            <img
+                src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=500&q=80"
+                alt="Calendar and planning"
+                loading="lazy">
+            <div class="quick-card-overlay">
+                <h3>Bookings</h3>
+                <span>Book Now →</span>
+            </div>
+        </a>
 
     </section>
 
 
     <!-- FEATURED DISCOVERY -->
-    <section class="discovery-section">
+    <section class="featured-section" id="featured">
 
-        <div class="section-heading">
+        <div class="featured-intro">
+            <span class="section-kicker">★ FEATURED</span>
 
-            <span>EXPLORE SOMETHING NEW</span>
-
-            <h2>A world of possibilities awaits.</h2>
+            <h2>Handpicked<br>Just for You</h2>
 
             <p>
-                Whatever you're looking for, there's more to discover
-                on TrustLink.
+                Discover trending products, top services
+                and exciting opportunities.
             </p>
+
+            <a href="#top-categories" class="section-button">
+                Explore All →
+            </a>
+        </div>
+
+        <div class="featured-cards">
+
+            <a href="marketplace.html" class="featured-card">
+                <img
+                    src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=650&q=80"
+                    alt="Fashion and lifestyle"
+                    loading="lazy">
+                <div class="featured-card-overlay">
+                    <span>FASHION & LIFESTYLE</span>
+                    <h3>Step into Elegance</h3>
+                    <small>Shop the Look →</small>
+                </div>
+            </a>
+
+            <a href="travel.html" class="featured-card">
+                <img
+                    src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=650&q=80"
+                    alt="Luxury accommodation"
+                    loading="lazy">
+                <div class="featured-card-overlay">
+                    <span>ACCOMMODATION</span>
+                    <h3>Stay in Comfort</h3>
+                    <small>Book Now →</small>
+                </div>
+            </a>
+
+            <a href="travel.html" class="featured-card">
+                <img
+                    src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=500&q=80"
+                    alt="Beautiful beach experience"
+                    loading="lazy">
+                <div class="featured-card-overlay">
+                    <span>EXPERIENCES</span>
+                    <h3>Create Memories</h3>
+                    <small>Explore Tours →</small>
+                </div>
+            </a>
+
+            <a href="services.html" class="featured-card">
+                <img
+                    src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=500&q=80"
+                    alt="Professional workspace"
+                    loading="lazy">
+                <div class="featured-card-overlay">
+                    <span>SERVICES</span>
+                    <h3>Get It Done</h3>
+                    <small>Find a Service →</small>
+                </div>
+            </a>
 
         </div>
 
-        <div class="discovery-grid">
+    </section>
 
-            <a href="marketplace.html" class="discovery-card discovery-large">
+
+    <!-- TRAVEL PROMOTIONAL BANNER -->
+    <section class="travel-banner">
+
+        <div class="travel-banner-image">
+            <img
+                src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=900&q=80"
+                alt="City skyline"
+                loading="lazy">
+        </div>
+
+        <div class="travel-banner-content">
+            <span>✈ YOUR NEXT ADVENTURE AWAITS</span>
+            <h2>Explore. Experience. Enjoy.</h2>
+            <p>
+                From dream destinations to local getaways,
+                TrustLink has you covered.
+            </p>
+            <a href="travel.html">Plan Your Trip →</a>
+        </div>
+
+        <div class="travel-banner-benefits">
+            <div>
+                <span>♢</span>
+                <small>Secure & Trusted</small>
+            </div>
+            <div>
+                <span>♧</span>
+                <small>Support</small>
+            </div>
+            <div>
+                <span>♙</span>
+                <small>A Growing Community</small>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- TOP CATEGORIES -->
+    <section class="top-categories" id="top-categories">
+
+        <div class="section-title-row">
+            <h2>▦ Top Categories</h2>
+            <a href="#explore">View All Categories →</a>
+        </div>
+
+        <div class="top-category-grid">
+
+            <a href="marketplace.html" class="top-category-card">
                 <img
-                    src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=85"
-                    alt="Fashion and lifestyle shopping"
-                    loading="lazy"
-                >
-                <div class="discovery-overlay">
-                    <span>STYLE & LIFESTYLE</span>
-                    <h3>Find things that feel like you.</h3>
-                    <p>Explore the Marketplace →</p>
-                </div>
+                    src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=500&q=80"
+                    alt="Shopping and fashion"
+                    loading="lazy">
+                <span>Fashion & Shopping</span>
             </a>
 
-            <a href="travel.html" class="discovery-card">
+            <a href="travel.html" class="top-category-card">
                 <img
-                    src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=850&q=85"
-                    alt="Beautiful lake and mountain destination"
-                    loading="lazy"
-                >
-                <div class="discovery-overlay">
-                    <span>TRAVEL & EXPLORE</span>
-                    <h3>Somewhere new is calling.</h3>
-                    <p>Explore destinations →</p>
-                </div>
+                    src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=500&q=80"
+                    alt="Travel destinations"
+                    loading="lazy">
+                <span>Travel & Holidays</span>
             </a>
 
-            <a href="services.html" class="discovery-card">
+            <a href="services.html" class="top-category-card">
                 <img
-                    src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=850&q=85"
-                    alt="Modern professional workspace"
-                    loading="lazy"
-                >
-                <div class="discovery-overlay">
-                    <span>PROFESSIONAL SERVICES</span>
-                    <h3>Find the help you need.</h3>
-                    <p>Discover services →</p>
-                </div>
+                    src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=500&q=80"
+                    alt="Professional services"
+                    loading="lazy">
+                <span>Professional Services</span>
+            </a>
+
+            <a href="jobs.html" class="top-category-card">
+                <img
+                    src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=500&q=80"
+                    alt="People working in a team"
+                    loading="lazy">
+                <span>Jobs & Careers</span>
+            </a>
+
+            <a href="bookings.html" class="top-category-card">
+                <img
+                    src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=500&q=80"
+                    alt="Appointment workspace"
+                    loading="lazy">
+                <span>Appointments</span>
+            </a>
+
+            <a href="#providers" class="top-category-card">
+                <img
+                    src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=500&q=80"
+                    alt="Business professionals"
+                    loading="lazy">
+                <span>Business & Providers</span>
             </a>
 
         </div>
@@ -300,12 +431,10 @@
 
 
     <!-- MARKETPLACE -->
-    <section class="feature-section" id="marketplace">
+    <section class="content-section" id="marketplace">
 
-        <div class="feature-content">
-
-            <span class="tagline">THE TRUSTLINK MARKETPLACE</span>
-
+        <div class="content-section-text">
+            <span class="section-kicker">THE TRUSTLINK MARKETPLACE</span>
             <h2>Discover things you'll love.</h2>
 
             <p>
@@ -314,30 +443,26 @@
                 beauty, electronics, accessories and more.
             </p>
 
-            <a href="marketplace.html" class="primary-button">
+            <a href="marketplace.html" class="section-button">
                 Explore Marketplace →
             </a>
-
         </div>
 
-        <div class="feature-image">
+        <div class="content-section-image">
             <img
                 src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=85"
                 alt="Modern retail and fashion store"
-                loading="lazy"
-            >
+                loading="lazy">
         </div>
 
     </section>
 
 
     <!-- SERVICES -->
-    <section class="feature-section alternate" id="services">
+    <section class="content-section alternate" id="services">
 
-        <div class="feature-content">
-
-            <span class="tagline">SERVICES & PROFESSIONALS</span>
-
+        <div class="content-section-text">
+            <span class="section-kicker">SERVICES & PROFESSIONALS</span>
             <h2>Find the right person for the job.</h2>
 
             <p>
@@ -346,30 +471,26 @@
                 with the skills you need.
             </p>
 
-            <a href="services.html" class="primary-button">
+            <a href="services.html" class="section-button">
                 Explore Services →
             </a>
-
         </div>
 
-        <div class="feature-image">
+        <div class="content-section-image">
             <img
                 src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=85"
                 alt="Professionals working together"
-                loading="lazy"
-            >
+                loading="lazy">
         </div>
 
     </section>
 
 
     <!-- APPOINTMENT BOOKING -->
-    <section class="feature-section" id="booking">
+    <section class="content-section" id="booking">
 
-        <div class="feature-content">
-
-            <span class="tagline">APPOINTMENT BOOKING</span>
-
+        <div class="content-section-text">
+            <span class="section-kicker">APPOINTMENT BOOKING</span>
             <h2>Your schedule, your convenience.</h2>
 
             <p>
@@ -378,30 +499,26 @@
                 your appointments.
             </p>
 
-            <a href="bookings.html" class="primary-button">
+            <a href="bookings.html" class="section-button">
                 Explore Bookings →
             </a>
-
         </div>
 
-        <div class="feature-image">
+        <div class="content-section-image">
             <img
                 src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85"
                 alt="Bright modern professional workspace"
-                loading="lazy"
-            >
+                loading="lazy">
         </div>
 
     </section>
 
 
     <!-- JOBS & OPPORTUNITIES -->
-    <section class="feature-section alternate" id="careers">
+    <section class="content-section alternate" id="careers">
 
-        <div class="feature-content">
-
-            <span class="tagline">JOBS & OPPORTUNITIES</span>
-
+        <div class="content-section-text">
+            <span class="section-kicker">JOBS & OPPORTUNITIES</span>
             <h2>Your next opportunity starts here.</h2>
 
             <p>
@@ -410,30 +527,26 @@
                 next step in your professional journey.
             </p>
 
-            <a href="jobs.html" class="primary-button">
+            <a href="jobs.html" class="section-button">
                 Explore Opportunities →
             </a>
-
         </div>
 
-        <div class="feature-image">
+        <div class="content-section-image">
             <img
                 src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85"
                 alt="Professional team working together"
-                loading="lazy"
-            >
+                loading="lazy">
         </div>
 
     </section>
 
 
     <!-- SERVICE PROVIDERS AND VENDORS -->
-    <section class="feature-section" id="providers">
+    <section class="content-section" id="providers">
 
-        <div class="feature-content">
-
-            <span class="tagline">GROW YOUR BUSINESS</span>
-
+        <div class="content-section-text">
+            <span class="section-kicker">GROW YOUR BUSINESS</span>
             <h2>Turn your skills into opportunities.</h2>
 
             <p>
@@ -442,30 +555,26 @@
                 with customers and grow your business.
             </p>
 
-            <a href="signup.html" class="primary-button">
+            <a href="signup.html" class="section-button">
                 Join TrustLink →
             </a>
-
         </div>
 
-        <div class="feature-image">
+        <div class="content-section-image">
             <img
                 src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=85"
                 alt="Business owners collaborating"
-                loading="lazy"
-            >
+                loading="lazy">
         </div>
 
     </section>
 
 
     <!-- EMPLOYERS -->
-    <section class="feature-section alternate" id="hiring">
+    <section class="content-section alternate" id="hiring">
 
-        <div class="feature-content">
-
-            <span class="tagline">FOR EMPLOYERS</span>
-
+        <div class="content-section-text">
+            <span class="section-kicker">FOR EMPLOYERS</span>
             <h2>Find people who move your business forward.</h2>
 
             <p>
@@ -474,30 +583,33 @@
                 to your organisation.
             </p>
 
-            <a href="jobs.html#employers" class="primary-button">
+            <a href="jobs.html#employers" class="section-button">
                 Find Talent →
             </a>
-
         </div>
 
-        <div class="feature-image">
+        <div class="content-section-image">
             <img
                 src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=85"
                 alt="Team collaborating in a modern office"
-                loading="lazy"
-            >
+                loading="lazy">
         </div>
 
     </section>
 
 
     <!-- TRAVEL AND TOURS -->
-    <section class="travel-promo">
+    <section class="travel-closing">
 
-        <div class="travel-promo-content">
+        <div class="travel-closing-image">
+            <img
+                src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=85"
+                alt="Scenic mountain and lake destination"
+                loading="lazy">
+        </div>
 
-            <span>✈️ TRUSTLINK TRAVEL</span>
-
+        <div class="travel-closing-content">
+            <span>✈ TRUSTLINK TRAVEL</span>
             <h2>Your next adventure is waiting.</h2>
 
             <p>
@@ -506,18 +618,9 @@
                 and start planning your next journey.
             </p>
 
-            <a href="travel.html" class="travel-promo-button">
+            <a href="travel.html" class="section-button">
                 Explore Trips & Tours →
             </a>
-
-        </div>
-
-        <div class="travel-promo-image">
-            <img
-                src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1100&q=85"
-                alt="Scenic mountain and lake travel destination"
-                loading="lazy"
-            >
         </div>
 
     </section>
@@ -526,23 +629,22 @@
 
 
 <!-- FOOTER -->
-<footer class="site-footer">
+<footer class="site-footer" id="about">
 
     <a href="index.html" class="logo">
-        Trust<span>Link.</span>
+        <span class="logo-symbol">T</span>
+        TrustLink.
     </a>
 
     <p>Discover. Connect. Trade. Grow.</p>
 
     <div class="footer-links">
-
         <a href="marketplace.html">Marketplace</a>
         <a href="services.html">Services</a>
         <a href="bookings.html">Bookings</a>
         <a href="jobs.html">Jobs & Opportunities</a>
         <a href="travel.html">Trips & Tours</a>
         <a href="login.html">Log In</a>
-
     </div>
 
     <p class="copyright">
